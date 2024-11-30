@@ -4,28 +4,20 @@ $(document).ready(function () {
 
   $('#navbarContent .nav-link').click(function (e) {
 
-    e.preventDefault();
-
     $('#navbarContent .nav-link').removeClass('active');
     $(this).addClass('active');
     
     $('.navbar-collapse').collapse('hide');
-
-    let url = $(this).attr('href');
-
-    switchContent(url);
   });
 
   //collapse nav close
   $('.btn-close').click(function () {
     $('.navbar-collapse').collapse('hide');
   });
-  
-  //for default page that without loading data by ajax
+ 
   toggleNav();
   carouselControl();
   quickViewModal();
-  clickContent();
 
 });
 
@@ -33,10 +25,13 @@ function toggleNav() {
   if (window.matchMedia("(min-width:992px)").matches) {
     $(window).scroll(() => {
       const myDiv = $('.autohide');
+      const languages = $('#language-bar');
       if ($(window).scrollTop() > 0) {
         myDiv.addClass('hidden-nav');
+        languages.css('border-bottom','1px solid #dbe8d8');
       } else {
         myDiv.removeClass('hidden-nav');
+        languages.css('border','none');
       }
     });
   }
