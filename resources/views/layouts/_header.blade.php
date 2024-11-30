@@ -184,10 +184,10 @@
         <!-- end sidebar -->
 
         <ul class="navbar-nav text-nowrap  border-start ps-3">
-            <li class="nav-item px-lg-3 my-2"><a href="{{route('home.index')}}" class="nav-link {{request()->routeIs('home.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>HOME</a></li>
+            <li class="nav-item px-lg-3 my-2"><a href="{{route('home')}}" class="nav-link {{request()->routeIs('home')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>HOME</a></li>
             <li class="nav-item px-lg-3 my-2"><a href="{{route('shop.index')}}" class="nav-link {{request()->routeIs('shop.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-store"></i></span>SHOP</a></li>
             <li class="nav-item px-lg-3 my-2"><a href="{{route('blog.index')}}" class="nav-link {{request()->routeIs('blog.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fab fa-blogger"></i></span>BLOG</a></li>
-            <li class="nav-item px-lg-3 my-2"><a href="contact.php" class="nav-link {{request()->routeIs('contact.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-location-arrow"></i></span>CONTACT</a></li>
+            <li class="nav-item px-lg-3 my-2"><a href="{{route('contact')}}" class="nav-link {{request()->routeIs('contact')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-location-arrow"></i></span>CONTACT</a></li>
             <li class="nav-item px-lg-3 my-2"><a href="aboutus.php" class="nav-link {{request()->routeIs('about.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-info-circle"></i></span>ABOUT US</a></li>
         </ul>
         <div class="d-lg-none d-block call-support">
