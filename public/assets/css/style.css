@@ -177,6 +177,15 @@ a {
   z-index: 1;
 }
 
+.navbar-brand h6{
+  color: transparent;
+  font-size: 18px;
+  font-family: Poppins !important;
+  font-style: italic;
+
+  -webkit-text-stroke: 1.3px rgb(51, 211, 51); 
+}
+
 .notibar {
   padding: 30px;
 }
