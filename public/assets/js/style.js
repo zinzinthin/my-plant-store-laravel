@@ -2,11 +2,7 @@ $(document).ready(function () {
 
   $('[data-bs-toggle="tooltip"]').tooltip();
 
-  $('#navbarContent .nav-link').click(function (e) {
-
-    $('#navbarContent .nav-link').removeClass('active');
-    $(this).addClass('active');
-    
+  $('#navbarContent .nav-link').click(function (e) {  
     $('.navbar-collapse').collapse('hide');
   });
 
