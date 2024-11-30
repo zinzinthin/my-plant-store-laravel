@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
@@ -17,3 +18,6 @@ Route::get('/blog',[BlogController::class,'index'])->name('blog.index');
 
 //contact
 Route::get('/contact',[ContactController::class,'index'])->name('contact');
+
+//about us
+Route::get('/aboutus',[AboutUsController::class,'index'])->name('aboutus');
