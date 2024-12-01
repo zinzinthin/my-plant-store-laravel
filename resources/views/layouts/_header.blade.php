@@ -6,7 +6,7 @@
             <li class="nav-item dropdown">
                 <a href="javascript:void(0)" id="dropdownLanguage" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">LANGUAGE&nbsp;</a>
                 <ul class="dropdown-menu" aria-labelledby="dropdownLanguage">
-                    <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="assets/images/icons/flag-my.png" class="pe-2" width="25" height="20" alt="" srcset="">Myanmar</a></li>
+                    <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="assets/images/icons/flag-my.png" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
                     <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="assets/images/icons/flag-en.png" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
                 </ul>
             </li>
@@ -21,7 +21,7 @@
                 </div>
                 <div class="ms-1 mt-auto">
                     <h6 class="ps-1 m-0">Loyal</h6>
-                    <h6 class="border-top border-end border-2 border-info rounded-pill px-2 m-0">Growth</h6>
+                    <h6 class="border-top border-end border-2 border-primary rounded-pill px-2 m-0">Growth</h6>
                 </div>
             </a>
 
