@@ -129,7 +129,7 @@ a {
 
 }
 
-.logo h3 {
+.logo h4 {
   color: transparent;
   text-transform: capitalize;
   letter-spacing: 2px;
@@ -225,8 +225,8 @@ a {
   transition: color .5s;
 }
 
-#navbarContent .nav-link {
-  font-size: 16px;
+.new-arrival .nav-link {
+  font-size: 18px;
 }
 
 #navbarContent .nav-link.active,
