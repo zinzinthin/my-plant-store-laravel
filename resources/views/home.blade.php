@@ -111,122 +111,116 @@
 
                         @for($i=1;$i<=10;$i++)
                             @include("includes._card_flower")
-                        @endfor
+                            @endfor
 
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselFlower" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselFlower" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
                     </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselFlower" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselFlower" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
                 </div>
-            </div>
 
-            <div class="tab-pane fade" id="annual" role="tabpanel" aria-labelledby="annual-tab">
-                <div id="carouselAnnual" class="carousel carousel-plant carousel-dark">
-                    <div class="carousel-inner">
+                <div class="tab-pane fade" id="annual" role="tabpanel" aria-labelledby="annual-tab">
+                    <div id="carouselAnnual" class="carousel carousel-plant carousel-dark">
+                        <div class="carousel-inner">
 
-                        <div class="carousel-item active">
-                            <a href="shop-detail.php" class="link-shop-detail">
-                                <div class="card card-plant shadow-sm">
-                                    <div class="position-relative">
-                                        <div class="card-image">
-                                            <img src="assets/images/eggplant.webp" class="card-img-top h-100" alt="">
+                            <div class="carousel-item active">
+                                <a href="shop-detail.php" class="link-shop-detail">
+                                    <div class="card card-plant shadow-sm">
+                                        <div class="position-relative">
+                                            <div class="card-image">
+                                                <img src="assets/images/eggplant.webp" class="card-img-top h-100" alt="">
+                                            </div>
+
+                                            <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1">-20%</span>
+                                            <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
+                                                <span class="btn border border-success px-2 py-1 mx-3" data-bs-toggle="tooltip" data-bs-placement="top" title="in stock">100</span>
+                                                <a href="home.php" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist"><i
+                                                        class="far fa-heart fa-lg"></i></a>
+                                                <a href="home.php" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view"><i
+                                                        class="far fa-eye fa-lg"></i></i></a>
+
+                                            </div>
                                         </div>
-
-                                        <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1">-20%</span>
-                                        <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
-                                            <a href="javascript:void(0)" class="btn" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top"
-                                                title="in stock">
-                                                <span class="border border-success px-2 py-1">780</span>
-                                            </a>
-                                            <a href="home.php" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist"><i
-                                                    class="far fa-heart fa-lg"></i></a>
-                                            <a href="home.php" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view"><i
-                                                    class="far fa-eye fa-lg"></i></i></a>
-
+                                        <div class="card-body text-center">
+                                            <p class="card-title">Eggplant</p>
+                                            <span class="dark-green fw-bold"> 800 MMK </span>
+                                            <small class="text-decoration-line-through text-muted fw-small fw-light px-2"> 1000 MMK </small>
                                         </div>
                                     </div>
-                                    <div class="card-body text-center">
-                                        <p class="card-title">Eggplant</p>
-                                        <span class="dark-green fw-bold"> 800 MMK </span>
-                                        <small class="text-decoration-line-through text-muted fw-small fw-light px-2"> 1000 MMK </small>
-                                    </div>
-                                </div>
-                            </a>
+                                </a>
+
+                            </div>
+
+
 
                         </div>
-
-
-
+                        <button class="carousel-control-prev custom-control-pre" type="button" data-bs-target="#carouselAnnual"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next custom-control-next" type="button" data-bs-target="#carouselAnnual"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
                     </div>
-                    <button class="carousel-control-prev custom-control-pre" type="button" data-bs-target="#carouselAnnual"
-                        data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next custom-control-next" type="button" data-bs-target="#carouselAnnual"
-                        data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
                 </div>
-            </div>
 
-            <div class="tab-pane fade" id="perennial" role="tabpanel" aria-labelledby="perennial-tab">
-                <div id="carouselPerennial" class="carousel carousel-plant carousel-dark">
-                    <div class="carousel-inner">
+                <div class="tab-pane fade" id="perennial" role="tabpanel" aria-labelledby="perennial-tab">
+                    <div id="carouselPerennial" class="carousel carousel-plant carousel-dark">
+                        <div class="carousel-inner">
 
-                        <div class="carousel-item active">
-                            <a href="shop-detail.php" class="link-shop-detail">
-                                <div class="card card-plant shadow-sm">
-                                    <div class="position-relative">
-                                        <div class="card-image">
-                                            <img src="assets/images/mango.webp" class="card-img-top h-100" alt="">
+                            <div class="carousel-item active">
+                                <a href="shop-detail.php" class="link-shop-detail">
+                                    <div class="card card-plant shadow-sm">
+                                        <div class="position-relative">
+                                            <div class="card-image">
+                                                <img src="assets/images/mango.webp" class="card-img-top h-100" alt="">
+                                            </div>
+
+                                            <span class="position-absolute top-0 start-0 bg-light-green text-white m-3 px-2 py-1 d-none">sold
+                                                out</span>
+                                            <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
+                                                <span class="btn border border-success px-2 py-1 mx-3" data-bs-toggle="tooltip" data-bs-placement="top" title="in stock">100</span>
+
+                                                <a href="home.php" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist"><i
+                                                        class="far fa-heart fa-lg"></i></a>
+                                                <a href="home.php" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view"><i
+                                                        class="far fa-eye fa-lg"></i></i></a>
+
+                                            </div>
                                         </div>
-
-                                        <span class="position-absolute top-0 start-0 bg-light-green text-white m-3 px-2 py-1 d-none">sold
-                                            out</span>
-                                        <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
-                                            <a href="javascript:void(0)" class="btn" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top"
-                                                title="in stock">
-                                                <span class="border border-success px-2 py-1">10</span>
-                                            </a>
-
-                                            <a href="home.php" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist"><i
-                                                    class="far fa-heart fa-lg"></i></a>
-                                            <a href="home.php" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view"><i
-                                                    class="far fa-eye fa-lg"></i></i></a>
-
+                                        <div class="card-body text-center">
+                                            <p class="card-title">Mango</p>
+                                            <span class="dark-green fw-bold">$ 99.9 </span>
+                                            <small class="text-decoration-line-through text-muted fw-small fw-light px-2 d-none">$50.0</small>
                                         </div>
                                     </div>
-                                    <div class="card-body text-center">
-                                        <p class="card-title">Mango</p>
-                                        <span class="dark-green fw-bold">$ 99.9 </span>
-                                        <small class="text-decoration-line-through text-muted fw-small fw-light px-2 d-none">$50.0</small>
-                                    </div>
-                                </div>
-                            </a>
+                                </a>
+
+                            </div>
+
+
 
                         </div>
-
-
-
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselPerennial" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselPerennial" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
                     </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPerennial" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselPerennial" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
                 </div>
             </div>
-        </div>
     </section>
     <!-- /new arrivals -->
 </div>
