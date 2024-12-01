@@ -4,10 +4,10 @@
         <div class="small">If you can't find the product you want, please contact us at 09-123456789.</div>
         <ul class="navbar-nav ml-auto">
             <li class="nav-item dropdown">
-                <a href="javascript:void(0)" id="dropdownLanguage" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">LANGUAGE&nbsp;</a>
+                <a href="javascript:void(0)" id="dropdownLanguage" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">{{__('buttons.language')}}&nbsp;</a>
                 <ul class="dropdown-menu" aria-labelledby="dropdownLanguage">
-                    <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="assets/images/icons/flag-my.png" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
-                    <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="assets/images/icons/flag-en.png" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
+                    <li class=""><a href="{{route('home',['locale'=>'my'])}}" class="dropdown-item"><img src="assets/images/icons/flag-my.png" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
+                    <li class=""><a href="{{route('home',['locale'=>'en'])}}" class="dropdown-item"><img src="assets/images/icons/flag-en.png" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
                 </ul>
             </li>
         </ul>
@@ -145,7 +145,7 @@
            @include('layouts._sidebar')
 
             <ul class="navbar-nav text-nowrap  border-start ps-3">
-                <li class="nav-item px-lg-3 my-2"><a href="{{route('home')}}" class="nav-link py-lg-0 {{request()->routeIs('home')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>HOME</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href="{{ route('home',['locale' => app()->getLocale()]) }}" class="nav-link py-lg-0 {{request()->routeIs('home')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>HOME</a></li>
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('shop.index')}}" class="nav-link py-lg-0 {{request()->routeIs('shop.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-store"></i></span>SHOP</a></li>
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('blog.index')}}" class="nav-link py-lg-0 {{request()->routeIs('blog.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fab fa-blogger"></i></span>BLOG</a></li>
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('contact')}}" class="nav-link py-lg-0 {{request()->routeIs('contact')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-location-arrow"></i></span>CONTACT</a></li>

@@ -7,7 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['prefix'=>'{locale}','where' => ['locale'=> 'en|my' ],'middelware' => 'setlocale'],function(){
+Route::group(['prefix'=>'{locale}','where' => ['locale'=> 'en|my' ],'middleware' => 'setlocale'],function(){
 //home
 Route::get('/',[HomeController::class,'index'])->name('home');
 
