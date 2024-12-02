@@ -30,32 +30,35 @@
 
             <!-- show results -->
             <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 my-3">
-               @for($i=1;$i<=9;$i++)
-                <div class="col">
+                @for($i=1;$i<=9;$i++)
+                    <div class="col">
                     @include("includes._card_shop")
-                </div>
-               @endfor
-            
             </div>
-
-            <div class="nav d-flex justify-content-center">
-                <ul class="pagination my-5">
-                    <li class="page-item disabled">
-                        <a class="page-link" href="javascript:void(0)" tabindex="-1" aria-disabled="true">Previous</a>
-                    </li>
-                    <li class="page-item active"><a class="page-link" href="javascript:void(0)">1</a></li>
-                    <li class="page-item"><a class="page-link" href="javascript:void(0)">2</a></li>
-                    <li class="page-item"><a class="page-link" href="javascript:void(0)">3</a></li>
-                    <li class="page-item">
-                        <a class="page-link" href="javascript:void(0)">Next</a>
-                    </li>
-                </ul>
-            </div>
-
-
+            @endfor
 
         </div>
 
+        <div class="nav d-flex justify-content-center">
+            <ul class="pagination my-5">
+                <li class="page-item disabled">
+                    <a class="page-link" href="javascript:void(0)" tabindex="-1" aria-disabled="true">Previous</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="javascript:void(0)">1</a></li>
+                <li class="page-item"><a class="page-link" href="javascript:void(0)">2</a></li>
+                <li class="page-item"><a class="page-link" href="javascript:void(0)">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="javascript:void(0)">Next</a>
+                </li>
+            </ul>
+        </div>
+
+
+
     </div>
+
 </div>
+</div>
+<!-- start modal section -->
+@include('includes._modal_quickview')
+<!-- end modal section -->
 @endsection

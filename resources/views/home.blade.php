@@ -6,11 +6,11 @@
 
 @include('includes._banner')
 
-<!-- container -->
+<!-- start container - our services, plant types, new arrivals -->
 <div class="container-lg">
 
     <!-- our services -->
-    <section class="row row-cols-1 row-cols-lg-3 our-service g-3 mt-5">
+    <section class="row row-cols-1 row-cols-lg-3 our-service g-3 my-5">
 
         <div class="col d-flex align-items-center">
             <div class="px-3">
@@ -51,7 +51,7 @@
     <!-- /our services -->
 
     <!--plant types  -->
-    <secton class="row plant-type g-3 gx-lg-5 gy-lg-0 mt-5">
+    <secton class="row plant-type g-3 gx-lg-5 gy-lg-0 my-5">
         <div class="col-lg-6">
             <div class="card shadow">
                 <div class="d-flex align-items-center w-100 h-100">
@@ -82,12 +82,12 @@
     <!-- /plant types -->
 
     <!-- new arrivals -->
-    <section class="new-arrival mt-5">
-        <div class="section-header">
+    <section class="new-arrival my-5">
+        <div class="section-header p-3">
             <h1>New Arrivals</h1>
             <span class="underline"></span>
         </div>
-        <ul class="nav justify-content-center" id="newArivalTab" role="tablist">
+        <ul id="newArivalTab" class="nav ms-lg-3" role="tablist">
             <li class="nav-item mx-lg-3" role="presentation">
                 <a class="nav-link active" id="flower-tab" data-bs-toggle="tab" href="#flower" role="tab" aria-controls="flower"
                     aria-selected="true">FLOWER</a>
@@ -224,12 +224,13 @@
     </section>
     <!-- /new arrivals -->
 </div>
+<!-- end container - our services, plant types, new arrivals -->
 
-<!-- container fluid -->
+<!-- start container fluid - today deals, preorder, latest blog -->
 <div class="container-fluid">
 
     <!-- today deals -->
-    <section class="today-deal">
+    <section class="today-deal my-5">
         <div class="section-header">
             <h1>Today Deals</h1>
             <span class="underline"></span>
@@ -253,7 +254,7 @@
     <!-- /today deals -->
 
     <!-- pre order -->
-    <section class="pre-order">
+    <section class="pre-order my-5">
         <div class="section-header">
             <h1>Pre-Order Now</h1>
             <span class="underline"></span>
@@ -309,5 +310,10 @@
     </section>
 
 </div>
+<!-- end container fluid - today deals, preorder, latest blog -->
+
+<!-- start modal section -->
+@include('includes._modal_quickview')
+<!-- end modal section -->
 
 @endsection

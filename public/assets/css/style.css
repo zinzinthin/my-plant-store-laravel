@@ -55,10 +55,6 @@ a {
   font-family: Poppins;
 }
 
-.content {
-  margin-bottom: 5% !important;
-}
-
 .light-green {
   color: var(--theme-light-green);
 }
@@ -223,6 +219,10 @@ a {
   font-weight: bold;
   color: gray;
   transition: color .5s;
+}
+
+#navbarContent .nav-link{
+  font-size: 15px;
 }
 
 .new-arrival .nav-link {
