@@ -5,11 +5,10 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\App;
 
-class SetLocale
+class LocalizationMiddleware
 {
     /**
      * Handle an incoming request.
@@ -18,11 +17,10 @@ class SetLocale
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $request->route('locale');
-        if(in_array($locale,['en','my'])){
-            App::setLocale($locale);
-            Session::put('locale',$locale);
-        }
+        $locale = Session::get('locale') ?? 'my';
+        Session::put('locale',$locale);
+        App::setLocale($locale);
+
         return $next($request);
     }
 }
