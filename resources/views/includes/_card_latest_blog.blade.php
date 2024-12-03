@@ -1,8 +1,8 @@
-<div class="carousel-item active">
+<div class="carousel-item">
     <div class="card card-blog">
-        <img src="assets/images/eggplant.webp" class="card-img-top h-50" alt="blog image">
+        <img src="{{asset('assets/images/eggplant.webp')}}" class="card-img-top h-50" alt="blog image">
         <div class="card-body">
-            <a href="blog-detail.php" class="card-title text-decoration-none text-dark fw-bolder fs-5">
+            <a href="{{ route('blogs.detail',['id' => '2']) }}" class="card-title text-decoration-none text-dark fw-bolder fs-5">
                 How to plant eggplants?
             </a>
             <small class="card-subtitle d-block"><i>by Author / 20 sep 2024</i></small>
@@ -16,8 +16,8 @@
         </div>
 
         <div class="card-footer">
-            <a href="blog-detail.php" class="card-link text-dark"><small>Continue Reading</small></a>
-            <a href="blog-detail.php" class="card-link text-decoration-none dark-green float-end">
+            <a href="{{ route('blogs.detail',['id' => '2']) }}" class="card-link text-dark"><small>Continue Reading</small></a>
+            <a href="{{ route('blogs.detail',['id' => '2']) }}" class="card-link text-decoration-none dark-green float-end">
                 <i class="far fa-comment"></i>
                 <span class="px-1 text-dark">5</span>
             </a>

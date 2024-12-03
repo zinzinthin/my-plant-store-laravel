@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 class BlogController extends Controller
 {
     public function index(){
-        return view("blog");
+        return view("blogs.index");
+    }
+
+    public function detail($id){
+        return view("blogs.detail");
     }
 }

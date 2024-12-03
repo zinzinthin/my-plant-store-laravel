@@ -21,7 +21,11 @@ Route::group(['prefix' => '/products'],function(){
 
 
 //blogs
-Route::get('/blogs',[BlogController::class,'index'])->name('blogs.index');
+Route::group(['prefix' => '/blogs'],function(){
+    Route::get('/',[BlogController::class,'index'])->name('blogs.index');
+    Route::get('/detail/{id}',[BlogController::class,'detail'])->name('blogs.detail');
+});
+
 
 //contact
 Route::get('/contact',[ContactController::class,'index'])->name('contact');

@@ -29,21 +29,21 @@
         <h5 class="shadow-sm p-3">RECENT POSTS</h5>
         <div class="recent-post p-3">
             <div class="d-flex align-items-center w-100 border my-3">
-                <img src="assets/images/plant-health.jpg" class="img-fluid rounded-start w-25 h-100" alt="">
+                <img src="{{asset('assets/images/plant-health.jpg')}}" class="img-fluid rounded-start w-25 h-100" alt="">
                 <div class="px-3 ">
                     <small class="text-decoration-line-throug">Oct 3 2024</small>
                     <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>
                 </div>
             </div>
             <div class="d-flex align-items-center w-100 border my-3">
-                <img src="assets/images/plant-health.jpg" class="img-fluid rounded-start w-25 h-100" alt="">
+                <img src="{{asset('assets/images/plant-health.jpg')}}" class="img-fluid rounded-start w-25 h-100" alt="">
                 <div class="px-3 ">
                     <small class="text-decoration-line-throug">Oct 3 2024</small>
                     <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>
                 </div>
             </div>
             <div class="d-flex align-items-center w-100 border my-3">
-                <img src="assets/images/plant-health.jpg" class="img-fluid rounded-start w-25 h-100" alt="">
+                <img src="{{asset('assets/images/plant-health.jpg')}}" class="img-fluid rounded-start w-25 h-100" alt="">
                 <div class="px-3 ">
                     <small class="text-decoration-line-throug">Oct 3 2024</small>
                     <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>

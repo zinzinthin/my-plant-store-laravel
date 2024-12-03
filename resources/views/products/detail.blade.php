@@ -1,4 +1,4 @@
-@extends('../layouts.app')
+@extends('layouts.app')
 
 @section('title','Shop')
 
@@ -80,7 +80,7 @@
 
                 <a href="{{ url()->previous() }}" class="btn-previous text-decoration-none text-dark">
                     <span class="pe-2"><i class="fas fa-long-arrow-alt-left"></i></span>
-                    Go to Perious Page
+                    Perious Page
                 </a>
             </div>
 
