@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title','Loyal Growth')</title>
 
-    <link rel="shortcut icon" href="assets/images/icons/logo.png" type="image/png">
+    <link rel="shortcut icon" href="{{asset('assets/images/icons/logo.png" type="image/png')}}">
     <!-- bootstrap css1 js1 -->
-    <link rel="stylesheet" href="assets/css/bootstrap5.2.min.css">
+    <link rel="stylesheet" href="{{asset('assets/css/bootstrap5.2.min.css')}}">
     <!-- fontawesome css1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <!-- custom css1 js1 -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
 </head>
 
 <body>
@@ -30,11 +30,11 @@
 <script src='https://use.fontawesome.com/releases/v5.2.0/js/all.js'></script> -->
 
     <!-- jquery js1 -->
-    <script src="assets/js/jquery.js"></script>
+    <script src="{{asset('assets/js/jquery.js')}}"></script>
     <!-- bootstrap css1 js1 -->
-    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="{{asset('assets/js/bootstrap.bundle.min.js')}}"></script>
     <!-- custom css1 js1 -->
-    <script src="assets/js/style.js"></script>
+    <script src="{{asset('assets/js/style.js')}}"></script>
 
 </body>
 

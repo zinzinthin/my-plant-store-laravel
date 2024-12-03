@@ -507,6 +507,11 @@ a {
   border: 1px solid var(--theme-dark-green);
 }
 
+.btn-previous:hover{
+  text-decoration: underline !important;
+  color: var(--theme-dark-green) !important;
+}
+
 /* /Shop Detail Page */
 
 /* Blog Page */

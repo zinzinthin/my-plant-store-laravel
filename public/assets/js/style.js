@@ -111,56 +111,6 @@ function quickViewModal() {
   });
 }
 
-function clickContent() {
-  //.plant-type .card-link,.link-shop-detail,.shop-detail,.card-blog a,.dropdown-item,.auth a
-  $('a').click(function (e) {
-
-    e.preventDefault();
-
-    let url = $(this).attr('href');
-    let activeurl;
-    switch (url) {
-      case "shop-detail.php":
-        activeurl = 'shop.php';
-        break;
-
-      case "blog-detail.php":
-        activeurl = 'blog.php';
-        break;
-
-      default:
-        activeurl = '';
-
-    }
-
-    $('#navbarContent .nav-link').removeClass('active');
-    $(`#navbarContent .nav-link[href="${activeurl}"]`).addClass('active');
-    $('.navbar-collapse').collapse('hide');
-    switchContent(url);
-  });
-}
-
-function switchContent(url) {
-  $.ajax({
-    url: url,
-    type: 'GET',
-    success: function (respone) {
-
-      $('.content').html(respone);
-
-      toggleNav();
-      carouselControl();
-      quickViewModal();
-      clickContent();
-      shopItemScale();
-
-    },
-    error: function (xhr, status, error) {
-      $('.content').html("<p class='text-center fs-3 mt-5'>Content not found....</p>");
-    }
-  });
-
-}
 
  //image gallery carousel => scale and rotate imgae on mouse event
 function shopItemScale() {

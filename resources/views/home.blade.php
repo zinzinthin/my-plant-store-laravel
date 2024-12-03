@@ -58,7 +58,7 @@
                     <div class="ps-3 w-50">
                         <p class="fs-5">Big Sale Products</p>
                         <h2 class="mb-5">Plants <br /> For Healths</h2>
-                        <a href="shop.php" class="card-link dark-green">SHOP NOW</a>
+                        <a href="{{route('products.collection',['collection_name' => 'healths']) }}" class="card-link dark-green">SHOP NOW</a>
                     </div>
                     <img src="assets/images/plant-indoor.webp" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
                 </div>
@@ -70,7 +70,7 @@
                     <div class="ps-3 w-50">
                         <p class="fs-5">Top Products</p>
                         <h2 class="mb-5">Plants <br /> For Indoor</h2>
-                        <a href="shop.php" class="card-link dark-green">SHOP NOW</a>
+                        <a href="{{ route('products.collection',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
                     </div>
                     <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
 
@@ -130,7 +130,7 @@
                         <div class="carousel-inner">
 
                             <div class="carousel-item active">
-                                <a href="shop-detail.php" class="link-shop-detail">
+                                <a href="{{route('products.detail',['id' => $i])}}" class="link-shop-detail">
                                     <div class="card card-plant shadow-sm">
                                         <div class="position-relative">
                                             <div class="card-image">
@@ -178,7 +178,7 @@
                         <div class="carousel-inner">
 
                             <div class="carousel-item active">
-                                <a href="shop-detail.php" class="link-shop-detail">
+                                <a href="{{route('products.detail',['id' => $i])}}" class="link-shop-detail">
                                     <div class="card card-plant shadow-sm">
                                         <div class="position-relative">
                                             <div class="card-image">

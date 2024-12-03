@@ -1,4 +1,4 @@
-<a href="shop-detail.php" class="shop-detail">
+<a href='{{ url("products/detail/{$i}") }}' class="shop-detail">
     <div class="card card-plant shadow-sm my-3">
         <div class="position-relative">
             <div class="card-image">

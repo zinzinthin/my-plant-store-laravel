@@ -6,8 +6,8 @@
             <li class="nav-item dropdown">
                 <a href="javascript:void(0)" id="dropdownLanguage" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">LANGUAGE&nbsp;</a>
                 <ul class="dropdown-menu" aria-labelledby="dropdownLanguage">
-                    <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="assets/images/icons/flag-my.png" class="pe-2" width="25" height="20" alt="" srcset="">Myanmar</a></li>
-                    <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="assets/images/icons/flag-en.png" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
+                    <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-my.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">Myanmar</a></li>
+                    <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-en.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
                 </ul>
             </li>
         </ul>
@@ -88,23 +88,23 @@
 
             <ul class="dropdown-menu w-100">
 
-                <li><a class="dropdown-item" href="javascript:void(0)"><img src="assets/images/icons/flower.jpeg" class="rounded-circle me-2" width="30" height="30" alt="flower" />Flowers</a></li>
-                <li><a class="dropdown-item" href="javascript:void(0)"><img src="assets/images/icons/rice.png" class="rounded-circle me-2" width="30" height="30" alt="seed" />Seeds</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/flower.jpeg')}}" class="rounded-circle me-2" width="30" height="30" alt="flower" />Flowers</a></li>
+                <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/rice.png')}}" class="rounded-circle me-2" width="30" height="30" alt="seed" />Seeds</a></li>
 
                 <li class="dropend">
                     <a href="javascript:void(0)"
                         class="dropdown-item custom"
                         role="button"
                         data-bs-toggle="dropdown">
-                        <img src="assets/images/icons/vegetable.webp" class="rounded-circle me-2" width="30" height="30" alt="vegetable" />Vegetables
+                        <img src="{{asset('assets/images/icons/vegetable.webp')}}" class="rounded-circle me-2" width="30" height="30" alt="vegetable" />Vegetables
                         <small><i class="fas fa-plus fa-sm"></i></small>
                     </a>
                     <ul class="dropdown-menu w-100">
                         <li><a class="dropdown-item" href="javascript:void(0)">
-                                <img src="assets/images/icons/fruit.png" class="rounded-circle bg-white me-2" width="30" height="30" alt="vegetable" />Fruits
+                                <img src="{{asset('assets/images/icons/fruit.png')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="vegetable" />Fruits
                             </a>
                         </li>
-                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="assets/images/icons/leaf.webp" class="rounded-circle bg-white me-2" width="30" height="30" alt="vegetable" />Leafy greens</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/leaf.webp')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="vegetable" />Leafy greens</a></li>
                     </ul>
                 </li>
 
@@ -114,12 +114,12 @@
                         role="button"
                         data-bs-toggle="dropdown"
                         aria-expanded="false">
-                        <img src="assets/images/icons/trees.png" class="rounded-circle bg-white me-2" width="30" height="30" alt="tree" />Trees
+                        <img src="{{asset('assets/images/icons/trees.png')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="tree" />Trees
                         <small><i class="fas fa-plus fa-sm"></i></small>
                     </a>
                     <ul class="dropdown-menu w-100">
-                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="assets/images/icons/mango.jpeg" class="rounded-circle bg-white me-2" width="30" height="30" alt="drupe" />Drupes</a></li>
-                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="assets/images/icons/nut.png" class="rounded-circle bg-white me-2" width="30" height="30" alt="nut" />Nut</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/mango.jpeg')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="drupe" />Drupes</a></li>
+                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/nut.png')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="nut" />Nut</a></li>
 
                         <li class="dropend">
                             <a href="javascript:void(0)"
@@ -127,12 +127,12 @@
                                 role="button"
                                 data-bs-toggle="dropdown"
                                 aria-expanded="false">
-                                <img src="assets/images/icons/trees.jpeg" class="rounded-circle bg-white me-2" width="30" height="30" alt="timber" />Timber
+                                <img src="{{asset('assets/images/icons/trees.jpeg')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="timber" />Timber
                                 <small><i class="fas fa-plus fa-sm"></i></small>
                             </a>
                             <ul class="dropdown-menu w-100">
-                                <li><a class="dropdown-item" href="javascript:void(0)"><img src="assets/images/icons/hardwood.jpeg" class="rounded-circle bg-white me-2" width="30" height="30" alt="hard wood" />Hardwoods</a></li>
-                                <li><a class="dropdown-item" href="javascript:void(0)"><img src="assets/images/icons/softwood.jpeg" class="rounded-circle bg-white me-2" width="30" height="30" alt="soft wood" />Softwoods</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/hardwood.jpeg')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="hard wood" />Hardwoods</a></li>
+                                <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/softwood.jpeg')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="soft wood" />Softwoods</a></li>
                             </ul>
                         </li>
 
@@ -146,13 +146,13 @@
 
             <ul class="navbar-nav text-nowrap  border-start ps-3">
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('home')}}" class="nav-link py-lg-0 {{request()->routeIs('home')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>HOME</a></li>
-                <li class="nav-item px-lg-3 my-2"><a href="{{route('shop.index')}}" class="nav-link py-lg-0 {{request()->routeIs('shop.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-store"></i></span>SHOP</a></li>
-                <li class="nav-item px-lg-3 my-2"><a href="{{route('blog.index')}}" class="nav-link py-lg-0 {{request()->routeIs('blog.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fab fa-blogger"></i></span>BLOG</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href="{{route('products.index')}}" class="nav-link py-lg-0 {{request()->routeIs('products.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-store"></i></span>SHOP</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href="{{route('blogs.index')}}" class="nav-link py-lg-0 {{request()->routeIs('blogs.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fab fa-blogger"></i></span>BLOG</a></li>
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('contact')}}" class="nav-link py-lg-0 {{request()->routeIs('contact')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-location-arrow"></i></span>CONTACT</a></li>
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('aboutus')}}" class="nav-link py-0 {{request()->routeIs('aboutus')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-info-circle"></i></span>ABOUT US</a></li>
             </ul>
             <div class="d-lg-none d-block call-support">
-                <p class="text-center "> <img src="assets/images/icons/call-support.png" width="30px" height="30px" alt="" srcset=""> : +95 9256557395</p>
+                <p class="text-center "> <img src="{{asset('assets/images/icons/call-support.png')}}" width="30px" height="30px" alt="" srcset=""> : +95 9256557395</p>
             </div>
 
         </div>

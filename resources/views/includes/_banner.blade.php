@@ -4,7 +4,7 @@
             <div class="carousel-caption">
                 <h1 class="fw-bolder">BEST SALE</h1>
                 <h4 class="my-4">Discount <span class="dark-green fs-5">30% Off</span> for Loyal Growth Member</h4>
-                <a href="javascript:void(0)" class="btn btn-dark text-white btn-discover">SHOP NOW</a>
+                <a href="{{route('products.index')}}" class="btn btn-dark text-white btn-discover">SHOP NOW</a>
             </div>
             <div class="wrapper-banner-img wrapper-banner-img  float-end d-none d-sm-block">
                 <img src="assets/images/smallplant.jpeg" class="img-fluid w-100 h-100"
@@ -16,7 +16,7 @@
             <div class="carousel-caption">
                 <h1 class="fw-bolder">RAINY SALE</h1>
                 <h4 class="my-4">Discount <span class="dark-green fs-5">50% Off</span> for Loyal Growth Member</h4>
-                <a href="javascript:void(0)" class="btn btn-dark text-white">SHOP NOW</a>
+                <a href="{{route('products.index')}}" class="btn btn-dark text-white">SHOP NOW</a>
             </div>
             <div class="wrapper-banner-img wrapper-banner-img  float-end d-none d-sm-block">
                 <img src="assets/images/rose.webp" class="img-fluid w-100 h-100"
@@ -27,7 +27,7 @@
             <div class="carousel-caption">
                 <h1 class="fw-bolder">BIG SALE</h1>
                 <h4 class="my-4">Discount <span class="dark-green fs-5">10% Off</span> for Loyal Growth Member</h4>
-                <a href="javascript:void(0)" class="btn btn-dark text-white">SHOP NOW</a>
+                <a href="{{route('products.index')}}" class="btn btn-dark text-white">SHOP NOW</a>
             </div>
             <div class="wrapper-banner-img wrapper-banner-img  float-end d-none d-sm-block">
                 <img src="assets/images/rice.jpg" class="img-fluid w-100 h-100"

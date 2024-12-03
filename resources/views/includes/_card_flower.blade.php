@@ -1,5 +1,5 @@
 <div class="carousel-item active">
-    <a href="shop-detail.php" class="link-shop-detail">
+    <a href="{{route('products.detail',['id' => $i])}}" class="link-shop-detail">
         <div class="card card-plant shadow-sm">
             <div class="position-relative">
                 <div class="card-image">
@@ -24,7 +24,7 @@
         </div>
     </a>
 
-    <a href="shop-detail.php" class="link-shop-detail">
+    <a href="{{route('products.detail',['id' => $i])}}" class="link-shop-detail">
         <div class="card card-plant shadow-sm">
             <div class="position-relative">
                 <div class="card-image">
