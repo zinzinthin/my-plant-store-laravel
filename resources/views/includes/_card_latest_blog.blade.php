@@ -1,4 +1,4 @@
-<div class="carousel-item">
+<div class="carousel-item active">
     <div class="card card-blog">
         <img src="{{asset('assets/images/eggplant.webp')}}" class="card-img-top h-50" alt="blog image">
         <div class="card-body">

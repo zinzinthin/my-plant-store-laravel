@@ -6,7 +6,7 @@
 
 @include('includes._banner')
 
-<!-- start container - our services, plant types, new arrivals -->
+<!-- start container - our services, plant collections, new arrivals -->
 <div class="container-lg">
 
     <!-- our services -->
@@ -50,10 +50,10 @@
     </section>
     <!-- /our services -->
 
-    <!--plant types  -->
-    <secton class="row plant-type g-3 gx-lg-5 gy-lg-0 my-5">
-        <div class="col-lg-6">
-            <div class="card shadow">
+    <!--plant collections  -->
+    <secton class="plant-collection my-5">
+        
+            <div class="card shadow me-3 me-lg-5">
                 <div class="d-flex align-items-center w-100 h-100">
                     <div class="ps-3 w-50">
                         <p class="fs-5">Big Sale Products</p>
@@ -63,8 +63,19 @@
                     <img src="assets/images/plant-indoor.webp" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
                 </div>
             </div>
-        </div>
-        <div class="col-lg-6">
+       
+            <div class="card shadow me-3 me-lg-5">
+                <div class="d-flex align-items-center w-100 h-100">
+                    <div class="ps-3 w-50">
+                        <p class="fs-5">Top Products</p>
+                        <h2 class="mb-5">Plants <br /> For Indoor</h2>
+                        <a href="{{ route('products.collection',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
+                    </div>
+                    <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
+
+                </div>
+            </div>
+        
             <div class="card shadow">
                 <div class="d-flex align-items-center w-100 h-100">
                     <div class="ps-3 w-50">
@@ -76,10 +87,10 @@
 
                 </div>
             </div>
-        </div>
+       
 
     </secton>
-    <!-- /plant types -->
+    <!-- /plant collections -->
 
     <!-- new arrivals -->
     <section class="new-arrival my-5">
@@ -224,7 +235,7 @@
     </section>
     <!-- /new arrivals -->
 </div>
-<!-- end container - our services, plant types, new arrivals -->
+<!-- end container - our services, plant collections, new arrivals -->
 
 <!-- start container fluid - today deals, preorder, latest blog -->
 <div class="container-fluid">

@@ -115,7 +115,7 @@ a {
 
   text-wrap: nowrap;
 
-  background:green;
+  background: green;
 
   position: relative;
 
@@ -147,16 +147,16 @@ a {
 
   background-image: url('../images/icons/plant.gif');
   background-position: center;
-  background-size:0%;
-  background-repeat:no-repeat;
+  background-size: 0%;
+  background-repeat: no-repeat;
 
   z-index: 2;
 
-  animation:logo 7s infinite 0.5s ease-in-out;
-  
+  animation: logo 7s infinite 0.5s ease-in-out;
+
 }
 
-.logo::after{
+.logo::after {
   content: "";
   width: 90%;
   height: 90%;
@@ -169,17 +169,17 @@ a {
   transform: translateX(-50%) translateY(-50%);
 
   clip-path: polygon(1% 35%, 50% 1%, 100% 35%, 100% 100%, 1% 100%);
- 
+
   z-index: 1;
 }
 
-.navbar-brand h6{
+.navbar-brand h6 {
   color: transparent;
   font-size: 18px;
   font-family: Poppins !important;
   font-style: italic;
 
-  -webkit-text-stroke: 1.3px rgb(51, 211, 51); 
+  -webkit-text-stroke: 1.3px rgb(51, 211, 51);
 }
 
 .notibar {
@@ -221,7 +221,7 @@ a {
   transition: color .5s;
 }
 
-#navbarContent .nav-link{
+#navbarContent .nav-link {
   font-size: 15px;
 }
 
@@ -259,9 +259,9 @@ a {
   font-weight: bold;
 }
 
-.dropdown-item:active{
-  color: var(--theme-white)!important;
-  background-color:var(--theme-dark-green);
+.dropdown-item:active {
+  color: var(--theme-white) !important;
+  background-color: var(--theme-dark-green);
 }
 
 .wrapper-category .dropdown .dropdown-menu {
@@ -333,9 +333,22 @@ a {
   height: 120px;
 }
 
-/* Home Page => plant type(health,indoor...*/
-.plant-type .card {
+/* Home Page => plant collections(health,indoor...*/
+.plant-collection{
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+
+  scrollbar-width: none; /*Firebox */
+}
+
+.plant-collection::-webkit-scrollbar{
+  display: none;
+}
+
+.plant-collection .card {
   height: 280px;
+  flex: 0 0 auto;
 }
 
 /* Home Page => plant carousel*/
@@ -507,7 +520,7 @@ a {
   border: 1px solid var(--theme-dark-green);
 }
 
-.btn-previous:hover{
+.btn-previous:hover {
   text-decoration: underline !important;
   color: var(--theme-dark-green) !important;
 }
@@ -535,7 +548,7 @@ a {
 }
 
 /* Contact */
-.map{
+.map {
   background-image: url(../images/icons/loading.gif);
   background-position: center;
   background-repeat: no-repeat;
@@ -587,19 +600,21 @@ footer .underline {
 }
 
 @keyframes logo {
-  0%{
+  0% {
     height: 0;
     background-size: 0%;
     opacity: 1;
   }
-  75%{
+
+  75% {
     height: 100%;
-    background-size:100%;
+    background-size: 100%;
     opacity: .7;
   }
-  100%{
+
+  100% {
     height: 100%;
-    background-size:100%;
+    background-size: 100%;
     opacity: 0;
   }
 }
