@@ -6,7 +6,7 @@
     <div class="container-lg mb-5">
         <div class="row my-3">
             <div class="col-lg-3 order-2 order-lg-1 custom-searchbar p-lg-0">
-                @include('includes._sidebar_shop')
+                @include('products._sidebar')
             </div>
 
             <div class="col-lg-9 order-1 order-lg-2">
@@ -32,7 +32,7 @@
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 my-3">
                     @for ($i = 1; $i <= 9; $i++)
                         <div class="col">
-                            @include('includes._card_shop')
+                            @include('includes.cards._shop')
                         </div>
                     @endfor
 
@@ -58,7 +58,5 @@
 
         </div>
     </div>
-    <!-- start modal section -->
-    @include('includes._modal_quickview')
-    <!-- end modal section -->
+
 @endsection

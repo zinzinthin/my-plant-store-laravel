@@ -25,7 +25,7 @@
                 </div>
             </div>
 
-           @include('includes._card_blog')
+           @include('includes.cards._blog')
 
             <div class="nav d-flex justify-content-center mb-5">
                 <ul class="pagination my-3">
@@ -44,7 +44,7 @@
         </div>
 
         <div class="col-lg-4">
-            @include('includes._sidebar_blog')
+            @include('blogs._sidebar')
         </div>
     </div>
 </div>

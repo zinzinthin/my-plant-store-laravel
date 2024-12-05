@@ -2,7 +2,7 @@
 
 @section('content')
 
-@include('includes._banner')
+@include('includes.banners._home')
 
 <!-- start container - our services, plant collections, new arrivals -->
 <div class="container-lg">
@@ -119,7 +119,7 @@
                     <div class="carousel-inner">
 
                         @for($i=1;$i<=10;$i++)
-                            @include("includes._card_flower")
+                            @include("includes.cards._flower")
                             @endfor
 
                             </div>
@@ -247,7 +247,7 @@
         <div id="carouselToday" class="carousel carousel-plant carousel-dark">
             <div class="carousel-inner">
                 @for($i=1;$i<=10;$i++)
-                    @include('includes._card_today_deal')
+                    @include('includes.cards._today_deal')
                     @endfor
                     </div>
                     <button class="carousel-control-prev" type="button" data-bs-target="#carouselToday" data-bs-slide="prev">
@@ -273,7 +273,7 @@
             <div class="carousel-inner">
 
                 @for($i=1;$i<=5;$i++)
-                    @include('includes._card_preorder')
+                    @include('includes.cards._preorder')
                     @endfor
 
                     </div>
@@ -301,7 +301,7 @@
                 <div class="carousel-inner">
 
                     @for($i=1;$i<=5;$i++)
-                        @include('includes._card_latest_blog')
+                        @include('includes.cards._latest_blog')
                         @endfor
 
                         </div>
@@ -320,9 +320,5 @@
 
 </div>
 <!-- end container fluid - today deals, preorder, latest blog -->
-
-<!-- start modal section -->
-@include('includes._modal_quickview')
-<!-- end modal section -->
 
 @endsection

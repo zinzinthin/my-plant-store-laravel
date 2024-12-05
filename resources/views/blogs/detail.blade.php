@@ -5,7 +5,7 @@
     <div class="row">
 
         <div class="col-lg-4 order-2 order-lg-1">
-            @include('includes._sidebar_blog')
+            @include('blogs._sidebar')
         </div>
 
         <div class="col-lg-8 order-1 order-lg-2 py-5">
