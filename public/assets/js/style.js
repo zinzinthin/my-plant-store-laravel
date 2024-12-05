@@ -10,6 +10,30 @@ $(document).ready(function () {
   $('.btn-close').click(function () {
     $('.navbar-collapse').collapse('hide');
   });
+
+  $('#registerLink').on('click',function(){
+    $(this).hide();
+    $('#loginLink').show();
+
+    $('#authModal .card-title').text("Register");
+    $('#authModal .modal-footer span').text("Already have an account?");
+
+    $('#loginForm').hide();
+    $('#registerForm').show();
+
+  });
+
+  $('#loginLink').on('click',function(){
+    $(this).hide();
+    $('#registerLink').show();
+
+    $('#authModal .card-title').text("Login");
+    $('#authModal .modal-footer span').text("Create account?");
+    
+    $('#registerForm').hide();
+    $('#loginForm').show();
+
+  });
  
   toggleNav();
   carouselControl();

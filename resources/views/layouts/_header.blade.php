@@ -46,14 +46,14 @@
                     </a>
 
                     <div class="dropdown">
-                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="Account" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="Account" data-bs-toggle="modal" data-bs-target="#authModal">
                             <i class="fas fa-user-cog fa-lg"></i>
                         </a>
-                        <ul class="dropdown-menu d-none" aria-labelledby="userDropdown">
+                        <!-- <ul class="dropdown-menu d-none" aria-labelledby="userDropdown">
                             <li><a href="layouts/auth/login.php" class="dropdown-item text-uppercase">Sign In</a></li>
                             <li><a href="javascript:void(0)" class="dropdown-item">Checkout</a></li>
                             <li><a href="javascript:void(0)" class="dropdown-item">Wishlist</a></li>
-                        </ul>
+                        </ul> -->
                     </div>
                 </div>
             </div>

@@ -24,7 +24,8 @@
     @include('layouts._footer')
 
     <!-- start modal section -->
-     @include('includes.modals._login')
+     @include('includes.modals._auth')
+    
      @include('includes.modals._quickview')
     <!-- end modal section -->
 
