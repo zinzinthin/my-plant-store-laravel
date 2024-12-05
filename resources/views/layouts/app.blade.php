@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title','Loyal Growth')</title>
+    <title>@yield('title','Loyal Growth Nursery')</title>
 
     <link rel="shortcut icon" href="{{asset('assets/images/icons/logo.png')}}" type="image/png">
     <!-- bootstrap css1 js1 -->

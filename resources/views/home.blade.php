@@ -1,7 +1,5 @@
 @extends('layouts.app')
 
-@section('title','Loyal Growth')
-
 @section('content')
 
 @include('includes._banner')

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-
+@section('title',"Contact")
 @section('content')
 <div class="map" style="height: 500px;">
 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2510.849473372629!2d97.38035992524755!3d16.78341797899725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c2eb0027f9fd4f%3A0xf0b7bd03ded70b2a!2sLoyal%20Growth%20Nursery!5e0!3m2!1sen!2smm!4v1728030487549!5m2!1sen!2smm" class="w-100 h-100" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

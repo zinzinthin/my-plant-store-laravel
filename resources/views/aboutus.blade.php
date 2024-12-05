@@ -1,5 +1,5 @@
 @extends('layouts.app')
-
+@section('title',"About Us")
 @section('content')
 
 <div class="container pt-md-5 pb-5">

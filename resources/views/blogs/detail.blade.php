@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('titel','Blog')
+@section('title','Blog')
 @section('content')
 <div class="container">
     <div class="row">

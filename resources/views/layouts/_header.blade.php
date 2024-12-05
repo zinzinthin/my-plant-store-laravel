@@ -53,7 +53,7 @@
                             <i class="fas fa-user-cog fa-lg"></i>
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="userDropdown">
-                            <li><a href="layouts/auth/login.php" class="dropdown-item">Profile</a></li>
+                            <li><a href="layouts/auth/login.php" class="dropdown-item">Account</a></li>
                             <li><a href="javascript:void(0)" class="dropdown-item">Checkout</a></li>
                             <li><a href="javascript:void(0)" class="dropdown-item">Wishlist</a></li>
                         </ul>
