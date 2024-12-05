@@ -495,15 +495,7 @@ a {
   width: 25%;
   height: 25%;
   position: absolute;
-  transition: transform 1.5s linear;
-}
-
-.img-box .img-scale.scaled {
-  transform: scale3d(2, 2, 2) rotateY(180deg);
-}
-
-.img-box .img-scale.scaled-4x {
-  transform: scale(3.5);
+  transition: transform 2s linear;
 }
 
 .thumnail .img-fluid {

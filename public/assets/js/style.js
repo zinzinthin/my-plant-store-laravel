@@ -10,7 +10,8 @@ $(document).ready(function () {
   $('.btn-close').click(function () {
     $('.navbar-collapse').collapse('hide');
   });
-
+  
+  //modal
   $('#registerLink').on('click',function(){
     $(this).hide();
     $('#loginLink').show();
@@ -34,10 +35,16 @@ $(document).ready(function () {
     $('#loginForm').show();
 
   });
+
+  $('.show-modal').click(function (event) {
+    event.preventDefault();
+    $('.modal-quickview').modal('show');
+  });
+
  
   toggleNav();
   carouselControl();
-  showModal();
+  shopItemScale();
 
 });
 
@@ -128,18 +135,6 @@ function carouselControl() {
   }
 }
 
-function showModal() {
-  $('.show-modal').click(function (event) {
-    event.preventDefault();
-    $('.modal-quickview').modal('show');
-  });
-
-  // $('#userDropdown').click(()=>{
-  //   $('#loginModal').modal('show');
-  // });
-}
-
-
  //image gallery carousel => scale and rotate imgae on mouse event
 function shopItemScale() {
   $('.img-box').mousemove(function (event) {
@@ -160,21 +155,16 @@ function shopItemScale() {
         left: left + 'px',
         top: top + 'px'
       });
-
-      $('.img-scale').addClass('scaled'); // Add scaling and 360-degree rotation class
     }
   });
 
-  $('.img-box').mouseleave(function () {
-    $('.img-scale').removeClass('scaled scaled-4x'); // Remove scaling and rotation when the mouse leaves the container
-  });
-
-  $('.img-scale').mouseenter(function () {
-    $(this).addClass('scaled-4x');
-  });
-
-  $('.img-scale').mouseleave(function () {
-    $(this).removeClass('scaled-4x');
+  $('.img-box').on('mouseenter',function(){
+    $('.img-scale').css('transform','scale(3)');
+  }).on('mouseleave',function(){
+    $('.img-scale').css('transform','rotateY(180deg)');
+    setTimeout(()=>{
+      $('.img-scale').css('transform','scale(1)');
+    },1000);
   });
 
   $('.thumnail .img-fluid').click(function () {
