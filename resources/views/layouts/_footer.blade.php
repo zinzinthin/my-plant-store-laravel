@@ -6,7 +6,7 @@
                         <h5>Information</h5>
                         <div class="underline"></div>
                         <ul class="nav flex-column py-4">
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link">My Account</a></li>
+                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link" data-bs-toggle="modal" data-bs-target="#authModal">My Account</a></li>
                             <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Shopping Cart</a></li>
                             <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Checkout</a></li>
                             <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Wishlist</a></li>
@@ -31,8 +31,8 @@
                         <h5>Customer Service</h5>
                         <div class="underline"></div>
                         <ul class="nav flex-column py-4">
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Contact Us</a></li>
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Site Map</a></li>
+                            <li class="nav-item"><a href="{{route('contact')}}" class="nav-link">Contact Us</a></li>
+                            <li class="nav-item"><a href="https://maps.app.goo.gl/ZKM5AePKwBZJwu5Y6" target="_blank" class="nav-link">Site Map</a></li>
                             <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Feedback</a></li>
                             <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Help</a></li>
                         </ul>
