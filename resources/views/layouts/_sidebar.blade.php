@@ -28,7 +28,7 @@
         </a>
 
         <div class="dropdown">
-            <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="Account" data-bs-toggle="modal" data-bs-target="#loginModal">
+            <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="Account" data-bs-toggle="modal" data-bs-target="#authModal">
                 <i class="fas fa-user-cog fa-lg"></i>
             </a>
             <ul class="dropdown-menu d-none" aria-labelledby="userDropdown">
