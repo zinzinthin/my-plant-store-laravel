@@ -13,7 +13,7 @@ $(document).ready(function () {
  
   toggleNav();
   carouselControl();
-  quickViewModal();
+  showModal();
 
 });
 
@@ -104,11 +104,15 @@ function carouselControl() {
   }
 }
 
-function quickViewModal() {
+function showModal() {
   $('.show-modal').click(function (event) {
     event.preventDefault();
     $('.modal-quickview').modal('show');
   });
+
+  // $('#userDropdown').click(()=>{
+  //   $('#loginModal').modal('show');
+  // });
 }
 
 

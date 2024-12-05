@@ -2,11 +2,9 @@
 
 use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\BlogController;
-use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
 //home

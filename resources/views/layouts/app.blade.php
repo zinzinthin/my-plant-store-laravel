@@ -23,6 +23,10 @@
 
     @include('layouts._footer')
 
+    <!-- start modal section -->
+     @include('includes._modal_login')
+    <!-- end modal section -->
+
 
     <!-- main js -->
     <!-- <script src="https://code.jquery.com/jquery-3.7.1.js"></script> 

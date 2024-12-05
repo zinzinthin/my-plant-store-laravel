@@ -33,27 +33,24 @@
                 </form>
 
                 <div class="notibar d-flex justify-content-center border-start border-end py-1">
-                    <div class="dropdown mx-3">
-                        <a href="javascript:void(0)" id="shoppingCartDropdown" class="text-decoration-none" role="buttom" data-bs-toggle="dropdown">
-                            <i class="fas fa-cart-arrow-down fa-lg"></i>
-                            <span class="badge bg-light-green rounded-circle position-absolute top-0 translate-middle">1</span>
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="shoppingCartDropdown">
-                            <li><a href="javascript:void(0)" class="dropdown-item">Cart is empty.</a></li>
-                        </ul>
-                    </div>
-                    <div class="mx-3">
-                        <a href="javascript:void(0)" class="text-decoration-none position-relative">
-                            <i class="fas fa-bell fa-lg"></i>
-                            <span class="badge bg-danger rounded-circle position-absolute top-0 translate-middle">5</span>
-                        </a>
-                    </div>
-                    <div class="dropdown mx-3">
-                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" data-bs-toggle="dropdown">
+
+                    <a href="javascript:void(0)" id="" class="text-decoration-none me-3" title="Cart is empty">
+                        <i class="fas fa-cart-arrow-down fa-lg"></i>
+                        <span class="badge bg-light-green rounded-circle translate-middle">0</span>
+                    </a>
+
+
+                    <a href="javascript:void(0)" class="text-decoration-none position-relative me-3" title="Notification">
+                        <i class="fas fa-bell fa-lg"></i>
+                        <span class="badge bg-danger rounded-circle translate-middle">5</span>
+                    </a>
+
+                    <div class="dropdown">
+                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="Account" data-bs-toggle="modal" data-bs-target="#loginModal">
                             <i class="fas fa-user-cog fa-lg"></i>
                         </a>
-                        <ul class="dropdown-menu" aria-labelledby="userDropdown">
-                            <li><a href="layouts/auth/login.php" class="dropdown-item">Account</a></li>
+                        <ul class="dropdown-menu d-none" aria-labelledby="userDropdown">
+                            <li><a href="layouts/auth/login.php" class="dropdown-item text-uppercase">Sign In</a></li>
                             <li><a href="javascript:void(0)" class="dropdown-item">Checkout</a></li>
                             <li><a href="javascript:void(0)" class="dropdown-item">Wishlist</a></li>
                         </ul>
@@ -142,7 +139,7 @@
         </div>
         <div id="navbarContent" class="collapse navbar-collapse">
 
-           @include('layouts._sidebar')
+            @include('layouts._sidebar')
 
             <ul class="navbar-nav text-nowrap  border-start ps-3">
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('home')}}" class="nav-link py-lg-0 {{request()->routeIs('home')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>HOME</a></li>
