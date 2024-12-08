@@ -8,12 +8,14 @@ use App\Models\Product;
 class ProductController extends Controller
 {
     public function index(){
+        $count = Product::count();
         $products = Product::paginate(9);
-        return view("products.index",compact("products"));
+        return view("products.index",compact("products","count"));
     }
 
     public function show($collection){
-        return view('products.index',compact('collection'));
+        // return view('products.index',compact('collection'));
+        return "Coming Soon";
     }
 
     public function detail($id){

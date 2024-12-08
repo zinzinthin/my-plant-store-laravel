@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
-        Product::factory()->count(5)->create();
-        ProductImage::factory()->count(15)->create();
+        Product::factory()->count(15)->create();
+        ProductImage::factory()->count(20)->create();
     }
 }
