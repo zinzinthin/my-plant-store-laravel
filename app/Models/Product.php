@@ -10,4 +10,10 @@ class Product extends Model
 {   
     use HasFactory;
     use SoftDeletes;
+
+    protected $fillable = ['name', 'price','description','in_stock','flag',];
+
+    function images(){
+        return $this->hasMany('App\Models\ProductImage');
+    }
 }

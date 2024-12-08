@@ -3,42 +3,31 @@
 @section('title','Product')
 
 @section('content')
+
 <div class="container-lg">
     <div class="row g-5 py-5">
         <div class="col-lg-6">
             <div id="carouselShopDetail" class="carousel slide">
                 <div class="carousel-inner border">
 
-                    <div class="carousel-item active">
+                    @foreach($product->images as $image)
+                    <div class="carousel-item @if($loop->first) active @endif">
                         <div class="img-box">
-                            <img src="{{asset('assets/images/lime.webp')}}" class="img-scale" alt="...">
+                            <img src="{{$image->image_url}}" class="img-scale" alt="$product->name">
                         </div>
 
                     </div>
-                    <div class="carousel-item">
-                        <div class="img-box">
-                            <img src="{{asset('assets/images/lime1.jpeg')}}" class="img-scale" alt="...">
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="img-box">
-                            <img src="{{asset('assets/images/lime.jpeg')}}" class="img-scale" alt="...">
-                        </div>
-                    </div>
+                    @endforeach  
 
                 </div>
             </div>
 
-            <div class="row thumnail mt-3">
-                <div class="col-4">
-                    <img src="{{asset('assets/images/lime.webp')}}" class="card img-fluid active" data-bs-target="#carouselShopDetail" data-bs-slide-to="0" alt="...">
+            <div class="row row-cols-3 g-3 thumnail mt-3">
+                @for($i=0;$i < count($product->images);$i++)
+                <div class="col @if($i == 0) active @endif">
+                    <img src="{{$product->images[$i]->image_url}}" class="card img-fluid" data-bs-target="#carouselShopDetail" data-bs-slide-to="{{$i}}" alt="$product->name">
                 </div>
-                <div class="col-4">
-                    <img src="{{asset('assets/images/lime1.jpeg')}}" class="card img-fluid" data-bs-target="#carouselShopDetail" data-bs-slide-to="1" alt="...">
-                </div>
-                <div class="col-4">
-                    <img src="{{asset('assets/images/lime.jpeg')}}" class="card img-fluid" data-bs-target="#carouselShopDetail" data-bs-slide-to="2" alt="...">
-                </div>
+                @endfor
             </div>
         </div>
         <div class="col-lg-6 shop-item-detail">
@@ -47,7 +36,7 @@
                 <div class="shadow-sm pb-3">
 
                     <h4>{{$product->name}}</h4>
-                    <h6 class="d-inline dark-green pe-2">10000MMK</h6><small class="text-decoration-line-through">{{$product->price}}MMK</small>
+                    <h6 class="d-inline dark-green pe-2">10000 MMK</h6><small class="text-decoration-line-through">{{$product->price}} MMK</small>
                     <div class="d-flex pt-3">
                         <small class="text-center bg-dark text-white rounded-pill p-3 me-2">02 D</small>
                         <small class="text-center bg-dark text-white rounded-pill p-3 me-2">09 Hr</small>
