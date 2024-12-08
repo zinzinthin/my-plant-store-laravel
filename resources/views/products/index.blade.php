@@ -30,11 +30,11 @@
 
                 <!-- show results -->
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 my-3">
-                    @for ($i = 1; $i <= 9; $i++)
+                    @foreach($products as $product)
                         <div class="col">
                             @include('includes.cards._shop')
                         </div>
-                    @endfor
+                    @endforeach
 
                 </div>
 

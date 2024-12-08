@@ -42,27 +42,34 @@
             </div>
         </div>
         <div class="col-lg-6 shop-item-detail">
-            <div class="shadow-sm pb-3">
+            <form action="" method="">
 
-                <h4>Lime</h4>
-                <h6 class="d-inline dark-green pe-2">10000MMK</h6><small class="text-decoration-line-through">12000MMK</small>
-                <div class="d-flex pt-3">
-                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">02 D</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">09 Hr</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">50 Min</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">33 Sec</small>
+                <div class="shadow-sm pb-3">
+
+                    <h4>{{$product->name}}</h4>
+                    <h6 class="d-inline dark-green pe-2">10000MMK</h6><small class="text-decoration-line-through">{{$product->price}}MMK</small>
+                    <div class="d-flex pt-3">
+                        <small class="text-center bg-dark text-white rounded-pill p-3 me-2">02 D</small>
+                        <small class="text-center bg-dark text-white rounded-pill p-3 me-2">09 Hr</small>
+                        <small class="text-center bg-dark text-white rounded-pill p-3 me-2">50 Min</small>
+                        <small class="text-center bg-dark text-white rounded-pill p-3 me-2">33 Sec</small>
+                    </div>
+
                 </div>
 
-            </div>
-            <p class="py-3">
-                There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
-                There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
-                There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
-            </p>
-            <form action="" method="">
-                <div class="input-group mb-5">
-                    <label for="quantity">Quantity : </label>
-                    <input type="number" name="" id="quantity" class="form-control rounded-pill px-3  ms-3" value="1" min="1">
+                <p class="justify-content-between lh-lg py-3">{{$product->description}}</p>
+
+                <div class="input-group pb-3">
+                    <label for="">In Stock <span class="px-3">:</span> </label>
+                    <p id="inStock" class="mx-3">{{$product->in_stock}}</p>
+                </div>
+                <div class="d-flex text-nowrap mb-5">
+                    <label for="quantity" class="me-3">Quantity <span class="px-2">:</span> </label>
+                    <div class="input-group w-50">
+                        <button type="button" id="decreaseBtn" class="btn btn-lg btn-outline-success fw-bold px-4"> - </button>
+                        <input type="number" name="" id="quantity" class="form-control text-center" value="1" min="1">
+                        <button type="button" id="increaseBtn" class="btn btn-lg btn-outline-success fw-bold px-4"> + </button>
+                    </div>
                 </div>
                 <div class="mb-5">
                     <a href="javascript:void(0)" id="btn-add-to-cart" class="btn btn-custom-green me-4 w-50">ADD TO CART</a>

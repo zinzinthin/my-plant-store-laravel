@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Product;
 
 class ProductController extends Controller
 {
     public function index(){
-        return view("products.index");
+        $products = Product::all();
+        return view("products.index",compact("products"));
     }
 
     public function show($collection){
@@ -15,6 +17,7 @@ class ProductController extends Controller
     }
 
     public function detail($id){
-        return view("products.detail",compact('id'));
+        $product = Product::find($id);
+        return view("products.detail",compact('product'));
     }
 }

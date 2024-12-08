@@ -19,7 +19,7 @@ class ProductFactory extends Factory
         return [
             'name' => $this->faker->name,
             'price' => rand(1,100)*1000,
-            'description' => $this->faker->paragraph,
+            'description' => $this->faker->paragraph(25,true),
             'in_stock' => rand(1,100),
             'flag' => $this->faker->boolean,
             'product_type_id' => rand(1,3),

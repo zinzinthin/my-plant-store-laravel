@@ -2,7 +2,7 @@ $(document).ready(function () {
 
   $('[data-bs-toggle="tooltip"]').tooltip();
 
-  $('#navbarContent .nav-link').click(function (e) {  
+  $('#navbarContent .nav-link').click(function (e) {
     $('.navbar-collapse').collapse('hide');
   });
 
@@ -10,9 +10,9 @@ $(document).ready(function () {
   $('.btn-close').click(function () {
     $('.navbar-collapse').collapse('hide');
   });
-  
+
   //modal
-  $('#registerLink').on('click',function(){
+  $('#registerLink').on('click', function () {
     $(this).hide();
     $('#loginLink').show();
 
@@ -24,13 +24,13 @@ $(document).ready(function () {
 
   });
 
-  $('#loginLink').on('click',function(){
+  $('#loginLink').on('click', function () {
     $(this).hide();
     $('#registerLink').show();
 
     $('#authModal .card-title').text("Login");
     $('#authModal .modal-footer span').text("Create account?");
-    
+
     $('#registerForm').hide();
     $('#loginForm').show();
 
@@ -41,7 +41,19 @@ $(document).ready(function () {
     $('.modal-quickview').modal('show');
   });
 
- 
+  $('#decreaseBtn').click(() => {
+    let dec = $('#quantity').val();
+    dec = (dec > 1) ? --dec : 1;
+    $('#quantity').val(dec);
+  });
+  
+  $('#increaseBtn').click(()=>{
+    const inStock = $('#inStock').text();
+    let quantity = $('#quantity').val();
+    quantity = ( +quantity < +inStock ) ? ++quantity : inStock;
+    $('#quantity').val(quantity);
+  });
+
   toggleNav();
   carouselControl();
   shopItemScale();
@@ -55,10 +67,10 @@ function toggleNav() {
       const languages = $('#language-bar');
       if ($(window).scrollTop() > 0) {
         myDiv.addClass('hidden-nav');
-        languages.css('border-bottom','1px solid #dbe8d8');
+        languages.css('border-bottom', '1px solid #dbe8d8');
       } else {
         myDiv.removeClass('hidden-nav');
-        languages.css('border','none');
+        languages.css('border', 'none');
       }
     });
   }
@@ -135,7 +147,7 @@ function carouselControl() {
   }
 }
 
- //image gallery carousel => scale and rotate imgae on mouse event
+//image gallery carousel => scale and rotate imgae on mouse event
 function shopItemScale() {
   $('.img-box').mousemove(function (event) {
     var parentOffset = $(this).offset();
@@ -158,13 +170,13 @@ function shopItemScale() {
     }
   });
 
-  $('.img-box').on('mouseenter',function(){
-    $('.img-scale').css('transform','scale(3)');
-  }).on('mouseleave',function(){
-    $('.img-scale').css('transform','rotateY(180deg)');
-    setTimeout(()=>{
-      $('.img-scale').css('transform','scale(1)');
-    },1000);
+  $('.img-box').on('mouseenter', function () {
+    $('.img-scale').css('transform', 'scale(3)');
+  }).on('mouseleave', function () {
+    $('.img-scale').css('transform', 'rotateY(180deg)');
+    setTimeout(() => {
+      $('.img-scale').css('transform', 'scale(1)');
+    }, 1000);
   });
 
   $('.thumnail .img-fluid').click(function () {
