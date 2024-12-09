@@ -12,17 +12,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
+
             $table->id();
+            $table->string('cover');
             $table->string('name');
             $table->decimal('price');
             $table->text('description');
+            $table->longText('detail');
             $table->integer('in_stock');
             $table->boolean('flag')->default(true);
-            $table->integer('product_type_id');
-            $table->integer('label_id')->nullable();
-            $table->integer('collection_id')->nullable();
-            $table->integer('discount_id')->nullable();
-            $table->integer('category_id');
+
+            // $table->foreignId('category_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_type_id')->constrained('product_types')->onDelete('cascade');
+
+            // $table->foreignId('label_id')->nullable()->constrained()->onDelete('cascade');
+            // $table->foreignId('collection_id')->nullable()->constrained()->onDelete('cascade');
+            // $table->foreignId('discount_id')->nullable()->constrained()->onDelete('cascade');
+            
             $table->softDeletes();
             $table->timestamps();
         });

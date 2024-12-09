@@ -32,7 +32,7 @@
             <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 my-3">
                 @foreach($products as $product)
                 <div class="col">
-                    @include('includes.cards._shop')
+                    @include('includes.cards._plant')
                 </div>
                 @endforeach
 
@@ -46,5 +46,7 @@
 
     </div>
 </div>
-
+<!-- start modal section -->
+@include('includes.modals._quickview')
+<!-- end modal section -->
 @endsection

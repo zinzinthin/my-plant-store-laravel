@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Models\ProductType;
 
 class DatabaseSeeder extends Seeder
 {
@@ -22,7 +23,29 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
-        Product::factory()->count(15)->create();
-        ProductImage::factory()->count(20)->create();
+        $types = [
+            [
+                'name' => 'Flower',
+                'description' => "",
+              ],
+              [
+                'name' => 'Annual',
+                'description' => "plants that take one season of lifetime"
+              ],
+              [
+                'name' => 'Penerrial',
+                'description' => 'plants that live long time'
+              ],
+            ];
+
+        foreach($types as $type){
+            ProductType::factory()->create($type);
+        }
+
+        Product::factory()->count(30)->create();
+
+        ProductImage::factory()->count(50)->create();
+
+             
     }
 }

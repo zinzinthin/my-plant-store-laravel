@@ -14,6 +14,10 @@ class Product extends Model
     protected $fillable = ['name', 'price','description','in_stock','flag',];
 
     function images(){
-        return $this->hasMany('App\Models\ProductImage');
+        return $this->hasMany(ProductImage::class);
+    }
+
+    function type(){
+        return $this->belongsTo(ProductType::class);
     }
 }

@@ -11,7 +11,7 @@ $(document).ready(function () {
     $('.navbar-collapse').collapse('hide');
   });
 
-  //modal
+  //modal auth
   $('#registerLink').on('click', function () {
     $(this).hide();
     $('#loginLink').show();
@@ -35,6 +35,7 @@ $(document).ready(function () {
     $('#loginForm').show();
 
   });
+  // end modal auth
 
   $('.show-modal').click(function (event) {
     event.preventDefault();
@@ -85,9 +86,9 @@ function carouselControl() {
     var scrollPosition;
 
     var positions = {
-      "carouselFlower": 0,
-      "carouselAnnual": 0,
-      "carouselPerennial": 0,
+      "carousel1": 0,
+      "carousel2": 0,
+      "carousel3": 0,
       "carouselToday": 0,
       "carouselPreOrder": 0,
       "carouselLatestBlog": 0,
@@ -100,11 +101,11 @@ function carouselControl() {
 
       var id = $(this).parent().attr("id");
       switch (id) {
-        case "carouselFlower": scrollPosition = positions["carouselFlower"];
+        case "carousel1": scrollPosition = positions["carousel1"];
           break;
-        case "carouselAnnual": scrollPosition = positions["carouselAnnual"];
+        case "carousel2": scrollPosition = positions["carousel2"];
           break;
-        case "carouselPerennial": scrollPosition = positions["carouselPerennial"];
+        case "carousel3": scrollPosition = positions["carousel3"];
           break;
         case "carouselToday": scrollPosition = positions["carouselToday"];
           break;

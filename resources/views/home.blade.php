@@ -50,42 +50,42 @@
 
     <!--plant collections  -->
     <secton class="plant-collection my-5">
-        
-            <div class="card shadow me-3 me-lg-5">
-                <div class="d-flex align-items-center w-100 h-100">
-                    <div class="ps-3 w-50">
-                        <p class="fs-5">Big Sale Products</p>
-                        <h2 class="mb-5">Plants <br /> For Healths</h2>
-                        <a href="{{route('products.collection',['collection_name' => 'healths']) }}" class="card-link dark-green">SHOP NOW</a>
-                    </div>
-                    <img src="assets/images/plant-indoor.webp" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
-                </div>
-            </div>
-       
-            <div class="card shadow me-3 me-lg-5">
-                <div class="d-flex align-items-center w-100 h-100">
-                    <div class="ps-3 w-50">
-                        <p class="fs-5">Top Products</p>
-                        <h2 class="mb-5">Plants <br /> For Indoor</h2>
-                        <a href="{{ route('products.collection',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
-                    </div>
-                    <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
 
+        <div class="card shadow me-3 me-lg-5">
+            <div class="d-flex align-items-center w-100 h-100">
+                <div class="ps-3 w-50">
+                    <p class="fs-5">Big Sale Products</p>
+                    <h2 class="mb-5">Plants <br /> For Healths</h2>
+                    <a href="{{route('products.collection',['collection_name' => 'healths']) }}" class="card-link dark-green">SHOP NOW</a>
                 </div>
+                <img src="assets/images/plant-indoor.webp" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
             </div>
-        
-            <div class="card shadow">
-                <div class="d-flex align-items-center w-100 h-100">
-                    <div class="ps-3 w-50">
-                        <p class="fs-5">Top Products</p>
-                        <h2 class="mb-5">Plants <br /> For Indoor</h2>
-                        <a href="{{ route('products.collection',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
-                    </div>
-                    <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
+        </div>
 
+        <div class="card shadow me-3 me-lg-5">
+            <div class="d-flex align-items-center w-100 h-100">
+                <div class="ps-3 w-50">
+                    <p class="fs-5">Top Products</p>
+                    <h2 class="mb-5">Plants <br /> For Indoor</h2>
+                    <a href="{{ route('products.collection',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
                 </div>
+                <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
+
             </div>
-       
+        </div>
+
+        <div class="card shadow">
+            <div class="d-flex align-items-center w-100 h-100">
+                <div class="ps-3 w-50">
+                    <p class="fs-5">Top Products</p>
+                    <h2 class="mb-5">Plants <br /> For Indoor</h2>
+                    <a href="{{ route('products.collection',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
+                </div>
+                <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
+
+            </div>
+        </div>
+
 
     </secton>
     <!-- /plant collections -->
@@ -96,142 +96,52 @@
             <h1>New Arrivals</h1>
             <span class="underline"></span>
         </div>
+
         <ul id="newArivalTab" class="nav ms-lg-3" role="tablist">
+            @foreach($types as $type)
             <li class="nav-item mx-lg-3" role="presentation">
-                <a class="nav-link active" id="flower-tab" data-bs-toggle="tab" href="#flower" role="tab" aria-controls="flower"
-                    aria-selected="true">FLOWER</a>
+                <a href="#{{$type->name}}" id="" class="nav-link text-uppercase @if($loop->first) active @endif" data-bs-toggle="tab" role="tab">{{$type->name}}</a>
             </li>
-            <li class="nav-item mx-lg-3" role="presentation">
-                <a class="nav-link" id="annual-tab" data-bs-toggle="tab" href="#annual" role="tab" aria-controls="annual"
-                    aria-selected="false">ANNUAL</a>
-            </li>
-            <li class="nav-item mx-lg-3" role="presentation">
-                <a class="nav-link" id="perennial-tab" data-bs-toggle="tab" href="#perennial" role="tab"
-                    aria-controls="perennial" aria-selected="false">PERENNIAL</a>
-            </li>
+            @endforeach
         </ul>
 
         <!-- Tab content -->
         <div id="newArivalTabContent" class="tab-content">
 
-            <div class="tab-pane fade show active" id="flower" role="tabpanel" aria-labelledby="flower-tab">
-                <div id="carouselFlower" class="carousel carousel-plant carousel-dark">
+            @foreach($types as $type)
+            <div class="tab-pane fade @if($loop->first) show active @endif" id="{{$type->name}}" role="tabpanel">
+                <div id="carousel{{$type->id}}" class="carousel carousel-plant carousel-dark">
                     <div class="carousel-inner">
+                        
+                     @php
+                        $filterProducts = $products->where('product_type_id',$type->id)->chunk(2);
+                     @endphp
 
-                        @for($i=1;$i<=10;$i++)
-                            @include("includes.cards._flower")
-                            @endfor
+                     @foreach($filterProducts as $chunk)
+                     <div class="carousel-item @if($loop->first) active @endif)">
+                         @foreach($chunk as $product)
+                            @include('includes.cards._plant')
+                         @endforeach
+                     </div>
+                     @endforeach
 
-                            </div>
-                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselFlower" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                            </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#carouselFlower" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
-                            </button>
                     </div>
-                </div>
-
-                <div class="tab-pane fade" id="annual" role="tabpanel" aria-labelledby="annual-tab">
-                    <div id="carouselAnnual" class="carousel carousel-plant carousel-dark">
-                        <div class="carousel-inner">
-
-                            <div class="carousel-item active">
-                                <a href="{{route('products.detail',['id' => $i])}}" class="link-shop-detail">
-                                    <div class="card card-plant shadow-sm">
-                                        <div class="position-relative">
-                                            <div class="card-image">
-                                                <img src="assets/images/eggplant.webp" class="card-img-top h-100" alt="">
-                                            </div>
-
-                                            <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1">-20%</span>
-                                            <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
-                                                <span class="btn border border-success px-2 py-1 mx-3" data-bs-toggle="tooltip" data-bs-placement="top" title="in stock">100</span>
-                                                <a href="home.php" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist"><i
-                                                        class="far fa-heart fa-lg"></i></a>
-                                                <a href="home.php" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view"><i
-                                                        class="far fa-eye fa-lg"></i></i></a>
-
-                                            </div>
-                                        </div>
-                                        <div class="card-body text-center">
-                                            <p class="card-title">Eggplant</p>
-                                            <span class="dark-green fw-bold"> 800 MMK </span>
-                                            <small class="text-decoration-line-through text-muted fw-small fw-light px-2"> 1000 MMK </small>
-                                        </div>
-                                    </div>
-                                </a>
-
-                            </div>
-
-
-
-                        </div>
-                        <button class="carousel-control-prev custom-control-pre" type="button" data-bs-target="#carouselAnnual"
-                            data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next custom-control-next" type="button" data-bs-target="#carouselAnnual"
-                            data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="tab-pane fade" id="perennial" role="tabpanel" aria-labelledby="perennial-tab">
-                    <div id="carouselPerennial" class="carousel carousel-plant carousel-dark">
-                        <div class="carousel-inner">
-
-                            <div class="carousel-item active">
-                                <a href="{{route('products.detail',['id' => $i])}}" class="link-shop-detail">
-                                    <div class="card card-plant shadow-sm">
-                                        <div class="position-relative">
-                                            <div class="card-image">
-                                                <img src="assets/images/mango.webp" class="card-img-top h-100" alt="">
-                                            </div>
-
-                                            <span class="position-absolute top-0 start-0 bg-light-green text-white m-3 px-2 py-1 d-none">sold
-                                                out</span>
-                                            <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
-                                                <span class="btn border border-success px-2 py-1 mx-3" data-bs-toggle="tooltip" data-bs-placement="top" title="in stock">100</span>
-
-                                                <a href="home.php" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist"><i
-                                                        class="far fa-heart fa-lg"></i></a>
-                                                <a href="home.php" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view"><i
-                                                        class="far fa-eye fa-lg"></i></i></a>
-
-                                            </div>
-                                        </div>
-                                        <div class="card-body text-center">
-                                            <p class="card-title">Mango</p>
-                                            <span class="dark-green fw-bold">$ 99.9 </span>
-                                            <small class="text-decoration-line-through text-muted fw-small fw-light px-2 d-none">$50.0</small>
-                                        </div>
-                                    </div>
-                                </a>
-
-                            </div>
-
-
-
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselPerennial" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#carouselPerennial" data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carousel{{$type->id}}" data-bs-slide="prev">
+                        <span class="btn btn-lg btn-outline-info" aria-hidden="true"><i class="fa-solid fa-chevron-left fa-lg"></i></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carousel{{$type->id}}" data-bs-slide="next">
+                        <span class="btn btn-lg btn-outline-info"><i class="fa-solid fa-chevron-right fa-lg"></i></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
                 </div>
             </div>
-    </section>
-    <!-- /new arrivals -->
+            @endforeach
+        </div>
+       
+</div>
+</section>
+<!-- /new arrivals -->
 </div>
 <!-- end container - our services, plant collections, new arrivals -->
 
@@ -320,5 +230,9 @@
 
 </div>
 <!-- end container fluid - today deals, preorder, latest blog -->
+
+<!-- start modal section -->
+    @include('includes.modals._quickview')
+<!-- end modal section -->
 
 @endsection

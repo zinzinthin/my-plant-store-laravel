@@ -25,8 +25,6 @@
 
     <!-- start modal section -->
      @include('includes.modals._auth')
-    
-     @include('includes.modals._quickview')
     <!-- end modal section -->
 
 
