@@ -5,7 +5,13 @@
 @section('content')
 
 <div class="container-lg">
-    <div class="row g-5 py-5">
+    <nav class="mt-3 me-3" aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-end">
+            <li class="breadcrumb-item"><a href="{{route('products.index')}}">Products</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Details</li>
+        </ol>
+    </nav>
+    <div class="row g-5 pb-5">
         <div class="col-lg-6">
             <div id="carouselShopDetail" class="carousel slide">
                 <div class="carousel-inner border">
@@ -17,17 +23,17 @@
                         </div>
 
                     </div>
-                    @endforeach  
+                    @endforeach
 
                 </div>
             </div>
 
-            <div class="row row-cols-3 g-3 thumnail mt-3">
+            <div class="thumnail mt-3">
                 @for($i=0;$i < count($product->images);$i++)
-                <div class="col @if($i == 0) active @endif">
-                    <img src="{{$product->images[$i]->image_url}}" class="card img-fluid" data-bs-target="#carouselShopDetail" data-bs-slide-to="{{$i}}" alt="$product->name">
-                </div>
-                @endfor
+                    <div class="thumnail-image me-2 @if($i == 0) active @endif">
+                        <img src="{{$product->images[$i]->image_url}}" class="card img-fluid" data-bs-target="#carouselShopDetail" data-bs-slide-to="{{$i}}" alt="$product->name">
+                    </div>
+                    @endfor
             </div>
         </div>
         <div class="col-lg-6 shop-item-detail">
@@ -46,7 +52,7 @@
 
                 </div>
 
-                <p class="justify-content-between lh-lg py-3">{{$product->description}}</p>
+                <p class="justify-content-between lh-lg py-3">{{$product->detail}}</p>
 
                 <div class="input-group pb-3">
                     <label for="">In Stock <span class="px-3">:</span> </label>

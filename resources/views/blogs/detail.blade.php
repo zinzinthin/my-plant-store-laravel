@@ -2,13 +2,18 @@
 @section('title','Blog')
 @section('content')
 <div class="container">
+    <nav class="mt-3 me-3" aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-end">
+            <li class="breadcrumb-item"><a href="{{route('blogs.index')}}">Blogs</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Details</li>
+        </ol>
+    </nav>
     <div class="row">
-
         <div class="col-lg-4 order-2 order-lg-1">
             @include('blogs._sidebar')
         </div>
 
-        <div class="col-lg-8 order-1 order-lg-2 py-5">
+        <div class="col-lg-8 order-1 order-lg-2 pb-5">
             <!-- media -->
             <div class="wrapper-media">
                 <img src="{{asset('assets/images/flower.jpg')}}" class="img-fluid w-100 h-100" alt="" srcset="">
@@ -28,7 +33,7 @@
                 <div class="shadow-sm pt-5 pb-3">
                     <a href="{{url()->previous()}}" class="btn-previous text-decoration-none text-dark">
                         <span class="pe-2"><i class="fas fa-long-arrow-alt-left"></i></span>
-                         Previous Page
+                        Previous Page
                     </a>
                     <div class="float-end">
                         Share this post :

@@ -3,11 +3,11 @@
 @section('title','Blog')
 
 @section('content')
-<div class="container-lg mb-5">
+<div class="container-lg my-5">
     <div class="row">
         <div class="col-lg-8 blog-list">
 
-            <div class="row card-blog shadow-sm pb-3 mx-0 my-5">
+            <div class="row card-blog shadow-sm pb-3 m-0 mb-5">
                 <div class="col-md-4 wrapper-img p-0">
                     <video src="assets/video/tomato.webm" class="w-100 h-100" controls loop autoplay></video>
                 </div>

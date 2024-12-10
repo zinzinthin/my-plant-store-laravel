@@ -349,7 +349,8 @@ ul .sub-categories{
 }
 
 /* Home Page => plant collections(health,indoor...*/
-.plant-collection{
+.plant-collection,
+.thumnail{
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -357,11 +358,13 @@ ul .sub-categories{
   scrollbar-width: none; /*Firebox */
 }
 
-.plant-collection::-webkit-scrollbar{
+.plant-collection::-webkit-scrollbar,
+.thumnail::-webkit-scrollbar{
   display: none;
 }
 
-.plant-collection .card {
+.plant-collection .card,
+.thumnail-image {
   height: 280px;
   flex: 0 0 auto;
 }

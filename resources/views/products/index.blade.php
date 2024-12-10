@@ -3,8 +3,8 @@
 @section('title', 'Shop')
 
 @section('content')
-<div class="container-lg mb-5">
-    <div class="row my-3">
+<div class="container-lg my-3 mt-lg-5">
+    <div class="row">
         <div class="col-lg-3 order-2 order-lg-1 custom-searchbar p-lg-0">
             @include('products._sidebar')
         </div>
@@ -38,7 +38,7 @@
 
             </div>
 
-            <div class="nav d-flex justify-content-center">
+            <div class="nav d-flex justify-content-center my-5">
                 {{$products->links()}}
             </div>
 

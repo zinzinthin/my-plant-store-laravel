@@ -1,4 +1,4 @@
-<div class="row card-blog shadow-sm pb-3 mx-0 my-5">
+<div class="row card-blog shadow-sm pb-3 m-0 mb-5">
     <div class="col-md-4 wrapper-img p-0">
         <img src="assets/images/rose.webp" class="card-img-top h-100" alt="blog image">
     </div>
@@ -16,7 +16,7 @@
     </div>
 </div>
 
-<div class="row card-blog shadow-sm pb-3 mx-0 my-5">
+<div class="row card-blog shadow-sm pb-3 m-0 mb-5">
     <div class="col-md-4 wrapper-img p-0">
         <div class="ratio ratio-16x9 w-100 h-100">
             <iframe src="https://www.youtube.com/embed/X_hnfG2T5UY?si=TarQTIj1hYIRz1v3&amp;start=2" class="w-100 h-100" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

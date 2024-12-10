@@ -104,7 +104,7 @@
 </div>
 
 <!-- categories and top related products -->
-<div class="sidebar-shop my-5">
+<div class="sidebar-shop mt-5">
     <div class="card border-0 pb-5">
         <h5 class="shadow-sm p-3">CATEGORIES</h5>
         <ul class="nav flex-column p-3">
