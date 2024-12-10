@@ -17,7 +17,7 @@ class ProductImageFactory extends Factory
     public function definition(): array
     {
         return [
-            'product_id' => rand(1,30),
+            'product_id' => rand(1,15),
             'image_url' => $this->faker->imageUrl(640,480,'plant',true),
         ];
     }

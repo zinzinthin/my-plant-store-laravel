@@ -1,5 +1,9 @@
 $(document).ready(function () {
 
+  if (window.matchMedia("(min-width:992px)").matches) {
+    $('.sub-categories').addClass('dropdown-menu');
+  }
+
   $('[data-bs-toggle="tooltip"]').tooltip();
 
   $('#navbarContent .nav-link').click(function (e) {

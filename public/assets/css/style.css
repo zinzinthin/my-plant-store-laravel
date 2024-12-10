@@ -264,6 +264,10 @@ input[type=number]{
   border: 1px solid var(--theme-dark-green);
 }
 
+ul .sub-categories{
+  list-style-type: none;
+}
+
 .dropdown-item:hover,
 .wrapper-category .dropdown-menu .dropdown-item:hover {
   color: var(--theme-dark-green);

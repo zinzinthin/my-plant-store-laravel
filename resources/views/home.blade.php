@@ -2,7 +2,7 @@
 
 @section('content')
 
-@include('includes.banners._home')
+@include('partials.banners._home')
 
 <!-- start container - our services, plant collections, new arrivals -->
 <div class="container-lg">

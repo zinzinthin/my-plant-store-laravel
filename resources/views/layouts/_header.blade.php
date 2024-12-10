@@ -71,7 +71,7 @@
     </div>
 
     <div class="container-lg">
-        <div class="wrapper-category dropdown text-nowrap">
+        <div class="wrapper-category dropdown text-nowrap py-lg-2">
 
             <a href="javascript:void(0)"
                 class="text-decoration-none text-dark d-block p-3 p-lg-0"
@@ -81,60 +81,15 @@
                     <i class="fas fa-stream"></i>
                 </span>
                 <small>CATEGORIES</small>
+                <span class="float-end d-lg-none"><i class="fa-solid fa-angle-down"></i></span>
             </a>
 
             <ul class="dropdown-menu w-100">
 
-                <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/flower.jpeg')}}" class="rounded-circle me-2" width="30" height="30" alt="flower" />Flowers</a></li>
-                <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/rice.png')}}" class="rounded-circle me-2" width="30" height="30" alt="seed" />Seeds</a></li>
+                @foreach($categories as $category)
+                    @include('partials.lists._category',['category' => $category])
+                @endforeach
 
-                <li class="dropend">
-                    <a href="javascript:void(0)"
-                        class="dropdown-item custom"
-                        role="button"
-                        data-bs-toggle="dropdown">
-                        <img src="{{asset('assets/images/icons/vegetable.webp')}}" class="rounded-circle me-2" width="30" height="30" alt="vegetable" />Vegetables
-                        <small><i class="fas fa-plus fa-sm"></i></small>
-                    </a>
-                    <ul class="dropdown-menu w-100">
-                        <li><a class="dropdown-item" href="javascript:void(0)">
-                                <img src="{{asset('assets/images/icons/fruit.png')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="vegetable" />Fruits
-                            </a>
-                        </li>
-                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/leaf.webp')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="vegetable" />Leafy greens</a></li>
-                    </ul>
-                </li>
-
-                <li class="dropend">
-                    <a href="javascript:void(0)"
-                        class="dropdown-item custom"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        <img src="{{asset('assets/images/icons/trees.png')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="tree" />Trees
-                        <small><i class="fas fa-plus fa-sm"></i></small>
-                    </a>
-                    <ul class="dropdown-menu w-100">
-                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/mango.jpeg')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="drupe" />Drupes</a></li>
-                        <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/nut.png')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="nut" />Nut</a></li>
-
-                        <li class="dropend">
-                            <a href="javascript:void(0)"
-                                class="dropdown-item custom"
-                                role="button"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false">
-                                <img src="{{asset('assets/images/icons/trees.jpeg')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="timber" />Timber
-                                <small><i class="fas fa-plus fa-sm"></i></small>
-                            </a>
-                            <ul class="dropdown-menu w-100">
-                                <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/hardwood.jpeg')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="hard wood" />Hardwoods</a></li>
-                                <li><a class="dropdown-item" href="javascript:void(0)"><img src="{{asset('assets/images/icons/softwood.jpeg')}}" class="rounded-circle bg-white me-2" width="30" height="30" alt="soft wood" />Softwoods</a></li>
-                            </ul>
-                        </li>
-
-                    </ul>
-                </li>
             </ul>
         </div>
         <div id="navbarContent" class="collapse navbar-collapse">

@@ -12,7 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
+            
             $table->id();
+            $table->string('name');
+            $table->string('logo');
+            $table->integer('parent_id')->nullable(true);
+
+            $table->softDeletes();
             $table->timestamps();
         });
     }
