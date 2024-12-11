@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
@@ -14,7 +15,12 @@ Route::get('/',[HomeController::class,'index'])->name('home');
 Route::group(['prefix' => '/products'],function(){
     Route::get('/',[ProductController::class,'index'])->name('products.index');
     Route::get('/detail/{id}',[ProductController::class,'detail'])->name('products.detail');
-    Route::get('/list/{collection_name}',[ProductController::class,'show'])->name('products.collection');
+    Route::get('/{category}',[ProductController::class,'show'])->name('products.show');
+});
+
+//collections
+Route::group(['prefix' => '/collections'],function(){
+    Route::get('/{collection_name}',[ProductController::class,'show'])->name('collections.show');
 });
 
 

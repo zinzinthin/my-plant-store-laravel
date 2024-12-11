@@ -11,7 +11,16 @@ class Category extends Model
     use HasFactory;
     use SoftDeletes;
 
+    public function getRouteKeyName()
+    {
+        return 'name';
+    }
+
     public function subcategories(){
         return $this->hasMany(Category::class,'parent_id');
+    }
+
+    public function products(){
+        return $this->hasMany(Product::class);
     }
 }

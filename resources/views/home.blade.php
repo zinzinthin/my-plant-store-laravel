@@ -56,7 +56,7 @@
                 <div class="ps-3 w-50">
                     <p class="fs-5">Big Sale Products</p>
                     <h2 class="mb-5">Plants <br /> For Healths</h2>
-                    <a href="{{route('products.collection',['collection_name' => 'healths']) }}" class="card-link dark-green">SHOP NOW</a>
+                    <a href="{{route('collections.show',['collection_name' => 'healths']) }}" class="card-link dark-green">SHOP NOW</a>
                 </div>
                 <img src="assets/images/plant-indoor.webp" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
             </div>
@@ -67,7 +67,7 @@
                 <div class="ps-3 w-50">
                     <p class="fs-5">Top Products</p>
                     <h2 class="mb-5">Plants <br /> For Indoor</h2>
-                    <a href="{{ route('products.collection',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
+                    <a href="{{ route('collections.show',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
                 </div>
                 <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
 
@@ -79,7 +79,7 @@
                 <div class="ps-3 w-50">
                     <p class="fs-5">Top Products</p>
                     <h2 class="mb-5">Plants <br /> For Indoor</h2>
-                    <a href="{{ route('products.collection',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
+                    <a href="{{ route('collections.show',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
                 </div>
                 <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
 

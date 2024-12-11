@@ -19,7 +19,7 @@
                     @foreach($product->images as $image)
                     <div class="carousel-item @if($loop->first) active @endif">
                         <div class="img-box">
-                            <img src="{{$image->image_url}}" class="img-scale" alt="$product->name">
+                            <img src="{{$image->image_url}}" class="img-scale" alt="{{$product->name}}">
                         </div>
 
                     </div>
@@ -31,7 +31,7 @@
             <div class="thumnail mt-3">
                 @for($i=0;$i < count($product->images);$i++)
                     <div class="thumnail-image me-2 @if($i == 0) active @endif">
-                        <img src="{{$product->images[$i]->image_url}}" class="card img-fluid" data-bs-target="#carouselShopDetail" data-bs-slide-to="{{$i}}" alt="$product->name">
+                        <img src="{{$product->images[$i]->image_url}}" class="card img-fluid" data-bs-target="#carouselShopDetail" data-bs-slide-to="{{$i}}" alt="{{$product->name}}">
                     </div>
                     @endfor
             </div>

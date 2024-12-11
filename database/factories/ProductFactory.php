@@ -25,7 +25,7 @@ class ProductFactory extends Factory
             'in_stock' => rand(1,100),
             'flag' => $this->faker->boolean,
 
-            // 'category_id' => rand(1,15),
+            'category_id' => rand(1,10),
             'product_type_id' => rand(1,3),
             
             // 'label_id' => rand(1,10),

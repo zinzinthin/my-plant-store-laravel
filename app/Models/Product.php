@@ -17,7 +17,13 @@ class Product extends Model
         return $this->hasMany(ProductImage::class);
     }
 
+    function category(){
+        return $this->belongsTo(Category::class);
+    }
+
     function type(){
         return $this->belongsTo(ProductType::class);
     }
+
+
 }

@@ -13,7 +13,7 @@
         @endforeach
     </ul>
     @else
-    <a class="dropdown-item" href="javascript:void(0)">
+    <a class="dropdown-item" href="{{ route('products.show',['category' => $category]) }}">
         <img src="{{asset($category->logo)}}" class="rounded-circle me-2" width="30" height="30" alt="logo" />{{$category->name}}
     </a>
     @endif

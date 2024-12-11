@@ -23,7 +23,7 @@
                         </select>
                     </div>
                     <div class="col-lg-4">
-                        <p class="float-end pe-2 m-lg-2 my-0">showing 9 of {{$count}} results</p>
+                        <p class="float-end pe-2 m-lg-2 my-0">showing {{count($products)}} of {{$total}} results</p>
                     </div>
                 </div>
             </div>

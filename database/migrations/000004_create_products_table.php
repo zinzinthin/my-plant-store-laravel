@@ -22,7 +22,7 @@ return new class extends Migration
             $table->integer('in_stock');
             $table->boolean('flag')->default(true);
 
-            // $table->foreignId('category_id')->constrained()->onDelete('cascade');
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->foreignId('product_type_id')->constrained('product_types')->onDelete('cascade');
 
             // $table->foreignId('label_id')->nullable()->constrained()->onDelete('cascade');

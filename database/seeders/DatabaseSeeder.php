@@ -100,9 +100,9 @@ class DatabaseSeeder extends Seeder
           Category::factory()->create($category);
         }
 
-        Product::factory()->count(15)->create();
+        Product::factory()->count(50)->create();
 
-        ProductImage::factory()->count(50)->create();
+        ProductImage::factory()->count(100)->create();
 
              
     }

@@ -422,7 +422,7 @@ ul .sub-categories{
 
 .card-plant .card-image {
   height: 280px;
-  background: #f4f4f4;
+  /* background: #f4f4f4; */
   background-image: url(../images/icons/loading.gif);
   background-size: 30%;
   background-position: center;

@@ -2,20 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use Illuminate\Http\Request;
 use App\Models\Product;
 
 class ProductController extends Controller
 {
     public function index(){
-        $count = Product::count();
+        $total = Product::count();
         $products = Product::paginate(9);
-        return view("products.index",compact("products","count"));
+        return view("products.index",compact('products','total'));
     }
 
-    public function show($collection){
-        // return view('products.index',compact('collection'));
-        return "Coming Soon";
+    public function show(Category $category){
+        $products = $category->products()->paginate(9);
+        $total = count($products);
+        return view('products.index',compact('products','total'));
     }
 
     public function detail($id){

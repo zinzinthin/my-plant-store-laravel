@@ -1,6 +1,6 @@
 <!-- custom search -->
 <div class="card">
-    <h5 class="card-header p-3">CUSTOM SEARCH</h5>
+    <h5 class="card-header p-3">FILTERS</h5>
     <form class="m-4" action="" method="">
 
         <h6 class="d-inline text-decoration-underline">SUB-CATEGORIES</h6>
