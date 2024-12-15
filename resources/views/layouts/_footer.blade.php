@@ -1,48 +1,48 @@
 <footer class="border-top pt-5 overflow-hidden">
-        <div class="container-lg">
-            <div class="row d-flex align-items-center gy-3 gy-md-5">
-                <div class="col-lg-3 ">
-                    <div class="wrapper-column">
-                        <h5>Information</h5>
-                        <div class="underline"></div>
-                        <ul class="nav flex-column py-4">
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link" data-bs-toggle="modal" data-bs-target="#authModal">My Account</a></li>
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Shopping Cart</a></li>
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Checkout</a></li>
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Wishlist</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="wrapper-column">
-                        <h1 class="fw-bold">Loyal Growth Nursery</h1>
-                        <div class="social-icon m-3">
-                            <a href="javascript:void(0)" class="btn rounded-circle px-3 mx-1"><i class="fab fa-facebook-f"></i></a>
-                            <a href="javascript:void(0)" class="btn rounded-circle mx-1"><i class="fab fa-telegram-plane"></i></a>
-                            <a href="javascript:void(0)" class="btn rounded-circle mx-1"><i class="fas fa-envelope"></i></a>
-                            <a href="javascript:void(0)" class="btn rounded-circle mx-1"><i class="fab fa-instagram"></i></a>
-                        </div>
-                       
-                    </div>
-
-                </div>
-                <div class="col-lg-3">
-                    <div class="wrapper-column">
-                        <h5>Customer Service</h5>
-                        <div class="underline"></div>
-                        <ul class="nav flex-column py-4">
-                            <li class="nav-item"><a href="{{route('contact')}}" class="nav-link">Contact Us</a></li>
-                            <li class="nav-item"><a href="https://maps.app.goo.gl/ZKM5AePKwBZJwu5Y6" target="_blank" class="nav-link">Site Map</a></li>
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Feedback</a></li>
-                            <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Help</a></li>
-                        </ul>
-                    </div>
-
+    <div class="container-lg">
+        <div class="row d-flex align-items-center gy-3 gy-md-5">
+            <div class="col-lg-3 ">
+                <div class="wrapper-column">
+                    <h5>Information</h5>
+                    <div class="underline"></div>
+                    <ul class="nav flex-column text-center py-4">
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link" data-bs-toggle="modal" data-bs-target="#authModal">My Account</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Checkout</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Wishlist</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Cart</a></li>
+                    </ul>
                 </div>
             </div>
-        </div>
+            <div class="col-lg-6">
+                <div class="wrapper-column">
+                    <h1 class="fw-bold">Loyal Growth Nursery</h1>
+                    <div class="social-icon m-3">
+                        <a href="javascript:void(0)" class="btn rounded-circle px-3 mx-1"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="btn rounded-circle mx-1"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="javascript:void(0)" class="btn rounded-circle mx-1"><i class="fas fa-envelope"></i></a>
+                        <a href="javascript:void(0)" class="btn rounded-circle mx-1"><i class="fab fa-instagram"></i></a>
+                    </div>
 
-        <div class=" border-top py-3 text-center">
-            Copyright © <?= date("Y"); ?> All Right Reserved.
+                </div>
+
+            </div>
+            <div class="col-lg-3">
+                <div class="wrapper-column">
+                    <h5>Customer Service</h5>
+                    <div class="underline"></div>
+                    <ul class="nav flex-column text-center py-4">
+                        <li class="nav-item"><a href="{{route('contact')}}" class="nav-link">Contact Us</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Feedback</a></li>
+                        <li class="nav-item"><a href="https://maps.app.goo.gl/ZKM5AePKwBZJwu5Y6" target="_blank" class="nav-link">Site Map</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Help</a></li>
+                    </ul>
+                </div>
+
+            </div>
         </div>
-    </footer>
+    </div>
+
+    <div class=" border-top py-3 text-center">
+        Copyright © <?= date("Y"); ?> All Right Reserved.
+    </div>
+</footer>
