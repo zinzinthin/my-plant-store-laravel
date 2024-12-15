@@ -49,43 +49,21 @@
     <!-- /our services -->
 
     <!--plant collections  -->
+
     <secton class="plant-collection my-5">
 
-        <div class="card shadow me-3 me-lg-5">
+        @foreach($collections as $collection)
+        <div class="card shadow me-3 @if(!$loop->last) me-lg-5 @endif">
             <div class="d-flex align-items-center w-100 h-100">
                 <div class="ps-3 w-50">
-                    <p class="fs-5">Big Sale Products</p>
-                    <h2 class="mb-5">Plants <br /> For Healths</h2>
-                    <a href="{{route('collections.show',['collection_name' => 'healths']) }}" class="card-link dark-green">SHOP NOW</a>
+                    <p class="fs-5">{{$collection->label->name}} Products</p>
+                    <h2 class="mb-5">Plants <br /> For {{$collection->name}}</h2>
+                    <a href="{{route('collections.show',['collection' => $collection]) }}" class="card-link dark-green">SHOP NOW</a>
                 </div>
-                <img src="assets/images/plant-indoor.webp" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
+                <img src="{{asset($collection->cover)}}" class="img-fluid rounded-end float-end w-50 h-100" alt="{{$collection->name}}" srcset="">
             </div>
         </div>
-
-        <div class="card shadow me-3 me-lg-5">
-            <div class="d-flex align-items-center w-100 h-100">
-                <div class="ps-3 w-50">
-                    <p class="fs-5">Top Products</p>
-                    <h2 class="mb-5">Plants <br /> For Indoor</h2>
-                    <a href="{{ route('collections.show',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
-                </div>
-                <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
-
-            </div>
-        </div>
-
-        <div class="card shadow">
-            <div class="d-flex align-items-center w-100 h-100">
-                <div class="ps-3 w-50">
-                    <p class="fs-5">Top Products</p>
-                    <h2 class="mb-5">Plants <br /> For Indoor</h2>
-                    <a href="{{ route('collections.show',['collection_name' => 'indoor']) }}" class="card-link dark-green">SHOP NOW</a>
-                </div>
-                <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
-
-            </div>
-        </div>
-
+        @endforeach
 
     </secton>
     <!-- /plant collections -->

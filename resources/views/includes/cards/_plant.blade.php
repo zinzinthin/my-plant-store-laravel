@@ -2,7 +2,7 @@
     <div class="card card-plant shadow-sm my-3">
         <div class="position-relative">
             <div class="card-image">
-                <img src="{{$product->cover ?? asset('assets/images/icons/loading.gif')}}" class="card-img-top h-100" alt="annual plant">
+                <img src="{{$product->cover ?? asset('assets/images/icons/loading.gif')}}" class="card-img-top h-100" alt="{{$product->name}}">
             </div>
             <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1 d-none">-10%</span>
             <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">

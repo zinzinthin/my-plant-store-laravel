@@ -5,15 +5,15 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\ProductType;
 use App\Models\Product;
-use App\Models\Category;
+use App\Models\Collection;
 
 class HomeController extends Controller
 {
     public function index(){
-        $categories = Category::all();
+        $collections = Collection::all();
         $types = ProductType::all();
         $products = Product::all();
-        return view("home",compact('categories','types','products'));
+        return view("home",compact('collections','types','products'));
         
     }
 }

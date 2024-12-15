@@ -87,7 +87,7 @@
             <ul class="dropdown-menu w-100">
 
                 @foreach($categories as $category)
-                    @include('partials.lists._category',['category' => $category])
+                    @include('includes.lists._category',['category' => $category])
                 @endforeach
 
             </ul>

@@ -9,11 +9,11 @@
     </a>
     <ul class="sub-categories w-100">
         @foreach($category->subcategories as $subcategory)
-        @include('partials.lists._category',['category' => $subcategory])
+        @include('includes.lists._category',['category' => $subcategory])
         @endforeach
     </ul>
     @else
-    <a class="dropdown-item" href="{{ route('products.show',['category' => $category]) }}">
+    <a class="dropdown-item" href="{{ route('products.category.show',['category' => $category]) }}">
         <img src="{{asset($category->logo)}}" class="rounded-circle me-2" width="30" height="30" alt="logo" />{{$category->name}}
     </a>
     @endif

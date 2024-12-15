@@ -349,6 +349,13 @@ ul .sub-categories{
 }
 
 /* Home Page => plant collections(health,indoor...*/
+
+.plant-collection .card img{
+  background-image: url(../images/icons/loading.gif);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 .plant-collection,
 .thumnail{
   display: flex;
@@ -422,9 +429,8 @@ ul .sub-categories{
 
 .card-plant .card-image {
   height: 280px;
-  /* background: #f4f4f4; */
   background-image: url(../images/icons/loading.gif);
-  background-size: 30%;
+  background-size: 50%;
   background-position: center;
   background-repeat: no-repeat;
 }

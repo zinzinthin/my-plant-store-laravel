@@ -15,14 +15,10 @@ Route::get('/',[HomeController::class,'index'])->name('home');
 Route::group(['prefix' => '/products'],function(){
     Route::get('/',[ProductController::class,'index'])->name('products.index');
     Route::get('/detail/{id}',[ProductController::class,'detail'])->name('products.detail');
-    Route::get('/{category}',[ProductController::class,'show'])->name('products.show');
+    Route::get('/{category}',[ProductController::class,'showByCategory'])->name('products.category.show');
 });
 
-//collections
-Route::group(['prefix' => '/collections'],function(){
-    Route::get('/{collection_name}',[ProductController::class,'show'])->name('collections.show');
-});
-
+Route::get('collections/{collection}',[ProductController::class,'showByCollection'])->name('collections.show');
 
 //blogs
 Route::group(['prefix' => '/blogs'],function(){
