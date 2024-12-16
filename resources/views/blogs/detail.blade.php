@@ -4,6 +4,7 @@
 <div class="container">
     <nav class="mt-3 me-3" aria-label="breadcrumb">
         <ol class="breadcrumb justify-content-end">
+            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
             <li class="breadcrumb-item"><a href="{{route('blogs.index')}}">Blogs</a></li>
             <li class="breadcrumb-item active" aria-current="page">Details</li>
         </ol>

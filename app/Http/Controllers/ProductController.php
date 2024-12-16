@@ -13,8 +13,8 @@ class ProductController extends Controller
         
         $total = Product::count();
         $products = Product::paginate(9);
-        
-        return view("products.index",compact('total','products'));
+        $status = "All";
+        return view("products.index",compact('total','products','status'));
     }
 
     public function showByCategory(Category $category){
@@ -23,8 +23,8 @@ class ProductController extends Controller
 
         $total = count($data->get());
         $products = $data->paginate(9);
-        
-        return view('products.index',compact('total','products'));
+        $status = $category->name;
+        return view("products.index",compact('total','products','status'));
     }
 
     public function showByCollection(Collection $collection){
@@ -32,8 +32,8 @@ class ProductController extends Controller
         $data = $collection->products();
         $total = count($data->get());
         $products = $data->paginate(9);
-
-        return view('products.index',compact('total','products'));
+        $status = $collection->name;
+        return view("products.index",compact('total','products','status'));
     }
 
     public function detail($id){

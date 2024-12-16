@@ -3,7 +3,14 @@
 @section('title', 'Shop')
 
 @section('content')
-<div class="container-lg my-3 mt-lg-5">
+<div class="container-lg">
+    <nav class="mt-3 me-3" aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-end">
+            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{route('products.index')}}">Plants</a></li>
+            <li class="breadcrumb-item " aria-current="page">{{$status}}</li>
+        </ol>
+    </nav>
     <div class="row">
         <div class="col-lg-3 order-2 order-lg-1 custom-searchbar p-lg-0">
             @include('products._sidebar')

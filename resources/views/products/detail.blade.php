@@ -7,7 +7,8 @@
 <div class="container-lg">
     <nav class="mt-3 me-3" aria-label="breadcrumb">
         <ol class="breadcrumb justify-content-end">
-            <li class="breadcrumb-item"><a href="{{route('products.index')}}">Products</a></li>
+            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{route('products.index')}}">Plants</a></li>
             <li class="breadcrumb-item active" aria-current="page">Details</li>
         </ol>
     </nav>
