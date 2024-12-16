@@ -10,4 +10,8 @@ class ProductType extends Model
 {
     use HasFactory;
     use SoftDeletes;
+
+    function products(){
+        return $this->hasMany(Product::class);
+    }
 }

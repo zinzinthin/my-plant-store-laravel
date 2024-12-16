@@ -25,5 +25,9 @@ class Product extends Model
         return $this->belongsTo(ProductType::class);
     }
 
+    function lifespan(){
+        return $this->belongsTo(Lifespan::class);
+    }
+
 
 }

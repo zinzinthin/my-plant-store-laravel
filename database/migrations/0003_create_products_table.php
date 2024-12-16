@@ -25,11 +25,12 @@ return new class extends Migration
 
             $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
             $table->foreignId('product_type_id')->constrained('product_types')->onDelete('cascade');
-
-            // $table->foreignId('label_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('collection_id')->nullable()->constrained()->onDelete('cascade');
-            // $table->foreignId('discount_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('lifespan_id')->constrained('lifespans')->onDelete('cascade');
+            $table->foreignId('size_id')->constrained('sizes')->onDelete('cascade');
             
+            $table->foreignId('collection_id')->nullable()->constrained()->onDelete('cascade');            
+            // $table->foreignId('discount_id')->nullable()->constrained()->onDelete('cascade');
+
             $table->softDeletes();
             $table->timestamps();
         });

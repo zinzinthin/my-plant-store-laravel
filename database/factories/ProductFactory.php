@@ -26,8 +26,9 @@ class ProductFactory extends Factory
 
             'category_id' => rand(1,10),
             'product_type_id' => rand(1,3),
+            'lifespan_id' => rand(1,4),
+            'size_id' => rand(1,3),
             
-            // 'label_id' => rand(1,10),
             'collection_id' => rand(1,5),
             // 'discount_id' => rand(1,3),
             

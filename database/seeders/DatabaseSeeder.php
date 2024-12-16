@@ -11,6 +11,8 @@ use App\Models\ProductImage;
 use App\Models\ProductLabel;
 use App\Models\ProductType;
 use App\Models\Collection;
+use App\Models\Lifespan;
+use App\Models\Size;
 
 class DatabaseSeeder extends Seeder
 {
@@ -151,6 +153,19 @@ class DatabaseSeeder extends Seeder
 
     ];
 
+    $lifespans = [
+    ['duration' => 'less than 6 months'],
+    ['duration' => '1 year'],
+    ['duration' => '2 year'],
+    ['duration' => '3 year and above'],
+    ];
+
+    $sizes = [
+      ['size' => 'small'],
+      ['size' => 'medium'],
+      ['size' => 'large'],
+    ];
+
     foreach ($types as $type) {
       ProductType::factory()->create($type);
     }
@@ -165,6 +180,14 @@ class DatabaseSeeder extends Seeder
 
     foreach ($collections as $collection){
       Collection::factory()->create($collection);
+    }
+
+    foreach ($lifespans as $lifespan){
+      Lifespan::factory()->create($lifespan);
+    }
+
+    foreach ($sizes as $size){
+      Size::factory()->create($size);
     }
 
     Product::factory()->count(50)->create();
