@@ -13,6 +13,7 @@ use App\Models\ProductType;
 use App\Models\Collection;
 use App\Models\Lifespan;
 use App\Models\Size;
+use App\Models\Discount;
 
 class DatabaseSeeder extends Seeder
 {
@@ -166,6 +167,41 @@ class DatabaseSeeder extends Seeder
       ['size' => 'large'],
     ];
 
+    $discounts =[
+      [
+        'cover' => 'assets/images/12-12sale.png',
+        'name' => 'Special Day Sale',
+        'description' => 'Only One day',
+        'percentage' => 75,
+        'start_date' => '2024-12-12',
+        'end_date' =>'2024-12-12',
+        'show_at_banner' =>1,
+        'status' =>1
+      ],
+      [
+        'cover' => 'assets/images/christmas_sale.png',
+        'name' => 'Christmas Sale',
+        'description' => 'Discount 50% Off for Loyal Growth Member',
+        'percentage' => 50,
+        'start_date' => '2024-12-20',
+        'end_date' =>'2024-12-27',
+        'show_at_banner' =>1,
+        'status' =>1
+      ],
+      [
+        'cover' => 'assets/images/newyearsale.png',
+        'name' => 'New Year Sale',
+        'description' => 'Discount for 30 % Off',
+        'percentage' => 30,
+        'start_date' => '2024-12-28',
+        'end_date' =>'2025-1-1',
+        'show_at_banner' =>1,
+        'status' =>1
+      ],
+      
+ 
+    ];
+
     foreach ($types as $type) {
       ProductType::factory()->create($type);
     }
@@ -188,6 +224,10 @@ class DatabaseSeeder extends Seeder
 
     foreach ($sizes as $size){
       Size::factory()->create($size);
+    }
+
+    foreach ($discounts as $discount){
+      Discount::factory()->create($discount);
     }
 
     Product::factory()->count(50)->create();
