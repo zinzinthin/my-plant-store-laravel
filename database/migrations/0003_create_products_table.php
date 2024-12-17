@@ -28,8 +28,8 @@ return new class extends Migration
             $table->foreignId('lifespan_id')->constrained('lifespans')->onDelete('cascade');
             $table->foreignId('size_id')->constrained('sizes')->onDelete('cascade');
             
-            $table->foreignId('collection_id')->nullable()->constrained()->onDelete('cascade');            
-            // $table->foreignId('discount_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('collection_id')->nullable()->constrained('collections')->onDelete('cascade');            
+            $table->foreignId('discount_id')->nullable()->constrained('discounts')->onDelete('cascade');
 
             $table->softDeletes();
             $table->timestamps();

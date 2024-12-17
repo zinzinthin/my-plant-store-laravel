@@ -309,7 +309,11 @@ ul .sub-categories{
 
 /* Home Page => banner*/
 #carouselBanner .carousel-item {
-  background-color: var(--theme-gray);
+  background-color: rgb(255, 239, 215);
+  background-image:url('../images/icons/banner_bg.png');
+  background-size:70% 100%;
+  background-position:left;
+  background-repeat:no-repeat;
 }
 
 #carouselBanner .carousel-caption {

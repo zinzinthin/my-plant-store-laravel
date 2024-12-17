@@ -1,12 +1,13 @@
-<div class="carousel-item active">
-    <a href="{{route('products.detail',['id' => $i])}}" class="link-shop-detail">
+@foreach($products as $product)
+<div class="carousel-item @if($loop->first) active @endif">
+    <a href="" class="text-decoration-none">
         <div class="card card-plant shadow-sm">
             <div class="position-relative">
                 <div class="card-image">
                     <img src="assets/images/flower.webp" class="card-img-top h-100" alt="flower1">
                 </div>
 
-                <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1">-10%</span>
+                <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1">-{{$product->discount->percentage}}%</span>
                 <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
 
                     <span class="btn border border-success px-2 py-1 mx-3" data-bs-toggle="tooltip" data-bs-placement="top" title="in stock">100</span>
@@ -46,3 +47,4 @@
         </div>
     </a>
 </div>
+@endforeach

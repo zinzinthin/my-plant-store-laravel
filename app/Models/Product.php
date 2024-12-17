@@ -29,5 +29,9 @@ class Product extends Model
         return $this->belongsTo(Lifespan::class);
     }
 
+    function discount(){
+        return $this->belongsTo(Discount::class);
+    }
+
 
 }

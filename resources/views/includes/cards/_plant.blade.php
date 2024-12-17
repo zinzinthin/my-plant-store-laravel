@@ -4,7 +4,7 @@
             <div class="card-image">
                 <img src="{{$product->cover ?? asset('assets/images/icons/loading.gif')}}" class="card-img-top h-100" alt="{{$product->name}}">
             </div>
-            <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1 d-none">-10%</span>
+            <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1 @if(is_null($product->discount_id)) d-none @endif">-{{$product->discount->percentage ?? ''}}%</span>
             <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
  
                 <span class="btn border border-success px-2 py-1 mx-3" data-bs-toggle="tooltip" data-bs-placement="top" title="in stock">{{$product->in_stock}}</span>
