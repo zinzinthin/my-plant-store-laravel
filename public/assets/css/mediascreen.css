@@ -136,6 +136,10 @@ x-small < 576 (none)
     top: 0;
     left: 100%;
   }
+ /* banner */
+  #carouselBanner .carousel-item {
+    height: 500px;
+  }
 
   /* plant collection */
   .plant-collection .card {
@@ -176,10 +180,6 @@ x-small < 576 (none)
 @media (min-width:992px) and (max-width:1200px) {
 
   /* banner */
-  #carouselBanner .carousel-item {
-    height: 400px;
-  }
-
   #carouselBanner .wrapper-banner-img {
     width: 33%;
   }
@@ -204,10 +204,6 @@ x-small < 576 (none)
 
 /* extra large */
 @media (min-width:1201px) {
-
-  #carouselBanner .carousel-item {
-    height: 450px;
-  }
 
   #carouselBanner .wrapper-banner-img {
     width: 40%;

@@ -15,7 +15,8 @@ class HomeController extends Controller
         $collections = Collection::all();
         $types = ProductType::all();
         $products = Product::all();
-        return view("home",compact('banners','collections','types','products'));
+        $discountproducts = Product::has('discount')->with('discount')->inRandomOrder()->get();
+        return view("home",compact('banners','collections','types','products','discountproducts'));
         
     }
 }

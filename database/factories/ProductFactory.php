@@ -22,7 +22,7 @@ class ProductFactory extends Factory
             'price' => rand(1,100)*1000,
             'description' => $this->faker->paragraph(10,true),
             'detail' => $this->faker->paragraph(25,true),
-            'in_stock' => rand(1,100),
+            'in_stock' => rand(0,100),
 
             'category_id' => rand(1,10),
             'product_type_id' => rand(1,3),
@@ -30,7 +30,7 @@ class ProductFactory extends Factory
             'size_id' => rand(1,3),
             
             'collection_id' => rand(1,5),
-            // 'discount_id' => rand(1,3),
+            'discount_id' => $this->faker->optional()->numberBetween(1,3),
             
         ];
     }

@@ -2,7 +2,7 @@
 
 @section('content')
 
-@include('partials.banners._home')
+@include('partials._banner')
 
 <!-- start container - our services, plant collections, new arrivals -->
 <div class="container-lg">
@@ -90,18 +90,18 @@
             <div class="tab-pane fade @if($loop->first) show active @endif" id="{{$type->name}}" role="tabpanel">
                 <div id="carousel{{$type->id}}" class="carousel carousel-plant carousel-dark">
                     <div class="carousel-inner">
-                        
-                     @php
-                        $filterProducts = $products->where('product_type_id',$type->id)->chunk(2);
-                     @endphp
 
-                     @foreach($filterProducts as $chunk)
-                     <div class="carousel-item @if($loop->first) active @endif)">
-                         @foreach($chunk as $product)
+                        @php
+                        $filterProducts = $products->where('product_type_id',$type->id)->chunk(2);
+                        @endphp
+
+                        @foreach($filterProducts as $chunk)
+                        <div class="carousel-item @if($loop->first) active @endif)">
+                            @foreach($chunk as $product)
                             @include('includes.cards._plant')
-                         @endforeach
-                     </div>
-                     @endforeach
+                            @endforeach
+                        </div>
+                        @endforeach
 
                     </div>
                     <button class="carousel-control-prev" type="button" data-bs-target="#carousel{{$type->id}}" data-bs-slide="prev">
@@ -116,7 +116,7 @@
             </div>
             @endforeach
         </div>
-       
+
 </div>
 </section>
 <!-- /new arrivals -->
@@ -127,26 +127,30 @@
 <div class="container-fluid">
 
     <!-- today deals -->
-    <section class="today-deal my-5">
+    <section id="todayDeal" class="today-deal my-5">
         <div class="section-header">
             <h1>Today Deals</h1>
             <span class="underline"></span>
         </div>
         <div id="carouselToday" class="carousel carousel-plant carousel-dark">
             <div class="carousel-inner">
-                @for($i=1;$i<=10;$i++)
-                    @include('includes.cards._today_deal')
-                    @endfor
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselToday" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselToday" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
+
+            @foreach($discountproducts as $product)
+            <div class="carousel-item @if($loop->first) active @endif)">
+            @include('includes.cards._plant')
             </div>
+            @endforeach
+
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselToday" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselToday" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
     </section>
     <!-- /today deals -->
 
@@ -210,7 +214,7 @@
 <!-- end container fluid - today deals, preorder, latest blog -->
 
 <!-- start modal section -->
-    @include('includes.modals._quickview')
+@include('includes.modals._quickview')
 <!-- end modal section -->
 
 @endsection
