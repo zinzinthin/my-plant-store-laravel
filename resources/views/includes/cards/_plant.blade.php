@@ -1,25 +1,64 @@
+@php
+
+$notdiscount = is_null($product->discount_id) ? true : false;
+$fullprice = (int)$product->price;
+$price = $notdiscount ? $fullprice : $fullprice - ($fullprice*$product->discount->percentage/100);
+
+$hasinstore = ($product->in_stock > 0) ? true : false;
+
+@endphp
 <a href='{{route("products.detail",["id" => $product->id])}}' class="text-decoration-none">
     <div class="card card-plant shadow-sm my-3">
         <div class="position-relative">
             <div class="card-image">
                 <img src="{{$product->cover ?? asset('assets/images/icons/loading.gif')}}" class="card-img-top h-100" alt="{{$product->name}}">
             </div>
-            <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1 @if(is_null($product->discount_id)) d-none @endif">-{{$product->discount->percentage ?? ''}}%</span>
-            <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
- 
+
+            <div class="position-absolute top-0 start-0 m-3">
+                <span class="bg-dark text-white  px-2 py-1 @if($notdiscount) d-none @endif">-{{$product->discount->percentage ?? ''}}%</span>
+                <span class="bg-success text-white px-2 py-1 @if($hasinstore) d-none @endif">Sold Out</span>
+            </div>
+
+            <!-- horizontal icons -->
+            <div class="card-icon-bar bg-light text-dark text-center rounded-end position-absolute bottom-0 start-0 py-2">
+
                 <span class="btn border border-success px-2 py-1 mx-3" data-bs-toggle="tooltip" data-bs-placement="top" title="in stock">{{$product->in_stock}}</span>
-                
+
                 <a href="" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist">
                     <i class="far fa-heart fa-lg"></i></a>
                 <a href="" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view">
                     <i class="far fa-eye fa-lg"></i></a>
+            </div>
+
+            <!-- discount duration -->
+            @if(!$notdiscount)
+            <div class="card-icon-bar bg-light flex-column text-center shadow rounded position-absolute bottom-0 end-0 m-2 mb-4 px-2">
+
+                <div class="my-2">
+                    <small class="fw-bold fs-6">3</small>
+                    <small>Day</small>
+                </div>
+                <div class="my-2">
+                    <small class="fw-bold fs-6">10</small>
+                    <small>Hour</small>
+                </div>
+                <div class="my-2">
+                    <small class="fw-bold fs-6">50</small>
+                    <small>Min</small>
+                </div>
+                <div class="my-2">
+                    <small class="fw-bold fs-6">03</small>
+                    <small>Sec</small>
+                </div>
 
             </div>
+            @endif
+
         </div>
         <div class="card-body text-center">
             <p class="card-title">{{$product->name}}</p>
-            <span class="dark-green fw-bold"> 10000 MMK </span>
-            <small class="text-decoration-line-through text-muted fw-small fw-light px-2">{{$product->price}}MMK</small>
+            <span class="dark-green fw-bold"> {{$price}} MMK</span>
+            <small class="text-decoration-line-through text-muted fw-small fw-light px-2 @if($notdiscount) d-none @endif">{{$product->price}} MMK</small>
         </div>
     </div>
 </a>
