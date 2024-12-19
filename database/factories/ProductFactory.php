@@ -30,7 +30,7 @@ class ProductFactory extends Factory
             'size_id' => rand(1,3),
             
             'collection_id' => rand(1,5),
-            'discount_id' => $this->faker->optional()->numberBetween(1,3),
+            'discount_id' => $this->faker->optional()->numberBetween(1,2),
             
         ];
     }

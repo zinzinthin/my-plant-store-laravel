@@ -14,13 +14,10 @@ return new class extends Migration
         Schema::create('discounts', function (Blueprint $table) {
             
             $table->id();
-            $table->string('cover');
-            $table->string('name');
-            $table->text('description')->nullable(true);
             $table->float('percentage');
+            $table->text('description')->nullable(true);
             $table->date('start_date');
             $table->date('end_date');
-            $table->boolean('show_at_banner')->default(false);
             $table->boolean('status')->default(false);
             $table->timestamps();
             $table->softDeletes();

@@ -14,6 +14,7 @@ use App\Models\Collection;
 use App\Models\Lifespan;
 use App\Models\Size;
 use App\Models\Discount;
+use App\Models\Banner;
 
 class DatabaseSeeder extends Seeder
 {
@@ -155,10 +156,10 @@ class DatabaseSeeder extends Seeder
     ];
 
     $lifespans = [
-    ['duration' => 'less than 6 months'],
-    ['duration' => '1 year'],
-    ['duration' => '2 year'],
-    ['duration' => '3 year and above'],
+      ['duration' => 'less than 6 months'],
+      ['duration' => '1 year'],
+      ['duration' => '2 year'],
+      ['duration' => '3 year and above'],
     ];
 
     $sizes = [
@@ -167,39 +168,45 @@ class DatabaseSeeder extends Seeder
       ['size' => 'large'],
     ];
 
-    $discounts =[
+    $discounts = [
       [
-        'cover' => 'assets/images/12-12sale.png',
-        'name' => 'Special Day Sale',
-        'description' => 'Only One day',
-        'percentage' => 75,
-        'start_date' => '2024-12-12',
-        'end_date' =>'2024-12-12',
-        'show_at_banner' =>1,
-        'status' =>1
-      ],
-      [
-        'cover' => 'assets/images/christmas_sale.png',
-        'name' => 'Christmas Sale',
-        'description' => 'Discount 50% Off for Loyal Growth Member',
         'percentage' => 50,
         'start_date' => '2024-12-20',
-        'end_date' =>'2024-12-27',
-        'show_at_banner' =>1,
-        'status' =>1
+        'end_date' => '2024-12-27',
+        'status' => 1
       ],
       [
-        'cover' => 'assets/images/newyearsale.png',
-        'name' => 'New Year Sale',
         'description' => 'Discount for 30 % Off',
         'percentage' => 30,
         'start_date' => '2024-12-28',
-        'end_date' =>'2025-1-1',
-        'show_at_banner' =>1,
-        'status' =>1
+        'end_date' => '2025-1-1',
+        'status' => 1
       ],
-      
- 
+
+
+    ];
+
+    $banners = [
+      [
+        'cover' => 'assets/images/christmas_sale.png',
+        'title' => 'Christmas Sale',
+        'description' => 'kkk',
+        'status' => '1',
+        'discount_id' => '1'
+      ],
+      [
+        'cover' => 'assets/images/newyearsale.png',
+        'title' => 'New Year Sale',
+        'description' => 'kaaa',
+        'status' => '1',
+        'discount_id' => '2'
+      ],
+      [
+        'cover' => 'assets/images/smallplant.jpeg',
+        'title' => 'Example Banner',
+        'description' => 'Hey...',
+        'status' => '1',
+      ],
     ];
 
     foreach ($types as $type) {
@@ -214,20 +221,24 @@ class DatabaseSeeder extends Seeder
       ProductLabel::factory()->create($label);
     }
 
-    foreach ($collections as $collection){
+    foreach ($collections as $collection) {
       Collection::factory()->create($collection);
     }
 
-    foreach ($lifespans as $lifespan){
+    foreach ($lifespans as $lifespan) {
       Lifespan::factory()->create($lifespan);
     }
 
-    foreach ($sizes as $size){
+    foreach ($sizes as $size) {
       Size::factory()->create($size);
     }
 
-    foreach ($discounts as $discount){
+    foreach ($discounts as $discount) {
       Discount::factory()->create($discount);
+    }
+
+    foreach($banners as $banner){
+      Banner::factory()->create($banner);
     }
 
     Product::factory()->count(50)->create();
