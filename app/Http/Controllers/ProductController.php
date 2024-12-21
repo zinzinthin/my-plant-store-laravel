@@ -14,33 +14,38 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $total = Product::count();
-        $products = Product::paginate(9);
+        $data = Product::activeItems()->where('pre_order', false);
+        $total = $data->count();
+        $products = $data->paginate(9);
 
-        return $this->bindView($total,$products);
-
+        return $this->bindView($total, $products);
     }
 
     public function showByCategory(Category $category)
     {
-
-        $data = $category->products();
+        $data = $category->products()
+            ->where('status', true)
+            ->where('pre_order', false);
 
         $total = count($data->get());
         $products = $data->paginate(9);
-        $status = $category->name;
-        return $this->bindView($total,$products,$status);
-       
+        $breadcurmb = $category->name;
+
+        return $this->bindView($total, $products, $breadcurmb);
     }
 
     public function showByCollection(Collection $collection)
     {
 
-        $data = $collection->products();
+        $data = $collection->products()
+            ->where('status', true)
+            ->where('pre_order', false);
+
         $total = count($data->get());
         $products = $data->paginate(9);
-        $status = $collection->name;
-        return $this->bindView($total,$products,$status);
+        $breadcurmb = $collection->name;
+        
+        return $this->bindView($total, $products, $breadcurmb);
     }
 
     public function detail($id)
@@ -51,13 +56,13 @@ class ProductController extends Controller
         return view("products.detail", compact('product'));
     }
 
-    private function bindView($total, $products, $status = 'All')
-    {   
+    private function bindView($total, $products, $breadcurmb = 'All')
+    {
         //sidebar
         $subcategories = Category::doesntHave('subcategories')->get();
         $lifespans = Lifespan::all();
         $sizes = Size::all();
         $planttypes = ProductType::all();
-        return view("products.index", compact('subcategories', 'lifespans','sizes', 'planttypes', 'total', 'products', 'status'));
+        return view("products.index", compact('subcategories', 'lifespans', 'sizes', 'planttypes', 'total', 'products', 'breadcurmb'));
     }
 }

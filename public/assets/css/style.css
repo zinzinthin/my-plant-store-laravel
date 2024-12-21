@@ -520,14 +520,17 @@ ul .sub-categories{
 }
 
 .img-box .img-scale {
-  width: 25%;
-  height: 25%;
+  width: 50%;
+  height: 50%;
   position: absolute;
-  transition: transform 2s linear;
+
+  border-radius: 5%;
+  
+  transition: transform 1.5s ease-out;
 }
 
 .thumnail .img-fluid {
-  width: 100%;
+  width: 150px;
   height: 150px;
   cursor: pointer;
 }

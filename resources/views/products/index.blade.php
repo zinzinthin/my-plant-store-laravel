@@ -8,7 +8,7 @@
         <ol class="breadcrumb justify-content-end">
             <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
             <li class="breadcrumb-item"><a href="{{route('products.index')}}">Plants</a></li>
-            <li class="breadcrumb-item " aria-current="page">{{$status}}</li>
+            <li class="breadcrumb-item " aria-current="page">{{$breadcurmb}}</li>
         </ol>
     </nav>
     <div class="row">

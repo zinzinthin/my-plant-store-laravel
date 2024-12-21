@@ -141,11 +141,6 @@ class DatabaseSeeder extends Seeder
         'name' => 'Indoor',
         'label_id' => '3'
       ],
-      [
-        'cover' => 'assets/images/plant-indoor.webp',
-        'name' => 'Decorative',
-        'label_id' => '4'
-      ],
 
       [
         'cover' => 'assets/images/smallplant.jpeg',
@@ -204,7 +199,7 @@ class DatabaseSeeder extends Seeder
       [
         'cover' => 'assets/images/smallplant.jpeg',
         'title' => 'Example Banner',
-        'description' => 'Hey...',
+        'description' => 'Hello, testing 1, 2, 3...',
         'status' => '1',
       ],
     ];
@@ -243,6 +238,6 @@ class DatabaseSeeder extends Seeder
 
     Product::factory()->count(50)->create();
 
-    ProductImage::factory()->count(100)->create();
+    ProductImage::factory()->count(200)->create();
   }
 }

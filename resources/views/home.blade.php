@@ -164,9 +164,11 @@
         <div id="carouselPreOrder" class="carousel carousel-plant carousel-dark">
             <div class="carousel-inner">
 
-                @for($i=1;$i<=5;$i++)
-                    @include('includes.cards._preorder')
-                    @endfor
+               @foreach($preorderproducts as $product)
+               <div class="carousel-item">
+               @include('includes.cards._plant')
+               </div>
+               @endforeach
 
                     </div>
                     <button class="carousel-control-prev" type="button" data-bs-target="#carouselPreOrder" data-bs-slide="prev">

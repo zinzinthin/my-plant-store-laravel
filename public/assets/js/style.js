@@ -51,11 +51,11 @@ $(document).ready(function () {
     dec = (dec > 1) ? --dec : 1;
     $('#quantity').val(dec);
   });
-  
-  $('#increaseBtn').click(()=>{
+
+  $('#increaseBtn').click(() => {
     const inStock = $('#inStock').text();
     let quantity = $('#quantity').val();
-    quantity = ( +quantity < +inStock ) ? ++quantity : inStock;
+    quantity = (+quantity < +inStock) ? ++quantity : inStock;
     $('#quantity').val(quantity);
   });
 
@@ -176,12 +176,16 @@ function shopItemScale() {
   });
 
   $('.img-box').on('mouseenter', function () {
-    $('.img-scale').css('transform', 'scale(3)');
+    $('.img-scale').css('transform', 'scale(3.5)');
   }).on('mouseleave', function () {
-    $('.img-scale').css('transform', 'rotateY(180deg)');
+
     setTimeout(() => {
-      $('.img-scale').css('transform', 'scale(1)');
-    }, 1000);
+      $('.img-scale').css({
+        'transform': 'scale(1)',
+        'left': '50%',
+        'transform': 'translateX(-50%)'
+      });
+    }, 500);
   });
 
   $('.thumnail .img-fluid').click(function () {

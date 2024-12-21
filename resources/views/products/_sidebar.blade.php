@@ -51,7 +51,7 @@
             <li class="nav-item">
                 <a href="javascript:void(0)" class="nav-link">
                     {{$planttype->name}}
-                    <span class="badge rounded-pill bg-info text-white float-end p-2">{{count($planttype->products)}}</span>
+                    <span class="badge rounded-pill bg-info text-white float-end p-2">{{count($planttype->products->where('status',true)->where('pre_order',false))}}</span>
                 </a>
             </li>
             @endforeach

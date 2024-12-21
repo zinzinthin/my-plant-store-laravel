@@ -11,13 +11,27 @@ use App\Models\Discount;
 
 class HomeController extends Controller
 {
-    public function index(){
+    public function index()
+    {
+
         $banners = Banner::all();
         $collections = Collection::all();
         $types = ProductType::all();
-        $products = Product::all();
-        $discountproducts = Product::has('discount')->with('discount')->inRandomOrder()->get();
-        return view("home",compact('banners','collections','types','products','discountproducts'));
-        
+
+        $products = Product::activeItems()
+            ->where('pre_order', false)
+            ->get();
+
+        $discountproducts = Product::activeItems()
+            ->has('discount')
+            ->with('discount')
+            ->inRandomOrder()
+            ->get();
+
+        $preorderproducts = Product::activeItems()
+            ->where('pre_order', true)
+            ->get();
+
+        return view("home", compact('banners', 'collections', 'types', 'products', 'discountproducts', 'preorderproducts'));
     }
 }

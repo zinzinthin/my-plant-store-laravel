@@ -7,30 +7,39 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
-{   
+{
     use HasFactory;
     use SoftDeletes;
 
-    protected $fillable = ['name', 'price','description','in_stock','flag',];
+    protected $fillable = ['name', 'price', 'description', 'in_stock', 'flag',];
 
-    function images(){
+    function images()
+    {
         return $this->hasMany(ProductImage::class);
     }
 
-    function category(){
+    function category()
+    {
         return $this->belongsTo(Category::class);
     }
 
-    function type(){
+    function type()
+    {
         return $this->belongsTo(ProductType::class);
     }
 
-    function lifespan(){
+    function lifespan()
+    {
         return $this->belongsTo(Lifespan::class);
     }
 
-    function discount(){
+    function discount()
+    {
         return $this->belongsTo(Discount::class);
+    }
+
+    static function activeItems(){
+        return self::where('status',true);
     }
 
 
