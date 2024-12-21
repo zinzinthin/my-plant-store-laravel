@@ -14,7 +14,19 @@
     </nav>
     <div class="row g-5 pb-5">
         <div class="col-lg-6">
-            <div id="carouselShopDetail" class="carousel slide">
+            <div class="shadow-sm pb-3 mb-3">
+
+                <h4>{{$product->name}}</h4>
+                <h6 class="d-inline dark-green pe-2">10000 MMK</h6><small class="text-decoration-line-through">{{$product->price}} MMK</small>
+                <div class="d-flex pt-3">
+                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">02 D</small>
+                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">09 Hr</small>
+                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">50 Min</small>
+                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">33 Sec</small>
+                </div>
+
+            </div>
+            <div id="carouselShopDetail" class="carousel slide px-3">
                 <div class="carousel-inner border">
 
                     @foreach($product->images as $image)
@@ -22,7 +34,6 @@
                         <div class="img-box">
                             <img src="{{asset($image->image_url) ?? asset(assets/images/icons/loading.gif)}}" class="img-scale" alt="{{$product->name}}">
                         </div>
-
                     </div>
                     @endforeach
 
@@ -37,24 +48,11 @@
                     @endfor
             </div>
         </div>
-        <div class="col-lg-6 shop-item-detail">
+        <div class="col-lg-6">
+
+            <p class="justify-content-between lh-lg py-3">{{$product->description}}</p>
+
             <form action="" method="">
-
-                <div class="shadow-sm pb-3">
-
-                    <h4>{{$product->name}}</h4>
-                    <h6 class="d-inline dark-green pe-2">10000 MMK</h6><small class="text-decoration-line-through">{{$product->price}} MMK</small>
-                    <div class="d-flex pt-3">
-                        <small class="text-center bg-dark text-white rounded-pill p-3 me-2">02 D</small>
-                        <small class="text-center bg-dark text-white rounded-pill p-3 me-2">09 Hr</small>
-                        <small class="text-center bg-dark text-white rounded-pill p-3 me-2">50 Min</small>
-                        <small class="text-center bg-dark text-white rounded-pill p-3 me-2">33 Sec</small>
-                    </div>
-
-                </div>
-
-                <p class="justify-content-between lh-lg py-3">{{$product->detail}}</p>
-
                 <div class="input-group pb-3">
                     <label for="">In Stock <span class="px-3">:</span> </label>
                     <p id="inStock" class="mx-3">{{$product->in_stock}}</p>

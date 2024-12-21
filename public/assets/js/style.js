@@ -169,6 +169,7 @@ function shopItemScale() {
       var top = Math.min(Math.max(relY, 0), containerHeight - imageHeight);
 
       $('.img-scale').css({
+        transform : 'scale(3)',
         left: left + 'px',
         top: top + 'px'
       });
@@ -176,7 +177,7 @@ function shopItemScale() {
   });
 
   $('.img-box').on('mouseenter', function () {
-    $('.img-scale').css('transform', 'scale(3.5)');
+    $('.img-scale').css('transform', 'scale(3)');
   }).on('mouseleave', function () {
 
     setTimeout(() => {
@@ -185,7 +186,7 @@ function shopItemScale() {
         'left': '50%',
         'transform': 'translateX(-50%)'
       });
-    }, 500);
+    }, 1500);
   });
 
   $('.thumnail .img-fluid').click(function () {

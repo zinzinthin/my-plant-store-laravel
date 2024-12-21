@@ -98,7 +98,7 @@
                         @foreach($filterProducts as $chunk)
                         <div class="carousel-item @if($loop->first) active @endif)">
                             @foreach($chunk as $product)
-                            @include('includes.cards._plant')
+                            @include('includes.cards._plant',$product)
                             @endforeach
                         </div>
                         @endforeach

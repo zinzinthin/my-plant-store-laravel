@@ -11,7 +11,7 @@ $hasinstore = ($product->in_stock > 0) ? true : false;
     <div class="card card-plant shadow-sm my-3">
         <div class="position-relative">
             <div class="card-image">
-                <img src="{{asset($product->cover) ?? asset('assets/images/icons/loading.gif')}}" class="card-img-top h-100" alt="{{$product->name}}">
+                <img src="{{asset($product->images->first()->image_url) ?? asset('assets/images/icons/loading.gif')}}" class="card-img-top h-100" alt="{{$product->name}}">
             </div>
 
             <div class="position-absolute top-0 start-0 m-3">

@@ -14,11 +14,9 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
 
             $table->id();
-            $table->string('cover');
             $table->string('name');
             $table->decimal('price');
             $table->text('description');
-            $table->longText('detail');
             $table->integer('in_stock');
             $table->boolean('pre_order')->default(false);
             $table->boolean('status')->default(true);

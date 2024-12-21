@@ -236,8 +236,13 @@ class DatabaseSeeder extends Seeder
       Banner::factory()->create($banner);
     }
 
-    Product::factory()->count(50)->create();
+    $products = Product::factory()->count(50)->create();
 
-    ProductImage::factory()->count(200)->create();
+    $products->each(function($product){
+      ProductImage::factory()->count(rand(1,5))->create([
+        'product_id' => $product->id,
+      ]);
+    });
+
   }
 }

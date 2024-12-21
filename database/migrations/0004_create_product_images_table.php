@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('image_url');
 
-            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
+            $table->foreignId('product_id')->constrained('products')->onDelete('cascade')->nullable(false);
 
             $table->softDeletes();
             $table->timestamps();

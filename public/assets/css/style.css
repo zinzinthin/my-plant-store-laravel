@@ -503,7 +503,7 @@ ul .sub-categories{
 
 /* Shop Detail Page */
 #carouselShopDetail .carousel-inner .carousel-item {
-  height: 50vh;
+  height: 40vh;
 }
 
 #carouselShopDetail .carousel-item .img-box {
@@ -526,7 +526,7 @@ ul .sub-categories{
 
   border-radius: 5%;
   
-  transition: transform 1.5s ease-out;
+  transition: transform 2s linear;
 }
 
 .thumnail .img-fluid {
