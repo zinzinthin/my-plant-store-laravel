@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Banner;
 use Illuminate\Http\Request;
-use App\Models\ProductType;
+use App\Models\Type;
 use App\Models\Product;
 use App\Models\Collection;
 use App\Models\Discount;
@@ -16,7 +16,7 @@ class HomeController extends Controller
 
         $banners = Banner::all();
         $collections = Collection::all();
-        $types = ProductType::all();
+        $types = Type::all();
 
         $products = Product::activeItems()
             ->where('pre_order', false)

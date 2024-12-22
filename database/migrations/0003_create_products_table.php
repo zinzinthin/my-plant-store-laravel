@@ -22,7 +22,7 @@ return new class extends Migration
             $table->boolean('status')->default(true);
 
             $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
-            $table->foreignId('product_type_id')->constrained('product_types')->onDelete('cascade');
+            $table->foreignId('type_id')->constrained('types')->onDelete('cascade');
             $table->foreignId('lifespan_id')->constrained('lifespans')->onDelete('cascade');
             $table->foreignId('size_id')->constrained('sizes')->onDelete('cascade');
             

@@ -17,7 +17,7 @@ class Collection extends Model
     }
 
     public function label(){
-        return $this->belongsTo(ProductLabel::class);
+        return $this->belongsTo(Label::class);
     }
 
     public function products(){

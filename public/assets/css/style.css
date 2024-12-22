@@ -56,12 +56,12 @@ a {
 }
 
 input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button{
+input[type=number]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-input[type=number]{
+input[type=number] {
   -moz-appearance: textfield;
   appearance: textfield;
 }
@@ -264,7 +264,7 @@ input[type=number]{
   border: 1px solid var(--theme-dark-green);
 }
 
-ul .sub-categories{
+ul .sub-categories {
   list-style-type: none;
 }
 
@@ -310,10 +310,10 @@ ul .sub-categories{
 /* Home Page => banner*/
 #carouselBanner .carousel-item {
   background-color: rgb(255, 239, 215);
-  background-image:url('../images/icons/banner_bg.png');
-  background-size:70% 100%;
-  background-position:left;
-  background-repeat:no-repeat;
+  background-image: url('../images/icons/banner_bg.png');
+  background-size: 70% 100%;
+  background-position: left;
+  background-repeat: no-repeat;
 }
 
 #carouselBanner .carousel-caption {
@@ -354,23 +354,25 @@ ul .sub-categories{
 
 /* Home Page => plant collections(health,indoor...*/
 
-.plant-collection .card img{
+.plant-collection .card img {
   background-image: url(../images/icons/loading.gif);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
+
 .plant-collection,
-.thumnail{
+.thumnail {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
 
-  scrollbar-width: none; /*Firebox */
+  scrollbar-width: none;
+  /*Firebox */
 }
 
 .plant-collection::-webkit-scrollbar,
-.thumnail::-webkit-scrollbar{
+.thumnail::-webkit-scrollbar {
   display: none;
 }
 
@@ -525,7 +527,7 @@ ul .sub-categories{
   position: absolute;
 
   border-radius: 5%;
-  
+
   transition: transform 2s linear;
 }
 
@@ -546,6 +548,11 @@ ul .sub-categories{
 .btn-previous:hover {
   text-decoration: underline !important;
   color: var(--theme-dark-green) !important;
+}
+
+ul#shopDetail li strong {
+  width: 75px;
+  display: inline-block;
 }
 
 /* /Shop Detail Page */

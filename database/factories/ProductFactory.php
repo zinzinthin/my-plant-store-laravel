@@ -24,7 +24,7 @@ class ProductFactory extends Factory
             'in_stock' => rand(0,100),
 
             'category_id' => rand(1,10),
-            'product_type_id' => rand(1,3),
+            'type_id' => rand(1,3),
             'lifespan_id' => rand(1,4),
             'size_id' => rand(1,3),
             

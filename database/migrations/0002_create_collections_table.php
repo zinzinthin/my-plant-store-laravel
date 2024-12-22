@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable(true);
             $table->boolean('status')->default(true);
-            $table->foreignId('label_id')->nullable()->constrained('product_labels')->onDelete('cascade');
+            $table->foreignId('label_id')->nullable()->constrained('labels')->onDelete('cascade');
 
             $table->softDeletes();
             $table->timestamps();

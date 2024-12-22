@@ -91,11 +91,7 @@
                 <div id="carousel{{$type->id}}" class="carousel carousel-plant carousel-dark">
                     <div class="carousel-inner">
 
-                        @php
-                        $filterProducts = $products->where('product_type_id',$type->id)->chunk(2);
-                        @endphp
-
-                        @foreach($filterProducts as $chunk)
+                        @foreach($type->products->chunk(2) as $chunk)
                         <div class="carousel-item @if($loop->first) active @endif)">
                             @foreach($chunk as $product)
                             @include('includes.cards._plant',$product)

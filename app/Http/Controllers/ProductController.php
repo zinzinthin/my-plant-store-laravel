@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Collection;
 use App\Models\Lifespan;
-use App\Models\ProductType;
+use App\Models\Type;
 use App\Models\Size;
 
 class ProductController extends Controller
@@ -36,7 +36,6 @@ class ProductController extends Controller
 
     public function showByCollection(Collection $collection)
     {
-
         $data = $collection->products()
             ->where('status', true)
             ->where('pre_order', false);
@@ -62,7 +61,7 @@ class ProductController extends Controller
         $subcategories = Category::doesntHave('subcategories')->get();
         $lifespans = Lifespan::all();
         $sizes = Size::all();
-        $planttypes = ProductType::all();
+        $planttypes = Type::all();
         return view("products.index", compact('subcategories', 'lifespans', 'sizes', 'planttypes', 'total', 'products', 'breadcurmb'));
     }
 }

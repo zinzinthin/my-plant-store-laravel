@@ -8,13 +8,15 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use App\Models\Product;
 use App\Models\ProductImage;
-use App\Models\ProductLabel;
-use App\Models\ProductType;
+use App\Models\Label;
+use App\Models\Type;
 use App\Models\Collection;
 use App\Models\Lifespan;
 use App\Models\Size;
 use App\Models\Discount;
 use App\Models\Banner;
+use Database\Factories\SizeFactory;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -205,7 +207,7 @@ class DatabaseSeeder extends Seeder
     ];
 
     foreach ($types as $type) {
-      ProductType::factory()->create($type);
+      Type::factory()->create($type);
     }
 
     foreach ($categories as $category) {
@@ -213,7 +215,7 @@ class DatabaseSeeder extends Seeder
     }
 
     foreach ($labels as $label) {
-      ProductLabel::factory()->create($label);
+      Label::factory()->create($label);
     }
 
     foreach ($collections as $collection) {
@@ -232,17 +234,29 @@ class DatabaseSeeder extends Seeder
       Discount::factory()->create($discount);
     }
 
-    foreach($banners as $banner){
+    foreach ($banners as $banner) {
       Banner::factory()->create($banner);
     }
 
     $products = Product::factory()->count(50)->create();
 
-    $products->each(function($product){
-      ProductImage::factory()->count(rand(1,5))->create([
+    //create product by inserting images and sizes
+    $products->each(function ($product) {
+      ProductImage::factory()->count(rand(1, 5))->create([
         'product_id' => $product->id,
       ]);
-    });
+      // attach used for inserting an record to pivot table(many to many relationship)
+      // $product->sizes()->attach(
 
+      //   Size::all()->random(rand(1, 2))->pluck('id')->toArray()
+      // );
+      // DB::table('product_size')->insert([
+      //   'product_id' => $product->id,
+      //   'size_id' => rand(1, 3),
+      //   'is_active' => 1,
+      //   'created_at' => now(),
+      //   'updated_at' => now(),
+      // ]);
+    });
   }
 }

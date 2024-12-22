@@ -5,6 +5,7 @@
 @section('content')
 
 <div class="container-lg">
+
     <nav class="mt-3 me-3" aria-label="breadcrumb">
         <ol class="breadcrumb justify-content-end">
             <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
@@ -12,17 +13,22 @@
             <li class="breadcrumb-item active" aria-current="page">Details</li>
         </ol>
     </nav>
+
     <div class="row g-5 pb-5">
+
+        <!-- start left side -->
         <div class="col-lg-6">
             <div class="shadow-sm pb-3 mb-3">
 
-                <h4>{{$product->name}}</h4>
-                <h6 class="d-inline dark-green pe-2">10000 MMK</h6><small class="text-decoration-line-through">{{$product->price}} MMK</small>
-                <div class="d-flex pt-3">
-                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">02 D</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">09 Hr</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">50 Min</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-3 me-2">33 Sec</small>
+                <strong class="fs-3">{{$product->name}}
+                    <span class="bg-warning p-2 ms-2 @if(!$product->hasDiscount()) d-none @endif" style="clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);"> - {{$product->discount->percentage ?? ''}}%</span>
+                </strong>
+
+                <div class="d-flex pt-3 @if(!$product->hasDiscount()) d-none @endif">
+                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">02 D</small>
+                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">09 Hr</small>
+                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">50 Min</small>
+                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">33 Sec</small>
                 </div>
 
             </div>
@@ -48,15 +54,34 @@
                     @endfor
             </div>
         </div>
+        <!-- end left side -->
+
+        <!-- start right side -->
         <div class="col-lg-6">
+
+            <ul id="shopDetail" class="ps-3">
+                <li class="my-3">
+                    <strong>Price</strong>
+                    <span class="px-3">:</span>
+                    <span class="dark-green fw-bold"> {{$product->getPrice()}} MMK</span>
+                    <small class="text-decoration-line-through text-muted fw-small fw-light px-2 @if(!$product->hasDiscount()) d-none @endif">{{$product->price}} MMK</small>
+                </li>
+                <li class="my-3">
+                    <strong>In Stock</strong>
+                    <span class="px-3">:</span>
+                    <span id="inStock">{{$product->in_stock}}</span>
+                </li>
+                <li class="my-3">
+                    <strong>Size</strong>
+                    <span class="px-3">:</span>     
+                    <span>{{$product->size->size}}</span>              
+                </li>
+               
+            </ul>
 
             <p class="justify-content-between lh-lg py-3">{{$product->description}}</p>
 
             <form action="" method="">
-                <div class="input-group pb-3">
-                    <label for="">In Stock <span class="px-3">:</span> </label>
-                    <p id="inStock" class="mx-3">{{$product->in_stock}}</p>
-                </div>
                 <div class="d-flex text-nowrap mb-5">
                     <label for="quantity" class="me-3">Quantity <span class="px-2">:</span> </label>
                     <div class="input-group w-50">
@@ -86,6 +111,7 @@
             </div>
 
         </div>
+        <!-- end right side -->
     </div>
 </div>
 @endsection
