@@ -1,12 +1,3 @@
-@php
-
-$notdiscount = is_null($product->discount_id) ? true : false;
-$fullprice = (int)$product->price;
-$price = $notdiscount ? $fullprice : $fullprice - ($fullprice*$product->discount->percentage/100);
-
-$hasinstore = ($product->in_stock > 0) ? true : false;
-
-@endphp
 <a href='{{route("products.detail",["id" => $product->id])}}' class="text-decoration-none">
     <div class="card card-plant shadow-sm my-3">
         <div class="position-relative">
@@ -15,8 +6,8 @@ $hasinstore = ($product->in_stock > 0) ? true : false;
             </div>
 
             <div class="position-absolute top-0 start-0 m-3">
-                <span class="bg-dark text-white  px-2 py-1 @if($notdiscount) d-none @endif">-{{$product->discount->percentage ?? ''}}%</span>
-                <span class="bg-success text-white px-2 py-1 @if($hasinstore) d-none @endif">Sold Out</span>
+                <span class="bg-dark text-white  px-2 py-1 @if(!$product->hasDiscount()) d-none @endif">-{{$product->discount->percentage ?? ''}}%</span>
+                <span class="bg-success text-white px-2 py-1 @if($product->hasInstore() || $product->pre_order) d-none @endif">Sold Out</span>
                 <span class="bg-info text-white px-2 py-1 @if(!$product->pre_order) d-none @endif">Pre Order</span>
             </div>
 
@@ -32,7 +23,7 @@ $hasinstore = ($product->in_stock > 0) ? true : false;
             </div>
 
             <!-- discount duration -->
-            @if(!$notdiscount)
+            @if($product->hasDiscount())
             <div class="card-icon-bar bg-light flex-column text-center shadow rounded position-absolute bottom-0 end-0 m-2 mb-4 px-2">
 
                 <div class="my-2">
@@ -58,8 +49,8 @@ $hasinstore = ($product->in_stock > 0) ? true : false;
         </div>
         <div class="card-body text-center">
             <p class="card-title">{{$product->name}}</p>
-            <span class="dark-green fw-bold"> {{$price}} MMK</span>
-            <small class="text-decoration-line-through text-muted fw-small fw-light px-2 @if($notdiscount) d-none @endif">{{$product->price}} MMK</small>
+            <span class="dark-green fw-bold"> {{$product->getPrice()}} MMK</span>
+            <small class="text-decoration-line-through text-muted fw-small fw-light px-2 @if(!$product->hasDiscount()) d-none @endif">{{$product->price}} MMK</small>
         </div>
     </div>
 </a>

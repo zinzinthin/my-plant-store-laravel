@@ -20,9 +20,14 @@
         <div class="col-lg-6">
             <div class="shadow-sm pb-3 mb-3">
 
-                <strong class="fs-3">{{$product->name}}
-                    <span class="bg-warning p-2 ms-2 @if(!$product->hasDiscount()) d-none @endif" style="clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);"> - {{$product->discount->percentage ?? ''}}%</span>
-                </strong>
+                <div class="">
+                    <strong class="fs-3">{{$product->name}}
+                        <span class="bg-warning p-2 ms-2 @if(!$product->hasDiscount()) d-none @endif" style="clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);"> - {{$product->discount->percentage ?? ''}}%</span>
+
+                    </strong>
+                    <span class="float-end bg-danger text-white ps-2 pe-4 py-1 mt-3 me-2 @if($product->hasInstore() || $product->pre_order) d-none @endif" style="clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);" >Sold Out</span>
+                    <span class="float-end bg-info text-white ps-2 pe-4 py-1 mt-3 me-2 @if(!$product->pre_order) d-none @endif" style="clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);" >Pre Order</span>
+                </div>
 
                 <div class="d-flex pt-3 @if(!$product->hasDiscount()) d-none @endif">
                     <small class="text-center bg-dark text-white rounded-pill p-2 me-2">02 D</small>
@@ -66,20 +71,28 @@
                     <span class="dark-green fw-bold"> {{$product->getPrice()}} MMK</span>
                     <small class="text-decoration-line-through text-muted fw-small fw-light px-2 @if(!$product->hasDiscount()) d-none @endif">{{$product->price}} MMK</small>
                 </li>
-                <li class="my-3">
+                <li class="my-3 @if($product->pre_order) d-none @endif">
                     <strong>In Stock</strong>
                     <span class="px-3">:</span>
                     <span id="inStock">{{$product->in_stock}}</span>
                 </li>
                 <li class="my-3">
-                    <strong>Size</strong>
-                    <span class="px-3">:</span>     
-                    <span>{{$product->size->size}}</span>              
+                    <strong>Available Sizes</strong>
+                    <span class="px-3">:</span>
+                    <span class="me-3">{{$product->size->size}}</span>
+                    @foreach($product->getSameProducts() as $sameproduct)
+                    <a href='{{route("products.detail",["id" => $sameproduct->id]) }}' class="px-3 border-start">{{$sameproduct->size->size}}</a>
+                    @endforeach
                 </li>
-               
+                <li class="my-3">
+                    <strong>Description</strong>
+                    <span class="px-3">:</span>
+                    <span>{{$product->description ?? ''}}</span>
+                </li>
+
             </ul>
 
-            <p class="justify-content-between lh-lg py-3">{{$product->description}}</p>
+            <p class="justify-content-between lh-lg py-3">{{$product->detail}}</p>
 
             <form action="" method="">
                 <div class="d-flex text-nowrap mb-5">
