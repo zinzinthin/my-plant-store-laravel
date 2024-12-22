@@ -72,14 +72,22 @@
                     <span id="inStock">{{$product->in_stock}}</span>
                 </li>
                 <li class="my-3">
-                    <strong>Size</strong>
-                    <span class="px-3">:</span>     
-                    <span>{{$product->size->size}}</span>              
+                    <strong>Available Sizes</strong>
+                    <span class="px-3">:</span>
+                    <span class="me-3">{{$product->size->size}}</span>
+                    @foreach($product->getSameProducts() as $sameproduct)
+                    <a href='{{route("products.detail",["id" => $sameproduct->id]) }}' class="px-3 border-start">{{$sameproduct->size->size}}</a>
+                    @endforeach
                 </li>
-               
+                <li class="my-3">
+                    <strong>Description</strong>
+                    <span class="px-3">:</span>
+                    <span>{{$product->description ?? ''}}</span>
+                </li>
+
             </ul>
 
-            <p class="justify-content-between lh-lg py-3">{{$product->description}}</p>
+            <p class="justify-content-between lh-lg py-3">{{$product->detail}}</p>
 
             <form action="" method="">
                 <div class="d-flex text-nowrap mb-5">

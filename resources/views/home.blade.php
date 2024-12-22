@@ -78,7 +78,7 @@
         <ul id="newArivalTab" class="nav ms-lg-3" role="tablist">
             @foreach($types as $type)
             <li class="nav-item mx-lg-3" role="presentation">
-                <a href="#{{$type->name}}" id="" class="nav-link text-uppercase @if($loop->first) active @endif" data-bs-toggle="tab" role="tab">{{$type->name}}</a>
+                <a href="#{{preg_replace('/[^a-zA-Z]+/','',$type->name)}}" id="" class="nav-link text-uppercase @if($loop->first) active @endif" data-bs-toggle="tab" role="tab">{{$type->name}}</a>
             </li>
             @endforeach
         </ul>
@@ -87,7 +87,7 @@
         <div id="newArivalTabContent" class="tab-content">
 
             @foreach($types as $type)
-            <div class="tab-pane fade @if($loop->first) show active @endif" id="{{$type->name}}" role="tabpanel">
+            <div class="tab-pane fade @if($loop->first) show active @endif" id="{{preg_replace('/[^a-zA-Z]+/','',$type->name)}}" role="tabpanel">
                 <div id="carousel{{$type->id}}" class="carousel carousel-plant carousel-dark">
                     <div class="carousel-inner">
 

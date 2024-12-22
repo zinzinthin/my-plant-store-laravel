@@ -52,22 +52,35 @@ class Product extends Model
         return isset($this->discount_id) ? true : false;
     }
 
+    function hasInstore(){
+        return $this->in_stock > 0 ? true : false;
+    }
+
     function getPrice(){
         $fullprice = $this->price;
         return $this->hasDiscount() ? $fullprice - ($fullprice * $this->discount->percentage / 100) : $fullprice;
     }
 
-    // function getActiveSize(){
-    //     $size = $this->sizes()->wherePivot('is_active',1)->first();
-    //     return $size['size'];
-    // }
+    function getSameProducts(){
+        $same_name_products = $this->select('id','size_id')->where('name',$this->name)->get();
+        return $same_name_products->reject(function ($product){
+            return $product->id == $this->id;
+        });
 
-    // function getAllSizes(){
-    //     return $this->sizes()
-    //     ->select('product_id','sizes.size')
-    //     ->distinct()
-    //     ->get();
-    // }
+        // return $same_name_products->map(function ($product){
+        //     return $product;
+        // });
+        // $same_name_products = array_filter($same_name_products,function($product) use ($item){
+        //     return $product['id'] != $item->id;
+        // });
+
+        // $array = [];
+        // foreach($same_name_products as $product){
+        //     $itemsize = $product->size();
+        //     array_push($array,$itemsize->size);
+        // }
+        // return $array;
+    }
 
 
 }

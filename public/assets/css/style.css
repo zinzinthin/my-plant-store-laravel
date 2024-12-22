@@ -531,6 +531,10 @@ ul .sub-categories {
   transition: transform 2s linear;
 }
 
+.thumnail{
+  height: 160px;
+}
+
 .thumnail .img-fluid {
   width: 150px;
   height: 150px;
@@ -551,7 +555,7 @@ ul .sub-categories {
 }
 
 ul#shopDetail li strong {
-  width: 75px;
+  width: 125px;
   display: inline-block;
 }
 
