@@ -36,8 +36,8 @@ class ProductImageFactory extends Factory
     {
 
         return [
-            'image_url' => $this->images[rand(0,15)],
-            'product_id' => Product::factory(),
+            // 'image_url' => $this->images[rand(0,15)],
+            // 'product_id' => Product::factory(),
         ];
     }
 }
