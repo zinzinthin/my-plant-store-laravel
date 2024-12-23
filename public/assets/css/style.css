@@ -361,6 +361,7 @@ ul .sub-categories {
   background-repeat: no-repeat;
 }
 
+ul#newArivalTab,
 .plant-collection,
 .thumnail {
   display: flex;
@@ -368,12 +369,6 @@ ul .sub-categories {
   overflow-x: auto;
 
   scrollbar-width: none;
-  /*Firebox */
-}
-
-.plant-collection::-webkit-scrollbar,
-.thumnail::-webkit-scrollbar {
-  display: none;
 }
 
 .plant-collection .card,
@@ -522,8 +517,8 @@ ul .sub-categories {
 }
 
 .img-box .img-scale {
-  width: 50%;
-  height: 50%;
+  width: 60%;
+  height: 60%;
   position: absolute;
 
   border-radius: 5%;
@@ -531,7 +526,7 @@ ul .sub-categories {
   transition: transform 2s linear;
 }
 
-.thumnail{
+.thumnail {
   height: 160px;
 }
 

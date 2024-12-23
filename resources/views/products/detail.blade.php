@@ -77,7 +77,7 @@
                     <span id="inStock">{{$product->in_stock}}</span>
                 </li>
                 <li class="my-3">
-                    <strong>Available Sizes</strong>
+                    <strong>{{($product->size->size == 'seeds') ? 'Product Type' : 'Available Sizes' }}</strong>
                     <span class="px-3">:</span>
                     <span class="me-3">{{$product->size->size}}</span>
                     @foreach($product->getSameProducts() as $sameproduct)

@@ -29,12 +29,6 @@ class CollectionSeeder extends Seeder
                 'label_id' => '3'
             ],
 
-            [
-                'cover' => 'assets/images/smallplant.jpeg',
-                'name' => 'Medicinal',
-                'label_id' => '5'
-            ],
-
         ];
         foreach ($collections as $collection) {
             Collection::factory()->create($collection);

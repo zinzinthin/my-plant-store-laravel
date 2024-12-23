@@ -17,6 +17,7 @@ class SizeSeeder extends Seeder
             ['size' => 'small'],
             ['size' => 'medium'],
             ['size' => 'large'],
+            ['size' => 'seeds'],
         ];
         foreach ($sizes as $size) {
             Size::factory()->create($size);

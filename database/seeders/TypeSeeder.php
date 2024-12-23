@@ -14,13 +14,14 @@ class TypeSeeder extends Seeder
     public function run(): void
     {
         $types = [
-            [
-                'name' => 'Flowers',
-                'description' => "",
-            ],
+            
             [
                 'name' => 'Seasonal Plants',
                 'description' => "plants that take one season of lifetime"
+            ],
+            [
+                'name' => 'Flowers',
+                'description' => "",
             ],
             [
                 'name' => 'Long Lived Plants',

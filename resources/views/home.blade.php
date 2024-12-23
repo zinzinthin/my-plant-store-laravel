@@ -78,7 +78,7 @@
         <ul id="newArivalTab" class="nav ms-lg-3" role="tablist">
             @foreach($types as $type)
             <li class="nav-item mx-lg-3" role="presentation">
-                <a href="#{{preg_replace('/[^a-zA-Z]+/','',$type->name)}}" id="" class="nav-link text-uppercase @if($loop->first) active @endif" data-bs-toggle="tab" role="tab">{{$type->name}}</a>
+                <a href="#{{preg_replace('/[^a-zA-Z]+/','',$type->name)}}" id="" class="nav-link text-uppercase text-nowrap @if($loop->first) active @endif" data-bs-toggle="tab" role="tab">{{$type->name}}</a>
             </li>
             @endforeach
         </ul>

@@ -177,12 +177,12 @@ function shopItemScale() {
   });
 
   $('.img-box').on('mouseenter', function () {
-    $('.img-scale').css('transform', 'scale(3)');
+    $('.img-scale').css('transform', 'scale(2)');
   }).on('mouseleave', function () {
 
     setTimeout(() => {
       $('.img-scale').css({
-        'transform': 'scale(1)',
+        'transform': 'scale(2)',
         'left': '50%',
         'transform': 'translateX(-50%)'
       });

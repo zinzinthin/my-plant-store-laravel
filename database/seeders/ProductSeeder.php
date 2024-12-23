@@ -6,34 +6,18 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Product;
 use App\Models\ProductImage;
+use Faker\Factory as Faker;
 
 class ProductSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
-
     public function run(): void
-    {
+    {   
+        $faker = Faker::create();
         $products = [
-            [
-                'product' => [
-                    'name' => 'Jasmine',
-                    'price' => rand(10, 20) * 1000,
-                    'description' => '',
-                    'detail' => "Jasmine blooms in with explosive, tiny, fragrant flower clusters. Grows best in zones 9 - 10 or as an indoor plant",
-                    'in_stock' => 0,
-
-                    'category_id' => 1,
-                    'type_id' => 1,
-                    'lifespan_id' => 4,
-                    'size_id' => 2,
-
-                    'collection_id' => null,
-                    'discount_id' => 2,
-                ],
-                'images' => $this->getImages('jasmines/'),
-            ],
+            //seasonal
             [
                 'product' => [
                     'name' => 'Tomato',
@@ -42,7 +26,7 @@ class ProductSeeder extends Seeder
                     'in_stock' => 0,
 
                     'category_id' => 4,
-                    'type_id' => 2,
+                    'type_id' => 1,
                     'lifespan_id' => 2,
                     'size_id' => 1,
 
@@ -61,14 +45,188 @@ class ProductSeeder extends Seeder
                     'in_stock' => 0,
 
                     'category_id' => 4,
-                    'type_id' => 2,
+                    'type_id' => 1,
                     'lifespan_id' => 2,
                     'size_id' => 2,
 
                     'collection_id' => 1,
-                    
+
                 ],
                 'images' => $this->getImages('tomatos/mediums/')
+            ],
+            [
+                'product' => [
+                    'name' => 'Lime',
+                    'price' => rand(10, 20) * 1000,
+                    'description' => '',
+                    'detail' => "Jasmine blooms in with explosive, tiny, fragrant flower clusters. Grows best in zones 9 - 10 or as an indoor plant",
+                    'in_stock' => rand(0,300),
+
+                    'category_id' => 4,
+                    'type_id' => 1,
+                    'lifespan_id' => 4,
+                    'size_id' => 2,
+
+                    'collection_id' => null,
+                ],
+                'images' => $this->getImages('limes/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Eggplant',
+                    'price' => rand(5, 20) * 100,
+                    'description' => '',
+                    'detail' => $faker->paragraph(5,true),
+                    'in_stock' => rand(100,1000),
+
+                    'category_id' => 4,
+                    'type_id' => 1,
+                    'lifespan_id' => 2,
+                    'size_id' => 1,
+
+                    'discount_id' => 1,
+
+                ],
+                'images' => $this->getImages('eggplants/blues/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Long Bean',
+                    'price' => rand(10, 20) * 1000,
+                    'description' => '',
+                    'detail' => $faker->paragraph(5,true),
+                    'in_stock' => rand(100,1000),
+
+                    'category_id' => 4,
+                    'type_id' => 1,
+                    'lifespan_id' => 1,
+                    'size_id' => 4,
+
+                    'discount_id' => 2,
+
+                ],
+                'images' => $this->getImages('longbeans/whites/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Water Spinach',
+                    'price' => rand(10, 25) * 1000,
+                    'detail' => $faker->paragraph(15),
+                    'in_stock' => rand(0,100),
+
+                    'category_id' => 5,
+                    'type_id' => 1,
+                    'lifespan_id' => 1,
+                    'size_id' => 4,
+
+                    'collection_id' => 1,
+                    'pre_order' => 1,
+                ],
+                'images' => $this->getImages('watergreens/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Roselle',
+                    'price' => rand(5, 10) * 1000,
+                    'detail' => $faker->paragraph(15),
+                    'in_stock' => rand(0,100),
+
+                    'category_id' => 5,
+                    'type_id' => 1,
+                    'lifespan_id' => 1,
+                    'size_id' => 4,
+
+                    'collection_id' => 1,
+                   
+                ],
+                'images' => $this->getImages('roselles/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Gourd',
+                    'price' => rand(5, 10) * 1000,
+                    'detail' => $faker->paragraph(15),
+                    'in_stock' => rand(0,100),
+
+                    'category_id' => 4,
+                    'type_id' => 1,
+                    'lifespan_id' => 2,
+                    'size_id' => 1,
+
+                    'collection_id' => 1,
+                   
+                ],
+                'images' => $this->getImages('gourds/plants/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Bitter Gourd',
+                    'price' => rand(5, 10) * 1000,
+                    'detail' => $faker->paragraph(15),
+                    'in_stock' => rand(0,100),
+
+                    'category_id' => 4,
+                    'type_id' => 1,
+                    'lifespan_id' => 1,
+                    'size_id' => 1,
+
+                    'collection_id' => 1,
+                   
+                ],
+                'images' => $this->getImages('bittergourds/plants/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Gourd',
+                    'price' => rand(5, 10) * 1000,
+                    'detail' => $faker->paragraph(15),
+                    'in_stock' => rand(0,100),
+
+                    'category_id' => 4,
+                    'type_id' => 1,
+                    'lifespan_id' => 2,
+                    'size_id' => 4,
+
+                    'collection_id' => 1,
+                   
+                ],
+                'images' => $this->getImages('gourds/seeds/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Bitter Gourd',
+                    'price' => rand(5, 10) * 1000,
+                    'detail' => $faker->paragraph(15),
+                    'in_stock' => rand(0,100),
+
+                    'category_id' => 4,
+                    'type_id' => 1,
+                    'lifespan_id' => 1,
+                    'size_id' => 4,
+
+                    'collection_id' => 1,
+                   
+                ],
+                'images' => $this->getImages('bittergourds/seeds/'),
+            ],
+            //flower
+            [
+                'product' => [
+                    'name' => 'Jasmine',
+                    'price' => rand(10, 20) * 1000,
+                    'description' => '',
+                    'detail' => "Jasmine blooms in with explosive, tiny, fragrant flower clusters. Grows best in zones 9 - 10 or as an indoor plant",
+                    'in_stock' => 0,
+
+                    'category_id' => 1,
+                    'type_id' => 2,
+                    'lifespan_id' => 4,
+                    'size_id' => 2,
+
+                    'collection_id' => null,
+                    'discount_id' => 2,
+                ],
+                'images' => $this->getImages('jasmines/'),
             ],
             [
                 'product' => [
@@ -79,7 +237,7 @@ class ProductSeeder extends Seeder
                     'in_stock' => rand(0, 10),
 
                     'category_id' => 1,
-                    'type_id' => 1,
+                    'type_id' => 2,
                     'lifespan_id' => 4,
                     'size_id' => 2,
 
@@ -88,6 +246,63 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('roses/'),
             ],
+            [
+                'product' => [
+                    'name' => 'Eugenia',
+                    'price' => rand(10, 20) * 1000,
+                    'description' => '',
+                    'detail' => "Eugenia is a glossy leaved shrub or tree, which is often used as a hedge or privacy barrier. It makes an excellent potted plant too.",
+                    'in_stock' => rand(0, 100),
+
+                    'category_id' => 1,
+                    'type_id' => 2,
+                    'lifespan_id' => 4,
+                    'size_id' => 1,
+
+                    'collection_id' => 2,
+                    'discount_id' => null,
+
+                ],
+                'images' => $this->getImages('eugenias/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Gold Mohur',
+                    'price' => rand(10, 20) * 1000,
+                    'description' => 'Red color',
+                    'detail' => "The gold mohar tree is a medium-sized, fast-growing deciduous tree with a clear bole. It's known for its buttresses, which are exposed roots near the trunk that provide additional support.",
+                    'in_stock' => rand(0, 15),
+
+                    'category_id' => 1,
+                    'type_id' => 2,
+                    'lifespan_id' => 4,
+                    'size_id' => 3,
+
+                    'collection_id' => null,
+                    'discount_id' => 1,
+                    'pre_order' => 0,
+                ],
+                'images' => $this->getImages('goldmohurs/'),
+            ],
+            [
+                'product' => [
+                    'name' => 'Rose',
+                    'price' => rand(10, 30) * 1000,
+                    'description' => '',
+                    'detail' => $faker->paragraph(10,true),
+                    'in_stock' => rand(1,10),
+
+                    'category_id' => 1,
+                    'type_id' => 2,
+                    'lifespan_id' => 4,
+                    'size_id' => 3,
+
+                    'collection_id' => 2,
+                   
+                ],
+                'images' => $this->getImages('roses/reds/'),
+            ],
+            //long lived
             [
                 'product' => [
                     'name' => 'Banana',
@@ -103,25 +318,6 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('bananas/'),
-            ],
-            [
-                'product' => [
-                    'name' => 'Eugenia',
-                    'price' => rand(10, 20) * 1000,
-                    'description' => '',
-                    'detail' => "Eugenia is a glossy leaved shrub or tree, which is often used as a hedge or privacy barrier. It makes an excellent potted plant too.",
-                    'in_stock' => rand(0, 100),
-
-                    'category_id' => 1,
-                    'type_id' => 1,
-                    'lifespan_id' => 4,
-                    'size_id' => 1,
-
-                    'collection_id' => 2,
-                    'discount_id' => null,
-                    
-                ],
-                'images' => $this->getImages('eugenias/'),
             ],
             [
                 'product' => [
@@ -142,27 +338,6 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('gumkinos/'),
             ],
-            [
-                'product' => [
-                    'name' => 'Gold Mohur',
-                    'price' => rand(10, 20) * 1000,
-                    'description' => 'Red color',
-                    'detail' => "The gold mohar tree is a medium-sized, fast-growing deciduous tree with a clear bole. It's known for its buttresses, which are exposed roots near the trunk that provide additional support. 
-",
-                    'in_stock' => rand(0, 15),
-
-                    'category_id' => 1,
-                    'type_id' => 1,
-                    'lifespan_id' => 4,
-                    'size_id' => 3,
-
-                    'collection_id' => null,
-                    'discount_id' => 1,
-                    'pre_order' => 0,
-                ],
-                'images' => $this->getImages('goldmohurs/'),
-            ],
-
 
         ];
         foreach ($products as $data) {
