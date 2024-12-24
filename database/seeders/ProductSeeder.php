@@ -14,7 +14,7 @@ class ProductSeeder extends Seeder
      * Run the database seeds.
      */
     public function run(): void
-    {   
+    {
         $faker = Faker::create();
         $products = [
             //seasonal
@@ -36,6 +36,7 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('tomatos/smalls/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Tomato',
@@ -54,13 +55,14 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('tomatos/mediums/')
             ],
+
             [
                 'product' => [
                     'name' => 'Lime',
                     'price' => rand(10, 20) * 1000,
                     'description' => '',
                     'detail' => "Jasmine blooms in with explosive, tiny, fragrant flower clusters. Grows best in zones 9 - 10 or as an indoor plant",
-                    'in_stock' => rand(0,300),
+                    'in_stock' => rand(0, 300),
 
                     'category_id' => 4,
                     'type_id' => 1,
@@ -71,13 +73,14 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('limes/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Eggplant',
                     'price' => rand(5, 20) * 100,
                     'description' => '',
-                    'detail' => $faker->paragraph(5,true),
-                    'in_stock' => rand(100,1000),
+                    'detail' => $faker->paragraph(5, true),
+                    'in_stock' => rand(100, 1000),
 
                     'category_id' => 4,
                     'type_id' => 1,
@@ -89,13 +92,14 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('eggplants/blues/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Long Bean',
                     'price' => rand(10, 20) * 1000,
                     'description' => '',
-                    'detail' => $faker->paragraph(5,true),
-                    'in_stock' => rand(100,1000),
+                    'detail' => $faker->paragraph(5, true),
+                    'in_stock' => rand(100, 1000),
 
                     'category_id' => 4,
                     'type_id' => 1,
@@ -107,12 +111,13 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('longbeans/whites/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Water Spinach',
                     'price' => rand(10, 25) * 1000,
                     'detail' => $faker->paragraph(15),
-                    'in_stock' => rand(0,100),
+                    'in_stock' => rand(0, 100),
 
                     'category_id' => 5,
                     'type_id' => 1,
@@ -124,12 +129,13 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('watergreens/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Roselle',
                     'price' => rand(5, 10) * 1000,
                     'detail' => $faker->paragraph(15),
-                    'in_stock' => rand(0,100),
+                    'in_stock' => rand(0, 100),
 
                     'category_id' => 5,
                     'type_id' => 1,
@@ -137,16 +143,17 @@ class ProductSeeder extends Seeder
                     'size_id' => 4,
 
                     'collection_id' => 1,
-                   
+
                 ],
                 'images' => $this->getImages('roselles/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Gourd',
                     'price' => rand(5, 10) * 1000,
                     'detail' => $faker->paragraph(15),
-                    'in_stock' => rand(0,100),
+                    'in_stock' => rand(0, 100),
 
                     'category_id' => 4,
                     'type_id' => 1,
@@ -154,16 +161,17 @@ class ProductSeeder extends Seeder
                     'size_id' => 1,
 
                     'collection_id' => 1,
-                   
+
                 ],
                 'images' => $this->getImages('gourds/plants/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Bitter Gourd',
                     'price' => rand(5, 10) * 1000,
                     'detail' => $faker->paragraph(15),
-                    'in_stock' => rand(0,100),
+                    'in_stock' => rand(0, 100),
 
                     'category_id' => 4,
                     'type_id' => 1,
@@ -171,16 +179,17 @@ class ProductSeeder extends Seeder
                     'size_id' => 1,
 
                     'collection_id' => 1,
-                   
+
                 ],
                 'images' => $this->getImages('bittergourds/plants/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Gourd',
                     'price' => rand(5, 10) * 1000,
                     'detail' => $faker->paragraph(15),
-                    'in_stock' => rand(0,100),
+                    'in_stock' => rand(0, 100),
 
                     'category_id' => 4,
                     'type_id' => 1,
@@ -188,16 +197,17 @@ class ProductSeeder extends Seeder
                     'size_id' => 4,
 
                     'collection_id' => 1,
-                   
+
                 ],
                 'images' => $this->getImages('gourds/seeds/'),
             ],
+
             [
                 'product' => [
                     'name' => 'Bitter Gourd',
                     'price' => rand(5, 10) * 1000,
                     'detail' => $faker->paragraph(15),
-                    'in_stock' => rand(0,100),
+                    'in_stock' => rand(0, 100),
 
                     'category_id' => 4,
                     'type_id' => 1,
@@ -205,10 +215,11 @@ class ProductSeeder extends Seeder
                     'size_id' => 4,
 
                     'collection_id' => 1,
-                   
+
                 ],
                 'images' => $this->getImages('bittergourds/seeds/'),
             ],
+            
             //flower
             [
                 'product' => [
@@ -289,8 +300,8 @@ class ProductSeeder extends Seeder
                     'name' => 'Rose',
                     'price' => rand(10, 30) * 1000,
                     'description' => '',
-                    'detail' => $faker->paragraph(10,true),
-                    'in_stock' => rand(1,10),
+                    'detail' => $faker->paragraph(10, true),
+                    'in_stock' => rand(1, 10),
 
                     'category_id' => 1,
                     'type_id' => 2,
@@ -298,7 +309,7 @@ class ProductSeeder extends Seeder
                     'size_id' => 3,
 
                     'collection_id' => 2,
-                   
+
                 ],
                 'images' => $this->getImages('roses/reds/'),
             ],

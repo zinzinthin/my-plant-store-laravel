@@ -18,13 +18,9 @@ class HomeController extends Controller
         $collections = Collection::all();
         $types = Type::all();
 
-        $products = Product::activeItems()
-            ->where('pre_order', false)
-            ->get();
-
         $discountproducts = Product::activeItems()
-            ->has('discount')
-            ->with('discount')
+            ->has('discount') //discount_id not null
+            ->with('discount') //join table
             ->inRandomOrder()
             ->get();
 
@@ -32,6 +28,6 @@ class HomeController extends Controller
             ->where('pre_order', true)
             ->get();
 
-        return view("home", compact('banners', 'collections', 'types', 'products', 'discountproducts', 'preorderproducts'));
+        return view("home", compact('banners', 'collections', 'types', 'discountproducts', 'preorderproducts'));
     }
 }

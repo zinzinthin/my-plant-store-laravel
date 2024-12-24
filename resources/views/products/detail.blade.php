@@ -30,10 +30,9 @@
                 </div>
 
                 <div class="d-flex pt-3 @if(!$product->hasDiscount()) d-none @endif">
-                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">02 D</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">09 Hr</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">50 Min</small>
-                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">33 Sec</small>
+                    @foreach($product->countDiscountTime() as $time)
+                    <small class="text-center bg-dark text-white rounded-pill p-2 me-2">{{"$time[0] $time[1]"}}</small>
+                    @endforeach
                 </div>
 
             </div>

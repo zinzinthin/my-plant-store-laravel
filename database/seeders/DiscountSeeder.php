@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Discount;
+use Carbon\Carbon;
 
 class DiscountSeeder extends Seeder
 {
@@ -16,15 +17,22 @@ class DiscountSeeder extends Seeder
         $discounts = [
             [
                 'percentage' => 50,
-                'start_date' => '2024-12-20',
-                'end_date' => '2024-12-27',
+                'start_date' => Carbon::createFromFormat('Y-m-d H:i:s','2024-12-24 12:00:00'),
+                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2024-12-31 12:00:00'),
                 'status' => 1
             ],
             [
-                'description' => 'Discount for 30 % Off',
+                'description' => 'new year sale',
                 'percentage' => 30,
-                'start_date' => '2024-12-28',
-                'end_date' => '2025-1-1',
+                'start_date' => Carbon::createFromFormat('Y-m-d H:i:s','2024-12-28 12:00:00'),
+                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2025-1-2 12:00:00'),
+                'status' => 1
+            ],
+            [
+                'description' => 'special sale',
+                'percentage' => 30,
+                'start_date' => Carbon::createFromFormat('Y-m-d H:i:s','2025-1-1 12:00:00'),
+                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2025-1-5 12:00:00'),
                 'status' => 1
             ],
 

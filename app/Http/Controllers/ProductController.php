@@ -14,7 +14,7 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $data = Product::activeItems()->where('pre_order', false);
+        $data = Product::activeItems();
         $total = $data->count();
         $products = $data->paginate(9);
 
