@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Carbon\Carbon;
 
 class Product extends Model
 {
@@ -34,7 +35,8 @@ class Product extends Model
         return $this->belongsTo(Lifespan::class);
     }
 
-    function size(){
+    function size()
+    {
         return $this->belongsTo(Size::class);
     }
 
@@ -44,30 +46,68 @@ class Product extends Model
     }
     //END JOINING TABLES
 
-    static function activeItems(){
-        return self::where('status',true);
+
+    //GET PRODUCTS
+    static function activeItems()
+    {
+        return self::where('status', true);
     }
 
-    function hasDiscount() : bool{
-        return isset($this->discount_id) ? true : false;
+    function getSameProducts()
+    {
+        $same_name_products = $this->select('id', 'size_id')->where('name', $this->name)->get();
+        return $same_name_products->reject(function ($product) {
+            return $product->id == $this->id;
+        });
+    }
+    //END GET PRODUCTS
+
+
+    //DISCOUNT
+    function hasDiscount(): bool
+    {
+
+        if (!$this->discount_id) {
+            return false;
+        }
+        $now = Carbon::now();
+        $startdate = Carbon::createFromFormat("Y-m-d H:i:s", $this->discount->start_date);
+        $enddate = Carbon::createFromFormat("Y-m-d H:i:s", $this->discount->end_date);
+        /*
+        $startdate->diffInSeconds($now,false) return positive when start date is earlier than now
+        */
+        return ($startdate->diffInSeconds($now, false) > 0 && $enddate->diffInSeconds($now, false) <= 0) ? true : false;
     }
 
-    function hasInstore(){
+    function countDiscountTime()
+    {
+        $now = Carbon::now();
+        $enddate = Carbon::createFromFormat("Y-m-d H:i:s", $this->discount->end_date);
+        $diff = $enddate->diff($now);
+
+        return [
+            [$diff->format('%d'),'Day'],
+            [$diff->format('%h'),' Hour'],
+            [$diff->format('%i'),'Min'],
+            [$diff->format('%s'),'Sec'],
+        ];
+    }
+    //END DISCOUNT
+
+    function hasInstore()
+    {
         return $this->in_stock > 0 ? true : false;
     }
 
-    function getPrice(){
+    function getPrice()
+    {
         $fullprice = $this->price;
         return $this->hasDiscount() ? $fullprice - ($fullprice * $this->discount->percentage / 100) : $fullprice;
     }
 
-    function getSameProducts(){
-        $same_name_products = $this->select('id','size_id')->where('name',$this->name)->get();
-        return $same_name_products->reject(function ($product){
-            return $product->id == $this->id;
-        });
-
-        // return $same_name_products->map(function ($product){
+   
+}
+// return $same_name_products->map(function ($product){
         //     return $product;
         // });
         // $same_name_products = array_filter($same_name_products,function($product) use ($item){
@@ -80,7 +120,3 @@ class Product extends Model
         //     array_push($array,$itemsize->size);
         // }
         // return $array;
-    }
-
-
-}

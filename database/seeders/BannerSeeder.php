@@ -30,9 +30,10 @@ class BannerSeeder extends Seeder
             ],
             [
                 'cover' => 'assets/images/smallplant.jpeg',
-                'title' => 'Example Banner',
+                'title' => 'Specail Offer',
                 'description' => 'Hello, testing 1, 2, 3...',
                 'status' => '1',
+                'discount_id' => '3'
             ],
         ];
         foreach ($banners as $banner) {

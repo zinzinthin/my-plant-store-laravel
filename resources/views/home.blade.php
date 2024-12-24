@@ -68,148 +68,30 @@
     </secton>
     <!-- /plant collections -->
 
-    <!-- new arrivals -->
     <section class="new-arrival my-5">
-        <div class="section-header p-3">
-            <h1>New Arrivals</h1>
-            <span class="underline"></span>
-        </div>
+        @include('partials._newarrival')
+    </section>
 
-        <ul id="newArivalTab" class="nav ms-lg-3" role="tablist">
-            @foreach($types as $type)
-            <li class="nav-item mx-lg-3" role="presentation">
-                <a href="#{{preg_replace('/[^a-zA-Z]+/','',$type->name)}}" id="" class="nav-link text-uppercase text-nowrap @if($loop->first) active @endif" data-bs-toggle="tab" role="tab">{{$type->name}}</a>
-            </li>
-            @endforeach
-        </ul>
-
-        <!-- Tab content -->
-        <div id="newArivalTabContent" class="tab-content">
-
-            @foreach($types as $type)
-            <div class="tab-pane fade @if($loop->first) show active @endif" id="{{preg_replace('/[^a-zA-Z]+/','',$type->name)}}" role="tabpanel">
-                <div id="carousel{{$type->id}}" class="carousel carousel-plant carousel-dark">
-                    <div class="carousel-inner">
-
-                        @foreach($type->products->chunk(2) as $chunk)
-                        <div class="carousel-item @if($loop->first) active @endif)">
-                            @foreach($chunk as $product)
-                            @include('includes.cards._plant',$product)
-                            @endforeach
-                        </div>
-                        @endforeach
-
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carousel{{$type->id}}" data-bs-slide="prev">
-                        <span class="btn btn-lg btn-outline-info" aria-hidden="true"><i class="fa-solid fa-chevron-left fa-lg"></i></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carousel{{$type->id}}" data-bs-slide="next">
-                        <span class="btn btn-lg btn-outline-info"><i class="fa-solid fa-chevron-right fa-lg"></i></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
-            </div>
-            @endforeach
-        </div>
-
-</div>
-</section>
-<!-- /new arrivals -->
 </div>
 <!-- end container - our services, plant collections, new arrivals -->
 
-<!-- start container fluid - today deals, preorder, latest blog -->
+<!-- start - today deals, preorder, latest blog -->
 <div class="container-fluid">
 
-    <!-- today deals -->
     <section id="todayDeal" class="today-deal my-5">
-        <div class="section-header">
-            <h1>Today Deals</h1>
-            <span class="underline"></span>
-        </div>
-        <div id="carouselToday" class="carousel carousel-plant carousel-dark">
-            <div class="carousel-inner">
-
-            @foreach($discountproducts as $product)
-            <div class="carousel-item @if($loop->first) active @endif)">
-            @include('includes.cards._plant')
-            </div>
-            @endforeach
-
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselToday" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselToday" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
+        @include('partials._todaydeal')
     </section>
-    <!-- /today deals -->
 
-    <!-- pre order -->
     <section class="pre-order my-5">
-        <div class="section-header">
-            <h1>Pre-Order Now</h1>
-            <span class="underline"></span>
-        </div>
-
-        <div id="carouselPreOrder" class="carousel carousel-plant carousel-dark">
-            <div class="carousel-inner">
-
-               @foreach($preorderproducts as $product)
-               <div class="carousel-item">
-               @include('includes.cards._plant')
-               </div>
-               @endforeach
-
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPreOrder" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselPreOrder" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-            </div>
+        @include('partials._preorder')
     </section>
 
-    <!-- latest blog  -->
     <section class="mt-5" style="background-color: #eaf0e1;">
-        <div class="container-lg py-5">
-
-            <div class="section-header ">
-                <h1>Our Latest Posts</h1>
-                <span class="underline"></span>
-            </div>
-
-            <div id="carouselLatestBlog" class="carousel carousel-blog carousel-dark">
-                <div class="carousel-inner">
-
-                    @for($i=1;$i<=5;$i++)
-                        @include('includes.cards._latest_blog')
-                        @endfor
-
-                        </div>
-                        <button class="carousel-control-prev custom-control-pre" type="button" data-bs-target="#carouselLatestBlog"
-                            data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next custom-control-next" type="button" data-bs-target="#carouselLatestBlog"
-                            data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                </div>
+        @include('partials._latestblog')
     </section>
 
 </div>
-<!-- end container fluid - today deals, preorder, latest blog -->
+<!-- end - today deals, preorder, latest blog -->
 
 <!-- start modal section -->
 @include('includes.modals._quickview')

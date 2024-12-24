@@ -14,4 +14,8 @@ class Type extends Model
     function products(){
         return $this->hasMany(Product::class);
     }
+
+    function getProducts(){  
+      return $this->products->where('status',1)->where('pre_order',false)->chunk(2);
+    }
 }

@@ -25,8 +25,14 @@
             <!-- discount duration -->
             @if($product->hasDiscount())
             <div class="card-icon-bar bg-light flex-column text-center shadow rounded position-absolute bottom-0 end-0 m-2 mb-4 px-2">
-
+                @foreach($product->countDiscountTime() as $time)
                 <div class="my-2">
+                    <small class="fw-bold fs-6">{{$time[0]}}</small>
+                    <small>{{$time[1]}}</small>
+                </div>
+                @endforeach
+
+                <!-- <div class="my-2">
                     <small class="fw-bold fs-6">3</small>
                     <small>Day</small>
                 </div>
@@ -41,7 +47,7 @@
                 <div class="my-2">
                     <small class="fw-bold fs-6">03</small>
                     <small>Sec</small>
-                </div>
+                </div> -->
 
             </div>
             @endif
