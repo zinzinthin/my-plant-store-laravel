@@ -8,15 +8,15 @@ use App\Models\Type;
 use App\Models\Product;
 use App\Models\Collection;
 use App\Models\Discount;
+use Carbon\Carbon;
 
 class HomeController extends Controller
 {
     public function index()
     {
-
-        $banners = Banner::all();
         $collections = Collection::all();
         $types = Type::all();
+        $banners = Banner::getActiveBanners();
 
         $discountproducts = Product::activeItems()
             ->has('discount') //discount_id not null
