@@ -29,12 +29,14 @@
                     <span class="float-end bg-info text-white ps-2 pe-4 py-1 mt-3 me-2 @if(!$product->pre_order) d-none @endif" style="clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);" >Pre Order</span>
                 </div>
 
-                <div class="d-flex pt-3 @if(!$product->hasDiscount()) d-none @endif">
+                @if($product->hasDiscount())
+                <div class="d-flex pt-3">
                     @foreach($product->countDiscountTime() as $time)
                     <small class="text-center bg-dark text-white rounded-pill p-2 me-2">{{"$time[0] $time[1]"}}</small>
                     @endforeach
                 </div>
-
+                @endif
+                
             </div>
             <div id="carouselShopDetail" class="carousel slide px-3">
                 <div class="carousel-inner border">
