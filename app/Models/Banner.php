@@ -24,13 +24,13 @@ class Banner extends Model
     return Banner::leftJoin('discounts', 'banners.discount_id', '=', 'discounts.id')
         ->where('banners.status', 1)
         ->where(function($query) use ($currentDate) {
-            $query->whereNull('discounts.id')
-                ->orWhere(function($query) use ($currentDate) {
-                    $query->where('discounts.status', 1)
-                        ->where('discounts.end_date', '>=', $currentDate);
-                });
+            $query->where('discounts.id','!=',null)
+                  ->where('discounts.status',1)
+                  ->where('discounts.end_date','>=',$currentDate);
+
         })
-        ->select('*')
+        ->orWhere('banners.discount_id',null)
+        ->select('banners.*','discounts.percentage as percentage','discounts.start_date as start_date','discounts.end_date as end_date')
         ->get();
     }
 
