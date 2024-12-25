@@ -251,8 +251,6 @@ input[type=number] {
 .new-arrival .nav-link:hover,
 .sidebar-shop .nav-link:hover,
 .sidebar-blog .nav-link:hover,
-.sidebar-shop .related-product>div a:hover,
-.sidebar-blog .recent-post>div a:hover,
 .card-blog>div a:first-child:hover {
   color: var(--theme-dark-green) !important;
 }
@@ -479,7 +477,6 @@ ul#newArivalTab,
   margin: 10px 0;
 }
 
-.related-product>div,
 .sidebar-blog .recent-post>div {
   height: 80px;
   background-color: var(--theme-gray);

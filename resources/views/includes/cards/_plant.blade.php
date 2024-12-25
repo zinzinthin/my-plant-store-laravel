@@ -31,24 +31,7 @@
                     <small>{{$time[1]}}</small>
                 </div>
                 @endforeach
-
-                <!-- <div class="my-2">
-                    <small class="fw-bold fs-6">3</small>
-                    <small>Day</small>
-                </div>
-                <div class="my-2">
-                    <small class="fw-bold fs-6">10</small>
-                    <small>Hour</small>
-                </div>
-                <div class="my-2">
-                    <small class="fw-bold fs-6">50</small>
-                    <small>Min</small>
-                </div>
-                <div class="my-2">
-                    <small class="fw-bold fs-6">03</small>
-                    <small>Sec</small>
-                </div> -->
-
+                
             </div>
             @endif
 

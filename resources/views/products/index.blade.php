@@ -35,6 +35,11 @@
                 </div>
             </div>
 
+
+            <div class="d-flex justify-content-center align-items-center @if(count($products) > 0) d-none @endif" style="height: 50vh;">
+                <img src="{{asset('assets/images/icons/nofound.avif')}}" alt="" srcset="" width="250" height="250">
+            </div>
+
             <!-- show results -->
             <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 my-3">
                 @foreach($products as $product)

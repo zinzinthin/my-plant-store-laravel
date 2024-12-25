@@ -100,6 +100,7 @@ class ProductSeeder extends Seeder
                     'description' => '',
                     'detail' => $faker->paragraph(5, true),
                     'in_stock' => rand(100, 1000),
+                    'trending_now' => 1,
 
                     'category_id' => 4,
                     'type_id' => 1,
@@ -118,6 +119,7 @@ class ProductSeeder extends Seeder
                     'price' => rand(10, 25) * 1000,
                     'detail' => $faker->paragraph(15),
                     'in_stock' => rand(0, 100),
+                    'trending_now' => 1,
 
                     'category_id' => 5,
                     'type_id' => 1,
@@ -228,6 +230,7 @@ class ProductSeeder extends Seeder
                     'description' => '',
                     'detail' => "Jasmine blooms in with explosive, tiny, fragrant flower clusters. Grows best in zones 9 - 10 or as an indoor plant",
                     'in_stock' => 0,
+                    'trending_now' => 1,
 
                     'category_id' => 1,
                     'type_id' => 2,
@@ -283,6 +286,7 @@ class ProductSeeder extends Seeder
                     'description' => 'Red color',
                     'detail' => "The gold mohar tree is a medium-sized, fast-growing deciduous tree with a clear bole. It's known for its buttresses, which are exposed roots near the trunk that provide additional support.",
                     'in_stock' => rand(0, 15),
+                    'trending_now' => 1,
 
                     'category_id' => 1,
                     'type_id' => 2,
@@ -321,6 +325,7 @@ class ProductSeeder extends Seeder
                     'description' => 'Cavendish banana',
                     'detail' => "Cavendish bananas are the fruits of one of a number of banana cultivars belonging to the Cavendish subgroup of the AAA banana cultivar group. The same term is also used to describe the plants on which the bananas grow.",
                     'in_stock' => rand(0, 100),
+                    'trending_now' => 1,
 
                     'category_id' => 4,
                     'type_id' => 3,

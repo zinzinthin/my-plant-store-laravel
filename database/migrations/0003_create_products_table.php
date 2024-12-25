@@ -15,11 +15,12 @@ return new class extends Migration
 
             $table->id();
             $table->string('name');
-            $table->decimal('price');
+            $table->integer('price');
             $table->text('description')->nullable(true);
             $table->longText('detail');
             $table->integer('in_stock');
             $table->boolean('pre_order')->default(false);
+            $table->boolean('trending_now')->default(false);
             $table->boolean('status')->default(true);
 
             $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');

@@ -69,6 +69,8 @@ class ProductController extends Controller
         $lifespans = Lifespan::all();
         $sizes = Size::all();
         $planttypes = Type::all();
-        return view("products.index", compact('subcategories', 'lifespans', 'sizes', 'planttypes', 'total', 'products', 'breadcurmb'));
+        $trending = Product::activeItems()->where('in_stock','>',0)->where('trending_now',1)->latest()->take(3)->get();
+
+        return view("products.index", compact('subcategories', 'lifespans', 'sizes', 'planttypes','trending','total', 'products', 'breadcurmb'));
     }
 }

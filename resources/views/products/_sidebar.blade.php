@@ -45,10 +45,10 @@
 <!-- categories and top related products -->
 <div class="sidebar-shop mt-5">
     <div class="card border-0 pb-5">
-        <h5 class="shadow-sm p-3">CATEGORIES</h5>
+        <h5 class="shadow-sm p-3 mb-4">CATEGORIES</h5>
         <ul class="nav flex-column">
             @foreach($planttypes as $type)
-            <li class="nav-item">
+            <li class="nav-item mx-2">
                 <a href="{{ route('products.type.show',['type' => $type] ) }}" class="nav-link">
                     <strong class="text-capitalize"> {{str_replace('_',' ',$type->name)}}</strong>
                     <span class="badge rounded-pill bg-info text-white float-end p-2">{{$type->countProducts()}}</span>
@@ -59,28 +59,20 @@
     </div>
     <div class="card border-0 pb-5">
         <h5 class="text-uppercase shadow-sm p-3">Trending Now</h5>
-        <div class="related-product p-3">
-            <div class="d-flex align-items-center w-100 my-3">
-                <img src="assets/images/flower.jpg" class="img-fluid rounded-start w-25 h-100" alt="">
-                <div class="px-3 ">
-                    <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>
-                    <small class="text-decoration-line-through">MMK 5000</small><span class="px-2">MMK 4500</span>
+        <div class="p-3">
+            @foreach($trending as $product)
+            <a href="{{route('products.detail',['id' => $product->id])}}" class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
+                <div class="d-flex align-items-center w-100">
+                    <img src="{{asset($product->images->first()->image_url) ?? asset('assets/images/icons/loading.gif')}}" class="img-fluid rounded-start w-25" alt="" style="height:80px">
+                    <div class="px-3">
+                        <strong class="d-block text-muted">{{$product->name}}</strong>
+                        <small class="dark-green"> {{$product->getPrice()}} MMK</small>
+                        <small class="text-decoration-line-through text-muted fw-small px-2 @if(!$product->hasDiscount()) d-none @endif">{{$product->price}} MMK</small>
+                    </div>
                 </div>
-            </div>
-            <div class="d-flex align-items-center w-100 my-3">
-                <img src="assets/images/flower.jpg" class="img-fluid rounded-start w-25 h-100" alt="">
-                <div class="px-3 ">
-                    <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>
-                    <small class="text-decoration-line-through">MMK 5000</small><span class="px-2">MMK 4500</span>
-                </div>
-            </div>
-            <div class="d-flex align-items-center w-100 my-3">
-                <img src="assets/images/flower.jpg" class="img-fluid rounded-start w-25 h-100" alt="">
-                <div class="px-3 ">
-                    <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>
-                    <small class="text-decoration-line-through">MMK 5000</small><span class="px-2">MMK 4500</span>
-                </div>
-            </div>
+            </a>
+            @endforeach
+
         </div>
     </div>
 </div>
