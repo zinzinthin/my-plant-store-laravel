@@ -49,7 +49,6 @@
     <!-- /our services -->
 
     <!--plant collections  -->
-
     <secton class="plant-collection my-5">
 
         @foreach($collections as $collection)

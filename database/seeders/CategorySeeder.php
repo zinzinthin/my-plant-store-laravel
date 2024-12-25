@@ -15,52 +15,52 @@ class CategorySeeder extends Seeder
     {
         $categories = [
             [
-                'name' => 'Flower',
+                'name' => 'flowers',
                 'logo' => 'assets/images/icons/flower.jpeg',
                 'parent_id' => null,
             ],
             [
-                'name' => 'Seeds',
+                'name' => 'seeds',
                 'logo' => 'assets/images/icons/rice.png',
                 'parent_id' => null,
             ],
             [
-                'name' => 'Vegetables',
+                'name' => 'vegetables',
                 'logo' => 'assets/images/icons/vegetable.webp',
                 'parent_id' => null,
             ],
             [
-                'name' => 'Fruits',
+                'name' => 'fruits',
                 'logo' => 'assets/images/icons/fruit.png',
                 'parent_id' => '3',
             ],
             [
-                'name' => 'Leafy greens',
+                'name' => 'leaves',
                 'logo' => 'assets/images/icons/leaf.webp',
                 'parent_id' => '3',
             ],
             [
-                'name' => 'Trees',
+                'name' => 'trees',
                 'logo' => 'assets/images/icons/trees.png',
                 'parent_id' => null,
             ],
             [
-                'name' => 'Drupes',
+                'name' => 'drupes',
                 'logo' => 'assets/images/icons/mango.jpeg',
                 'parent_id' => '6',
             ],
             [
-                'name' => 'Timber',
+                'name' => 'timber',
                 'logo' => 'assets/images/icons/trees.jpeg',
                 'parent_id' => '6',
             ],
             [
-                'name' => 'Hardwoods',
+                'name' => 'hardwoods',
                 'logo' => 'assets/images/icons/hardwood.jpeg',
                 'parent_id' => '8',
             ],
             [
-                'name' => 'Softwoods',
+                'name' => 'softwoods',
                 'logo' => 'assets/images/icons/softwood.jpeg',
                 'parent_id' => '8',
             ],

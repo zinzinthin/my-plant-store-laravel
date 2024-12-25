@@ -5,11 +5,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Type extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    
+    function getRouteKeyName()
+    {
+      return 'name';
+    }
 
     function products(){
         return $this->hasMany(Product::class);
@@ -17,5 +23,9 @@ class Type extends Model
 
     function getProducts(){  
       return $this->products->where('status',1)->where('pre_order',false)->chunk(2);
+    }
+
+    function countProducts(){
+      return count($this->products->where('status',true));
     }
 }

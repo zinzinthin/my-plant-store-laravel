@@ -255,7 +255,6 @@ input[type=number] {
 .sidebar-blog .recent-post>div a:hover,
 .card-blog>div a:first-child:hover {
   color: var(--theme-dark-green) !important;
-  font-weight: bolder;
 }
 
 #navbarContent .btn-language {

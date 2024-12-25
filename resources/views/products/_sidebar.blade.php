@@ -46,19 +46,19 @@
 <div class="sidebar-shop mt-5">
     <div class="card border-0 pb-5">
         <h5 class="shadow-sm p-3">CATEGORIES</h5>
-        <ul class="nav flex-column p-3">
-            @foreach($planttypes as $planttype)
+        <ul class="nav flex-column">
+            @foreach($planttypes as $type)
             <li class="nav-item">
-                <a href="javascript:void(0)" class="nav-link">
-                    {{$planttype->name}}
-                    <span class="badge rounded-pill bg-info text-white float-end p-2">{{count($planttype->products->where('status',true)->where('pre_order',false))}}</span>
+                <a href="{{ route('products.type.show',['type' => $type] ) }}" class="nav-link">
+                    <strong class="text-capitalize"> {{str_replace('_',' ',$type->name)}}</strong>
+                    <span class="badge rounded-pill bg-info text-white float-end p-2">{{$type->countProducts()}}</span>
                 </a>
             </li>
             @endforeach
         </ul>
     </div>
     <div class="card border-0 pb-5">
-        <h5 class="shadow-sm p-3">TOP RELATED PRODUCTS</h5>
+        <h5 class="text-uppercase shadow-sm p-3">Trending Now</h5>
         <div class="related-product p-3">
             <div class="d-flex align-items-center w-100 my-3">
                 <img src="assets/images/flower.jpg" class="img-fluid rounded-start w-25 h-100" alt="">

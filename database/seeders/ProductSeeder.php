@@ -111,7 +111,7 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('longbeans/whites/'),
             ],
-
+            //water spinach
             [
                 'product' => [
                     'name' => 'Water Spinach',
@@ -129,7 +129,7 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('watergreens/'),
             ],
-
+            //roselle
             [
                 'product' => [
                     'name' => 'Roselle',
@@ -147,7 +147,7 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('roselles/'),
             ],
-
+            //gourd
             [
                 'product' => [
                     'name' => 'Gourd',
@@ -165,7 +165,7 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('gourds/plants/'),
             ],
-
+            //bitter gourd
             [
                 'product' => [
                     'name' => 'Bitter Gourd',
@@ -183,7 +183,7 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('bittergourds/plants/'),
             ],
-
+            //gourd
             [
                 'product' => [
                     'name' => 'Gourd',
@@ -201,7 +201,7 @@ class ProductSeeder extends Seeder
                 ],
                 'images' => $this->getImages('gourds/seeds/'),
             ],
-
+            //bitter gourd
             [
                 'product' => [
                     'name' => 'Bitter Gourd',

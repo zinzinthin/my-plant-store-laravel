@@ -24,8 +24,7 @@ class ProductController extends Controller
     public function showByCategory(Category $category)
     {
         $data = $category->products()
-            ->where('status', true)
-            ->where('pre_order', false);
+            ->where('status', true);
 
         $total = count($data->get());
         $products = $data->paginate(9);
@@ -37,13 +36,21 @@ class ProductController extends Controller
     public function showByCollection(Collection $collection)
     {
         $data = $collection->products()
-            ->where('status', true)
-            ->where('pre_order', false);
+            ->where('status', true);
 
         $total = count($data->get());
         $products = $data->paginate(9);
         $breadcurmb = $collection->name;
         
+        return $this->bindView($total, $products, $breadcurmb);
+    }
+
+    public function showByType(Type $type){
+        $data = $type->products()
+                ->where('status',true);
+        $total = count($data->get());
+        $products = $data->paginate(9);
+        $breadcurmb = $type->name;
         return $this->bindView($total, $products, $breadcurmb);
     }
 
@@ -55,7 +62,7 @@ class ProductController extends Controller
         return view("products.detail", compact('product'));
     }
 
-    private function bindView($total, $products, $breadcurmb = 'All')
+    private function bindView($total, $products, $breadcurmb = 'all')
     {
         //sidebar
         $subcategories = Category::doesntHave('subcategories')->get();

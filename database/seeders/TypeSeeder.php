@@ -16,15 +16,15 @@ class TypeSeeder extends Seeder
         $types = [
             
             [
-                'name' => 'Seasonal Plants',
+                'name' => 'seasonal_plants',
                 'description' => "plants that take one season of lifetime"
             ],
             [
-                'name' => 'Flowers',
+                'name' => 'flowers',
                 'description' => "",
             ],
             [
-                'name' => 'Long Lived Plants',
+                'name' => 'long_lived_plants',
                 'description' => 'plants that live long time'
             ],
         ];
