@@ -14,7 +14,7 @@
         </ol>
     </nav>
 
-    <div class="row g-5 pb-5">
+    <div class="row pb-5">
 
         <!-- start left side -->
         <div class="col-lg-6">
@@ -25,8 +25,8 @@
                         <span class="bg-warning p-2 ms-2 @if(!$product->hasDiscount()) d-none @endif" style="clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);"> - {{$product->discount->percentage ?? ''}}%</span>
 
                     </strong>
-                    <span class="float-end bg-danger text-white ps-2 pe-4 py-1 mt-3 me-2 @if($product->hasInstore() || $product->pre_order) d-none @endif" style="clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);" >Sold Out</span>
-                    <span class="float-end bg-info text-white ps-2 pe-4 py-1 mt-3 me-2 @if(!$product->pre_order) d-none @endif" style="clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);" >Pre Order</span>
+                    <span class="float-end bg-danger text-white ps-2 pe-4 py-1 mt-3 me-2 @if($product->hasInstore() || $product->pre_order) d-none @endif" style="clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);">Sold Out</span>
+                    <span class="float-end bg-info text-white ps-2 pe-4 py-1 mt-3 me-2 @if(!$product->pre_order) d-none @endif" style="clip-path: polygon(0% 0%, 75% 0%, 100% 50%, 75% 100%, 0% 100%);">Pre Order</span>
                 </div>
 
                 @if($product->hasDiscount())
@@ -36,7 +36,7 @@
                     @endforeach
                 </div>
                 @endif
-                
+
             </div>
             <div id="carouselShopDetail" class="carousel slide px-3">
                 <div class="carousel-inner border">
@@ -127,16 +127,18 @@
         </div>
         <!-- end right side -->
     </div>
-</div>
 
-<div class="container-fluid p-lg-5">
-    <h4 class="fw-bold ms-3 @if(count($product->getProductsByTags($product)) == 0) d-none @endif">You may also like</h4>
-    <div class="d-flex flex-nowrap row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
-        @foreach($product->getProductsByTags($product) as $product)
-        <div class="col">
-            @include('includes.cards._plant')
+    <div class="related-product my-5">
+        <h4 class="fw-bold ms-3 @if(count($product->getProductsByTags($product)) == 0) d-none @endif">You may also like</h4>
+        <div class="row">
+            @foreach($product->getProductsByTags($product) as $product)
+            <div class="item">
+                @include('includes.cards._plant')
+            </div>
+            @endforeach
         </div>
-        @endforeach
     </div>
 </div>
+
+
 @endsection

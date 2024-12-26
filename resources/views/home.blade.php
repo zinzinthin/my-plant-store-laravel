@@ -49,7 +49,7 @@
     <!-- /our services -->
 
     <!--plant collections  -->
-    <secton class="plant-collection my-5">
+    <secton class="plant-collection horizontal-scroll my-5">
 
         @foreach($collections as $collection)
         <div class="card shadow me-3 @if(!$loop->last) me-lg-5 @endif">

@@ -18,6 +18,11 @@ x-small < 576 (none)
   .plant-collection .card {
     width: 90%;
   }
+
+  /* related products */
+  .related-product .row .item {
+    width: 90%;
+  }
 }
 
 /* small */
@@ -25,6 +30,11 @@ x-small < 576 (none)
 
   .navbar-collapse {
     width: 70%;
+  }
+
+  /* related products */
+  .related-product .row .item {
+    width: 65%;
   }
 }
 
@@ -48,6 +58,11 @@ x-small < 576 (none)
     margin-right: 0;
     flex: 0 0 50%;
     display: block;
+  }
+
+  /* related products */
+  .related-product .row .item {
+    width: 40%;
   }
 
   /* blog page */
@@ -136,7 +151,8 @@ x-small < 576 (none)
     top: 0;
     left: 100%;
   }
- /* banner */
+
+  /* banner */
   #carouselBanner .carousel-item {
     height: 500px;
   }
@@ -146,12 +162,17 @@ x-small < 576 (none)
     width: 45%;
   }
 
-  #newArivalTabContent .carousel-plant .carousel-control-prev{
+  #newArivalTabContent .carousel-plant .carousel-control-prev {
     left: -35px;
   }
 
-  #newArivalTabContent .carousel-plant .carousel-control-next{
+  #newArivalTabContent .carousel-plant .carousel-control-next {
     right: -35px;
+  }
+
+  /* related products */
+  .related-product .row .item {
+    width: 30%;
   }
 
   /* shop page */

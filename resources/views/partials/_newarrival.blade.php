@@ -3,7 +3,7 @@
     <span class="underline"></span>
 </div>
 
-<ul id="newArivalTab" class="nav ms-lg-3" role="tablist">
+<ul id="newArivalTab" class="nav horizontal-scroll ms-lg-3" role="tablist">
     @foreach($types as $type)
     <li class="nav-item mx-lg-3" role="presentation">
         <a href="#{{preg_replace('/[^a-zA-Z]+/','',$type->name)}}" id="" class="nav-link text-uppercase text-nowrap @if($loop->first) active @endif" data-bs-toggle="tab" role="tab">{{str_replace('_',' ',$type->name)}}</a>

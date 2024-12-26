@@ -360,9 +360,11 @@ ul .sub-categories {
 
 ul#newArivalTab,
 .plant-collection,
-.thumnail {
+.thumnail,
+.related-product > div {
   display: flex;
   flex-wrap: nowrap;
+  overflow-y: hidden;
   overflow-x: auto;
 
   scrollbar-width: none;
