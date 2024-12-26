@@ -41,6 +41,9 @@
             </div>
         </div>
     </div>
+    <!-- CHAT SUPPORT -->
+    <script src="https://static.elfsight.com/platform/platform.js" async></script>
+    <div class="elfsight-app-cee938fe-5bd8-4088-b176-224f98019050" data-elfsight-app-lazy></div>
 
     <div class=" border-top py-3 text-center">
         Copyright © <?= date("Y"); ?> All Right Reserved.
