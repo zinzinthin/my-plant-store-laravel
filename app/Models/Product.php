@@ -20,6 +20,10 @@ class Product extends Model
         return $this->hasMany(ProductImage::class);
     }
 
+    function tags(){
+        return $this->belongsToMany(Tag::class);
+    }
+
     function category()
     {
         return $this->belongsTo(Category::class);
@@ -59,6 +63,14 @@ class Product extends Model
         return $same_name_products->reject(function ($product) {
             return $product->id == $this->id;
         });
+    }
+
+    function getProductsByTags($product){
+        // return $this->tags()->inRandomOrder()->take(4)->get();
+        return Product::whereHas('tags',function($query) use ($product){
+            $query->whereIn('tag_id',$product->tags->pluck('id'));
+            
+        })->where('id','!=',$product->id)->where('in_stock','>',0)->inRandomOrder()->take(4)->get();
     }
     //END GET PRODUCTS
 

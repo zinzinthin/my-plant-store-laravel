@@ -128,4 +128,15 @@
         <!-- end right side -->
     </div>
 </div>
+
+<div class="container-fluid p-lg-5">
+    <h4 class="fw-bold ms-3 @if(count($product->getProductsByTags($product)) == 0) d-none @endif">You may also like</h4>
+    <div class="d-flex flex-nowrap row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4">
+        @foreach($product->getProductsByTags($product) as $product)
+        <div class="col">
+            @include('includes.cards._plant')
+        </div>
+        @endforeach
+    </div>
+</div>
 @endsection

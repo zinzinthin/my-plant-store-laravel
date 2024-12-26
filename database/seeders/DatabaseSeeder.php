@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
       SizeSeeder::class,
       DiscountSeeder::class,
       BannerSeeder::class,
+      TagSeeder::class,
       ProductSeeder::class,
     ]);
 

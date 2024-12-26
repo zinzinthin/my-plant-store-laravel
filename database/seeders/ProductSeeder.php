@@ -35,6 +35,7 @@ class ProductSeeder extends Seeder
                     'pre_order' => 1,
                 ],
                 'images' => $this->getImages('tomatos/smalls/'),
+                'tags' => [2, 4, 6],
             ],
 
             [
@@ -53,7 +54,8 @@ class ProductSeeder extends Seeder
                     'collection_id' => 1,
 
                 ],
-                'images' => $this->getImages('tomatos/mediums/')
+                'images' => $this->getImages('tomatos/mediums/'),
+                'tags' => [2, 4, 6],
             ],
 
             [
@@ -72,6 +74,7 @@ class ProductSeeder extends Seeder
                     'collection_id' => null,
                 ],
                 'images' => $this->getImages('limes/'),
+                'tags' => [2, 4, 6],
             ],
 
             [
@@ -91,6 +94,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('eggplants/blues/'),
+                'tags' => [6,],
             ],
 
             [
@@ -111,6 +115,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('longbeans/whites/'),
+                'tags' => [1,8],
             ],
             //water spinach
             [
@@ -130,6 +135,7 @@ class ProductSeeder extends Seeder
                     'pre_order' => 1,
                 ],
                 'images' => $this->getImages('watergreens/'),
+                'tags' => [1,7],
             ],
             //roselle
             [
@@ -148,6 +154,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('roselles/'),
+                'tags' => [2,4,7],
             ],
             //gourd
             [
@@ -166,6 +173,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('gourds/plants/'),
+                'tags' => [1,6],
             ],
             //bitter gourd
             [
@@ -184,6 +192,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('bittergourds/plants/'),
+                'tags' => [1,6,10,],
             ],
             //gourd
             [
@@ -202,6 +211,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('gourds/seeds/'),
+                'tags' => [1,11],
             ],
             //bitter gourd
             [
@@ -220,8 +230,9 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('bittergourds/seeds/'),
+                'tags' => [1,10,11],
             ],
-            
+
             //flower
             [
                 'product' => [
@@ -241,6 +252,7 @@ class ProductSeeder extends Seeder
                     'discount_id' => 2,
                 ],
                 'images' => $this->getImages('jasmines/'),
+                'tags' => [1,9,12,],
             ],
             [
                 'product' => [
@@ -259,6 +271,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('roses/'),
+                'tags' => [1,9],
             ],
             [
                 'product' => [
@@ -278,6 +291,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('eugenias/'),
+                'tags' => [],
             ],
             [
                 'product' => [
@@ -298,6 +312,7 @@ class ProductSeeder extends Seeder
                     'pre_order' => 0,
                 ],
                 'images' => $this->getImages('goldmohurs/'),
+                'tags' => [],
             ],
             [
                 'product' => [
@@ -316,6 +331,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('roses/reds/'),
+                'tags' => [9],
             ],
             //long lived
             [
@@ -334,6 +350,7 @@ class ProductSeeder extends Seeder
 
                 ],
                 'images' => $this->getImages('bananas/'),
+                'tags' => [],
             ],
             [
                 'product' => [
@@ -353,17 +370,24 @@ class ProductSeeder extends Seeder
                     'pre_order' => rand(0, 1),
                 ],
                 'images' => $this->getImages('gumkinos/'),
+                'tags' => [],
             ],
 
         ];
         foreach ($products as $data) {
+
             $product = Product::factory()->create($data['product']);
+
+            //product has many images, image has one product, one to many
             foreach ($data['images'] as $image) {
                 ProductImage::factory()->create([
                     'image_url' => $image,
                     'product_id' => $product->id,
                 ]);
             }
+
+            //product has many tags, tag has also many products, many to many
+            $product->tags()->attach($data['tags']);
         }
     }
 
