@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ProductImage extends Model
 {
-    use HasFactory;
+    
     use SoftDeletes;
     protected $fillable = ['product_id','image_url'];
 }

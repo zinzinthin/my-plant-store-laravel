@@ -9,7 +9,7 @@ use Carbon\Carbon;
 
 class Product extends Model
 {
-    use HasFactory;
+    
     use SoftDeletes;
 
     protected $fillable = ['name', 'price', 'description', 'in_stock', 'flag',];

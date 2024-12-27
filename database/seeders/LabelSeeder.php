@@ -39,7 +39,7 @@ class LabelSeeder extends Seeder
 
         ];
         foreach ($labels as $label) {
-            Label::factory()->create($label);
+            Label::create($label);
         }
     }
 }

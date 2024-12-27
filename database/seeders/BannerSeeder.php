@@ -37,7 +37,7 @@ class BannerSeeder extends Seeder
             ],
         ];
         foreach ($banners as $banner) {
-            Banner::factory()->create($banner);
+            Banner::create($banner);
         }
     }
 }

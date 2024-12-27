@@ -71,7 +71,7 @@ class TagSeeder extends Seeder
 
         ];
         foreach ($tags as $tag) {
-            Tag::factory()->create($tag);
+            Tag::create($tag);
         }
     }
 }

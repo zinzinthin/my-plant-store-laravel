@@ -30,7 +30,7 @@ class TypeSeeder extends Seeder
         ];
 
         foreach ($types as $type) {
-            Type::factory()->create($type);
+            Type::create($type);
         }
     }
 }

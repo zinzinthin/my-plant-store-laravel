@@ -11,7 +11,7 @@ show all banners except current time beyonds enddate
 */
 class Banner extends Model
 {
-    use HasFactory;
+    
     use SoftDeletes;
 
     static function getActiveBanners(){

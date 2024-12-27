@@ -53,6 +53,9 @@ class DatabaseSeeder extends Seeder
 
 /*
 Fake data is inserted by databaseSeeder
+Faker library->factory->modelseed->dbseed (or)
+factory->modelseed->dbseed (or)
+modelseed->dbseed (0r)
 Faker library->factory->dbseed (or)
 factory->dbseed (or)
 dbseed 

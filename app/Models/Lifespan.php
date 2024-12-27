@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Lifespan extends Model
 {
-    use HasFactory;
+    
     use SoftDeletes;
 
     function products(){

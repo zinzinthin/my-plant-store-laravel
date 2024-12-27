@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class Type extends Model
 {
-    use HasFactory;
+    
     use SoftDeletes;
     
     function getRouteKeyName()

@@ -10,7 +10,7 @@ class Discount extends Model
 {
    protected $fillable = ['end_date'];
    
-    use HasFactory;
+    
     use SoftDeletes;
 
     

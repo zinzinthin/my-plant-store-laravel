@@ -19,7 +19,7 @@ class LifespanSeeder extends Seeder
             ['duration' => '2 year and above'],
         ];
         foreach ($lifespans as $lifespan) {
-            Lifespan::factory()->create($lifespan);
+            Lifespan::create($lifespan);
         }
     }
 }

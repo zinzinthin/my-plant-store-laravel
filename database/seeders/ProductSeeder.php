@@ -376,11 +376,11 @@ class ProductSeeder extends Seeder
         ];
         foreach ($products as $data) {
 
-            $product = Product::factory()->create($data['product']);
+            $product = Product::create($data['product']);
 
             //product has many images, image has one product, one to many
             foreach ($data['images'] as $image) {
-                ProductImage::factory()->create([
+                ProductImage::create([
                     'image_url' => $image,
                     'product_id' => $product->id,
                 ]);

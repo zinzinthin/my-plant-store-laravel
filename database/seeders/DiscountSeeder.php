@@ -39,7 +39,7 @@ class DiscountSeeder extends Seeder
 
         ];
         foreach ($discounts as $discount) {
-            Discount::factory()->create($discount);
+            Discount::create($discount);
         }
     }
 }

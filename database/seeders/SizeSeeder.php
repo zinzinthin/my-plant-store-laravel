@@ -20,7 +20,7 @@ class SizeSeeder extends Seeder
             ['size' => 'seeds'],
         ];
         foreach ($sizes as $size) {
-            Size::factory()->create($size);
+            Size::create($size);
         }
     }
 }

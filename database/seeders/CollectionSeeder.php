@@ -31,7 +31,7 @@ class CollectionSeeder extends Seeder
 
         ];
         foreach ($collections as $collection) {
-            Collection::factory()->create($collection);
+            Collection::create($collection);
         }
     }
 }

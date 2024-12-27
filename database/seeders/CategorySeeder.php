@@ -66,7 +66,7 @@ class CategorySeeder extends Seeder
             ],
         ];
         foreach ($categories as $category) {
-            Category::factory()->create($category);
+            Category::create($category);
         }
     }
 }
