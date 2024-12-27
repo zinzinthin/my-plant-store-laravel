@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\Author;
 
 class DatabaseSeeder extends Seeder
 {
@@ -23,6 +24,8 @@ class DatabaseSeeder extends Seeder
       TagSeeder::class,
       ProductSeeder::class,
     ]);
+
+    Author::factory()->count(5)->create();
 
     //$products = Product::factory()->count(50)->create();
 
@@ -46,3 +49,11 @@ class DatabaseSeeder extends Seeder
     //});
   }
 }
+
+
+/*
+Fake data is inserted by databaseSeeder
+Faker library->factory->dbseed (or)
+factory->dbseed (or)
+dbseed 
+*/
