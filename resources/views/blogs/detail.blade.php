@@ -11,7 +11,7 @@
     </nav>
     <div class="row">
         <div class="col-lg-4 order-2 order-lg-1">
-            @include('blogs._sidebar')
+            @include('blogs._sidebardetail')
         </div>
 
         <div class="col-lg-8 order-1 order-lg-2 pb-5">

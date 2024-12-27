@@ -30,12 +30,8 @@
                 <!-- start register form -->
                 <form action="" id="registerForm" style="display: none;">
                     <div class="form-group py-3">
-                        <label for="firstname">First Name</label>
-                        <input type="text" name="" id="firstname" class="form-control p-2 autofocus">
-                    </div>
-                    <div class="form-group py-3">
-                        <label for="lastname">Last Name</label>
-                        <input type="text" name="" id="lastname" class="form-control p-2">
+                        <label for="username">Name</label>
+                        <input type="text" name="" id="username" class="form-control p-2" autofocus>
                     </div>
                     <div class="form-group py-3">
                         <label for="email">Email</label>
