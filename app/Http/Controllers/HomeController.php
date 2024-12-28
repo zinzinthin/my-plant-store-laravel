@@ -7,8 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Type;
 use App\Models\Product;
 use App\Models\Collection;
-use App\Models\Discount;
-use Carbon\Carbon;
+use App\Models\Blog;
 
 class HomeController extends Controller
 {
@@ -28,6 +27,8 @@ class HomeController extends Controller
             ->where('pre_order', true)
             ->get();
 
-        return view("home", compact('banners', 'collections', 'types', 'discountproducts', 'preorderproducts'));
+        $latestblogs = Blog::where('status',1)->inRandomOrder()->take(rand(6,15))->get();
+
+        return view("home", compact('banners', 'collections', 'types', 'discountproducts', 'preorderproducts','latestblogs'));
     }
 }

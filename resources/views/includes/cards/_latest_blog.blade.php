@@ -1,23 +1,31 @@
 <div class="carousel-item active">
     <div class="card card-blog">
-        <img src="{{asset('assets/images/eggplant.webp')}}" class="card-img-top h-50" alt="blog image">
-        <div class="card-body">
-            <a href="{{ route('blogs.detail',['id' => '2']) }}" class="card-title text-decoration-none text-dark fw-bolder fs-5">
-                How to plant eggplants?
+        <div class="h-50">
+            @switch($blog->medias->first()->media_type)
+            @case(0)
+            <img src="{{asset($blog->medias->first()->media_url) ?? asset('assets/images/icons/loading.gif')}}" class="card-img-top border h-100" alt="blog image">
+            @break
+            @case(1)
+            <video src="{{asset($blog->medias->first()->media_url) ?? asset('assets/images/icons/loading.gif')}}" class="border bg-secondary w-100 h-100" controls></video>
+            @break
+            @default
+            <div class="ratio ratio-16x9 w-100 h-100">
+                <iframe src="{{asset($blog->medias->first()->media_url) ?? asset('assets/images/icons/loading.gif')}}" class="w-100 h-100" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            @endswitch
+        </div>
+
+        <div class="card-body h-50">
+            <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="text-nowrap overflow-hidden text-decoration-none text-dark fw-bolder">
+                {{$blog->title}}
             </a>
-            <small class="card-subtitle d-block"><i>by Author / 20 sep 2024</i></small>
-            <p>
-                Some quick example text to build on the card title and make up the bulk of the card's content.
-                Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.
-                Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.
-                Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.
-                Some quick example text to build on the card title and make up the bulk of the card's content.
-            </p>
+            <small class="card-subtitle d-block"><i>by {{ $blog->author->name }}/ {{$blog->created_at->format('d-m-Y')}}</i></small>
+            <p> {{$blog->description}} </p>
         </div>
 
         <div class="card-footer">
-            <a href="{{ route('blogs.detail',['id' => '2']) }}" class="card-link text-dark"><small>Continue Reading</small></a>
-            <a href="{{ route('blogs.detail',['id' => '2']) }}" class="card-link text-decoration-none dark-green float-end">
+            <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-dark"><small>Continue Reading</small></a>
+            <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-decoration-none dark-green float-end">
                 <i class="far fa-comment"></i>
                 <span class="px-1 text-dark">5</span>
             </a>

@@ -7,9 +7,9 @@
 
     <div id="carouselLatestBlog" class="carousel carousel-blog carousel-dark">
         <div class="carousel-inner">
-            @for($i=1;$i<=5;$i++)
+            @foreach($latestblogs as $blog)
                 @include('includes.cards._latest_blog')
-            @endfor
+            @endforeach
         </div>
         <button class="carousel-control-prev custom-control-pre" type="button" data-bs-target="#carouselLatestBlog"
             data-bs-slide="prev">
