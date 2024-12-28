@@ -5,10 +5,8 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocalizationController;
-use App\Http\Controllers\ShopController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\App;
 
 Route::get('locale/{lang}',[LocalizationController::class,'setLocale']);
 

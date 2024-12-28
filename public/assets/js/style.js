@@ -1,5 +1,30 @@
 $(document).ready(function () {
 
+  let stylesheet = $('#languageStyle');
+  const localeLanguage = localStorage.getItem('locale');
+
+  if(localeLanguage == 'my'){
+    stylesheet.attr('href','assets/css/myanstyle.css');
+  }else{
+    stylesheet.attr('href','assets/css/engstyle.css');
+  }
+  
+  $('#btnMyan').click(function () {
+    stylesheet.attr('href', 'assets/css/myanstyle.css');
+    localStorage.setItem('locale','my');
+    $.get('/locale/my',function(){
+      location.reload();
+    });
+  });
+
+  $('#btnEng').click(function () {
+    stylesheet.attr('href', 'assets/css/engstyle.css');
+    localStorage.setItem('locale','en');
+    $.get('/locale/en',function(){
+      location.reload();
+    });
+  });
+
   if (window.matchMedia("(min-width:992px)").matches) {
     $('.sub-categories').addClass('dropdown-menu');
   }
@@ -169,7 +194,7 @@ function shopItemScale() {
       var top = Math.min(Math.max(relY, 0), containerHeight - imageHeight);
 
       $('.img-scale').css({
-        transform : 'scale(3)',
+        transform: 'scale(3)',
         left: left + 'px',
         top: top + 'px'
       });

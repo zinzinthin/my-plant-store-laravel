@@ -1,0 +1,44 @@
+/*font for header tag*/
+@font-face {
+  font-family: "Playfair Display";
+  src: url(../fonts/PlayfairDisplay-VariableFont_wght.ttf);
+}
+
+/*font for button */
+@font-face {
+  font-family: Poppins;
+  src: url(../fonts/Poppins-Regular.ttf);
+}
+
+/* default font */
+@font-face {
+  font-family: Lato;
+  src: url(../fonts/Lato-Regular.ttf);
+}
+
+* {
+  font-family: Lato, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display";
+}
+
+.nav-link,
+.dropdown-item button,
+a {
+  font-family: Poppins;
+}
+
+/* HEADER */
+.collapse form .input-group.search .form-control {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.input-group.search::after {
+  transform: translateY(-50%);
+}

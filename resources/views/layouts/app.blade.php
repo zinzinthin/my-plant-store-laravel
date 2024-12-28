@@ -11,8 +11,10 @@
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap5.2.min.css')}}">
     <!-- fontawesome css1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
-    <!-- custom css1 js1 -->
+    
+    <!-- custom css2 js1 -->
     <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
+    <link rel="stylesheet" href="" id="languageStyle">
 </head>
 
 <body>
@@ -37,7 +39,7 @@
     <script src="{{asset('assets/js/jquery.js')}}"></script>
     <!-- bootstrap css1 js1 -->
     <script src="{{asset('assets/js/bootstrap.bundle.min.js')}}"></script>
-    <!-- custom css1 js1 -->
+    <!-- custom css2 js1 -->
     <script src="{{asset('assets/js/style.js')}}"></script>
 
 </body>

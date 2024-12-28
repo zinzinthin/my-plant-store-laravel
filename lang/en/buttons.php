@@ -1,7 +1,16 @@
 <?php
 
 return [
+
     'language' => 'LANGUAGE',
     'profile' => 'Profile',
-    'checkout' => 'Checkout' 
+
+    'home' => 'HOME',
+    'shop' => 'SHOP',
+    'blog' => 'BLOG',
+    'contact' => 'CONTACT',
+    'aboutus' => 'ABOUT US',
+    'category' => 'CATEGORY',
+
+    'buynow' => 'BUY NOW',
 ];

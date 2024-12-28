@@ -15,7 +15,7 @@
                 <span class="light-green"><i class="fas fa-truck fa-3x"></i></span>
             </div>
             <div class="float-end">
-                <h5 class="fw-bold">Free Delivery</h5>
+                <h5 class="fw-bold">@lang('titles.service1')</h5>
                 <p>Free shipping near Yangon for all orders over 1,000,000 Kyats.</p>
             </div>
         </div>
@@ -27,7 +27,7 @@
                 </span>
             </div>
             <div class="float-end">
-                <h5 class="fw-bold">Safe Payment</h5>
+                <h5 class="fw-bold">@lang('titles.service2')</h5>
                 <p>With our payment gateway, don’t worry about your information.</p>
             </div>
         </div>
@@ -39,7 +39,7 @@
                 </span>
             </div>
             <div class="float-end ">
-                <h5 class="fw-bold">24/7 Support</h5>
+                <h5 class="fw-bold">@lang('titles.service3')</h5>
                 <p>Our customer support is available 24/7, so you can reach us anytime, day or night.</p>
             </div>
         </div>
@@ -57,7 +57,7 @@
                 <div class="ps-3 w-50">
                     <p class="fs-5">{{$collection->label->name}} Products</p>
                     <h2 class="mb-5">Plants <br /> For {{$collection->name}}</h2>
-                    <a href="{{route('collections.show',['collection' => $collection]) }}" class="card-link dark-green">SHOP NOW</a>
+                    <a href="{{route('collections.show',['collection' => $collection]) }}" class="d-block card-link dark-green text-center">@lang('buttons.buynow')</a>
                 </div>
                 <img src="{{asset($collection->cover)}}" class="img-fluid rounded-end float-end w-50 h-100" alt="{{$collection->name}}" srcset="">
             </div>

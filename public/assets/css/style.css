@@ -1,23 +1,5 @@
 @import url(mediascreen.css);
 
-/*font for header tag*/
-@font-face {
-  font-family: "Playfair Display";
-  src: url(../fonts/PlayfairDisplay-VariableFont_wght.ttf);
-}
-
-/*font for button */
-@font-face {
-  font-family: Poppins;
-  src: url(../fonts/Poppins-Regular.ttf);
-}
-
-/* default font */
-@font-face {
-  font-family: Lato;
-  src: url(../fonts/Lato-Regular.ttf);
-}
-
 :root {
   --theme-blue: hsl(200, 80%, 38%);
   --theme-red: hsl(350, 63%, 52%);
@@ -33,7 +15,6 @@
 
 * {
   box-sizing: border-box;
-  font-family: Lato;
   font-size: 16px;
 }
 
@@ -42,25 +23,14 @@ body {
   margin: 0;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  font-family: "Playfair Display";
-}
-
-.nav-link,
-.dropdown-item button,
-a {
-  font-family: Poppins;
-}
-
+/* chrome... */
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
+/* firebox */
 input[type=number] {
   -moz-appearance: textfield;
   appearance: textfield;
@@ -122,8 +92,7 @@ input[type=number] {
 }
 
 .logo {
-  display: flex;
-
+  
   text-wrap: nowrap;
 
   background: green;
@@ -137,11 +106,16 @@ input[type=number] {
 }
 
 .logo h4 {
+
   color: transparent;
   text-transform: capitalize;
   letter-spacing: 2px;
 
-  margin-top: 15px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-30%);
+
   -webkit-text-stroke: 2px green;
   z-index: 3;
 }
@@ -184,10 +158,10 @@ input[type=number] {
   z-index: 1;
 }
 
-.navbar-brand h6 {
+.navbar-brand strong {
+  display: block;
   color: transparent;
   font-size: 18px;
-  font-family: Poppins !important;
   font-style: italic;
 
   -webkit-text-stroke: 1.3px rgb(51, 211, 51);
@@ -201,28 +175,26 @@ input[type=number] {
   display: block;
 }
 
+/* search bar */
 .collapse form .input-group {
   position: relative;
 }
 
 .collapse form .input-group::after {
   content: "\f002";
-  font-family: "Font Awesome 5 Free";
+  font-family: "Font Awesome 6 Free";
   font-weight: 900;
 
   position: absolute;
   right: 25px;
   top: 50%;
-  transform: translateY(-50%);
 
   pointer-events: none;
 
 }
 
-.collapse form .input-group .form-control {
+.collapse form .input-group.search .form-control {
   background: transparent;
-  padding: 10px 25px;
-  padding-right: 50px;
 }
 
 #navbarContent .nav-link,
@@ -361,7 +333,7 @@ ul .sub-categories {
 ul#newArivalTab,
 .plant-collection,
 .thumnail,
-.related-product > div {
+.related-product>div {
   display: flex;
   flex-wrap: nowrap;
   overflow-y: hidden;

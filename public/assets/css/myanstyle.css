@@ -1,0 +1,18 @@
+@font-face {
+    font-family: "Padauk";
+    src: url("../fonts/Padauk-Regular.ttf");
+}
+
+* {
+    font-family: "Padauk", sans-serif;
+}
+
+/* HEADER */
+.input-group.search .form-control {
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.input-group.search::after {
+    transform: translateY(-30%);
+}
