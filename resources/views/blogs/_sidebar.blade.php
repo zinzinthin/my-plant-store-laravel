@@ -1,59 +1,34 @@
-<div class="sidebar-blog m-lg-5 mt-lg-0">
+<div class="sidebar-blog m-lg-5 mt-lg-0 w-100">
     <div class="card border-0 pb-5">
         <h5 class="shadow-sm p-3">FILTERS</h5>
         <ul class="nav flex-column p-3">
+            @foreach($collections as $collection)
             <li class="nav-item">
-                <a href="javascript:void(0)" class="nav-link">
-                    <strong>Gardening for health</strong>
+                <a href="{{route('blogs.show',['collection' => $collection])}}" class="nav-link">
+                    <strong>Blog for {{$collection->name}} plants</strong>
                 </a>
             </li>
-            <li class="nav-item">
-                <a href="javascript:void(0)" class="nav-link">
-                    <strong>Bringing nature indoor</strong>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="javascript:void(0)" class="nav-link">
-                    <strong> Bringing nature outdoor</strong>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="javascript:void(0)" class="nav-link">
-                    <strong>Seasonal plants</strong>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="javascript:void(0)" class="nav-link">
-                    <strong>Flowers</strong>
-                </a>
-            </li>
+            @endforeach
 
         </ul>
     </div>
     <div class="card border-0 pb-5">
-        <h5 class="shadow-sm p-3">RECENT POSTS</h5>
+        <h5 class="shadow-sm p-3">POPULAR POSTS</h5>
         <div class="recent-post p-3">
-            <div class="d-flex align-items-center w-100 border my-3">
-                <img src="{{asset('assets/images/plant-health.jpg')}}" class="img-fluid rounded-start w-25 h-100" alt="">
-                <div class="px-3 ">
-                    <small class="text-decoration-line-throug">Oct 3 2024</small>
-                    <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>
+
+            @foreach($recentposts as $post)
+            @php $blog = $post[0]; @endphp
+            <a href="{{route('blogs.detail',['id' => $blog->id])}}" class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
+                <div class="d-flex align-items-center w-100">
+                    <img src="{{asset($blog->getMedia()) ?? asset('assets/images/icons/loading.gif')}}" class="img-fluid rounded-start w-25" alt="" style="height:80px">
+                    <div class="px-3 w-75">
+                        <strong class="d-block text-muted text-nowrap overflow-hidden">{{$blog->title}}</strong>
+                        <small class="d-block text-success"><i>by {{$blog->author->name}} / {{$blog->created_at->format('d-m-Y')}}</i></small>
+                    </div>
                 </div>
-            </div>
-            <div class="d-flex align-items-center w-100 border my-3">
-                <img src="{{asset('assets/images/plant-health.jpg')}}" class="img-fluid rounded-start w-25 h-100" alt="">
-                <div class="px-3 ">
-                    <small class="text-decoration-line-throug">Oct 3 2024</small>
-                    <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>
-                </div>
-            </div>
-            <div class="d-flex align-items-center w-100 border my-3">
-                <img src="{{asset('assets/images/plant-health.jpg')}}" class="img-fluid rounded-start w-25 h-100" alt="">
-                <div class="px-3 ">
-                    <small class="text-decoration-line-throug">Oct 3 2024</small>
-                    <a href="javascript:void(0)" class="text-decoration-none text-dark fw-bold d-block">Outdoor flowers</a>
-                </div>
-            </div>
+            </a>
+            @endforeach
+
         </div>
     </div>
 </div>

@@ -3,47 +3,28 @@
 @section('title','Blog')
 
 @section('content')
-<div class="container-lg my-5">
+<div class="container-lg mb-5">
+    <nav class="py-3 mt-3 me-3" aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-end">
+            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{route('blogs.index')}}">Blogs</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{$breadcurm}}</li>
+        </ol>
+    </nav>
     <div class="row">
-        <div class="col-lg-8 blog-list">
+        <div class="col-lg-9 blog-list">
 
-            <div class="row card-blog shadow-sm pb-3 m-0 mb-5">
-                <div class="col-md-4 wrapper-img p-0">
-                    <video src="assets/video/tomato.webm" class="w-100 h-100" controls loop autoplay></video>
-                </div>
-                <div class="col-md-8 card-body">
-                    <a href="{{route('blogs.detail',['id' => 1])}}" class="card-title text-decoration-none text-dark fw-bolder fs-5">How to plant roses?</a>
-                    <small class="card-subtitle d-block"><i>by Author / 20 sep 2024</i></small>
-                    <p>
-                        Some quick example text to build on the card title and make up the bulk of the card's content.
-                        Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.
-                        Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.
-                        Some quick example text to build on the card title and make up the bulk of the card's content. Some quick example text to build on the card title and make up the bulk of the card's content.
-                        Some quick example text to build on the card title and make up the bulk of the card's content.
-                    </p>
-                    <a href="{{route('blogs.detail',['id' => 2])}}" class="btn btn-dark rouded">Read More</a>
-                </div>
-            </div>
+            @foreach($blogs as $blog)
+            @include('includes.cards._blog')
+            @endforeach
 
-           @include('includes.cards._blog')
-
-            <div class="nav d-flex justify-content-center mb-5">
-                <ul class="pagination my-3">
-                    <li class="page-item disabled">
-                        <a class="page-link" href="javascript:void(0)" tabindex="-1" aria-disabled="true">Previous</a>
-                    </li>
-                    <li class="page-item active"><a class="page-link" href="javascript:void(0)">1</a></li>
-                    <li class="page-item"><a class="page-link" href="javascript:void(0)">2</a></li>
-                    <li class="page-item"><a class="page-link" href="javascript:void(0)">3</a></li>
-                    <li class="page-item">
-                        <a class="page-link" href="javascript:void(0)">Next</a>
-                    </li>
-                </ul>
+            <div class="nav d-flex justify-content-center my-b">
+                {{$blogs->links()}}
             </div>
 
         </div>
 
-        <div class="col-lg-4">
+        <div class="col-lg-3">
             @include('blogs._sidebar')
         </div>
     </div>

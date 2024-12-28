@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Carbon\Carbon;
+use DateTime;
+
 /*
 show all banners except current time beyonds enddate
 */
@@ -41,6 +43,12 @@ class Banner extends Model
     //handle for banner description
     function hasDiscount(){
         return is_null($this->discount_id) ? false : true;
+    }
+
+    function getDate($datestring)
+    {
+        $date = new DateTime($datestring);
+        return $date->format('d-m-Y');
     }
 
    

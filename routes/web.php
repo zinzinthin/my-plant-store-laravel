@@ -25,6 +25,7 @@ Route::get('categories/{category}',[ProductController::class,'showByCategory'])-
 Route::group(['prefix' => '/blogs'],function(){
     Route::get('/',[BlogController::class,'index'])->name('blogs.index');
     Route::get('/detail/{id}',[BlogController::class,'detail'])->name('blogs.detail');
+    Route::get('/collections/{collection}',[BlogController::class,'show'])->name('blogs.show');
 });
 
 //CONTACTS

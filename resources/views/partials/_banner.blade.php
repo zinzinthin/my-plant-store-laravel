@@ -7,7 +7,7 @@
                 @if($banner->hasDiscount())
                 <h4>
                     Discount <span class="dark-green fw-bold fs-5 me-2">{{$banner->discount->percentage ?? ''}}% Off</span>
-                    >> <span class="text-info fst-italic fs-4">{{$banner->discount->start_date ?? ''}} -> {{$banner->discount->end_date ?? ''}}</span>
+                    >> <span class="text-info fst-italic fs-4">{{$banner->getDate($banner->discount->start_date) ?? ''}} -> {{$banner->getDate($banner->discount->end_date) ?? ''}}</span>
                 </h4>
                 @else
                 <h4>{{$banner->description}}</h4>

@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable(true);
             $table->boolean('status')->default(true);
+            $table->boolean('show_at_plant')->default(true);
+            $table->boolean('show_at_blog')->default(true);
             $table->foreignId('label_id')->nullable()->constrained('labels')->onDelete('cascade');
 
             $table->softDeletes();

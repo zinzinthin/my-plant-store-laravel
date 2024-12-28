@@ -23,4 +23,8 @@ class Collection extends Model
     public function products(){
         return $this->hasMany(Product::class);
     }
+
+    public function blogs(){
+        return $this->hasMany(Blog::class);
+    }
 }

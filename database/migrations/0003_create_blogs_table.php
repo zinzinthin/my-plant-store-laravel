@@ -15,11 +15,13 @@ return new class extends Migration
 
             $table->id();
 
-            $table->string('name');
+            $table->string('title');
             $table->text('description');
-            $table->longText('detail');
-            $table->string('media_url');
+            $table->longText('detail')->nullable(true);
+
             $table->boolean('status')->default();
+
+            $table->foreignId('collection_id')->nullable(true)->constrained('collections')->onDelete('cascade');
 
             $table->foreignId('author_id')->constrained('authors')->onDelete('cascade');
 

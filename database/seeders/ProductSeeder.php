@@ -380,6 +380,7 @@ class ProductSeeder extends Seeder
 
             //product has many images, image has one product, one to many
             foreach ($data['images'] as $image) {
+                
                 ProductImage::create([
                     'image_url' => $image,
                     'product_id' => $product->id,

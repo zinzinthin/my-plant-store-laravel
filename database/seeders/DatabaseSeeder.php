@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Author;
+
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
   public function run(): void
   {
     $this->call([
+
       TypeSeeder::class,
       CategorySeeder::class,
       LabelSeeder::class,
@@ -23,10 +24,12 @@ class DatabaseSeeder extends Seeder
       BannerSeeder::class,
       TagSeeder::class,
       ProductSeeder::class,
+
+      AuthorSeeder::class,
+      BlogSeeder::class,
     ]);
 
-    Author::factory()->count(5)->create();
-
+   
     //$products = Product::factory()->count(50)->create();
 
     //create product by inserting images and sizes

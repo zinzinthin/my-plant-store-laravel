@@ -2,7 +2,7 @@
 @section('title','Blog')
 @section('content')
 <div class="container">
-    <nav class="mt-3 me-3" aria-label="breadcrumb">
+    <nav class="py-3 mt-3 me-3" aria-label="breadcrumb">
         <ol class="breadcrumb justify-content-end">
             <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
             <li class="breadcrumb-item"><a href="{{route('blogs.index')}}">Blogs</a></li>
@@ -10,27 +10,54 @@
         </ol>
     </nav>
     <div class="row">
-        <div class="col-lg-4 order-2 order-lg-1">
+        <div class="col-lg-3 order-2 order-lg-1">
             @include('blogs._sidebardetail')
         </div>
 
-        <div class="col-lg-8 order-1 order-lg-2 pb-5">
+        <div class="col-lg-9 order-1 order-lg-2 ps-lg-5 pb-5">
             <!-- media -->
             <div class="wrapper-media">
-                <img src="{{asset('assets/images/flower.jpg')}}" class="img-fluid w-100 h-100" alt="" srcset="">
+                @switch($blog->medias->first()->media_type)
+                @case(0)
+                <img src="{{asset($blog->medias->first()->media_url) ?? asset('assets/images/icons/loading.gif')}}" class="card-img-top border h-100" alt="blog image">
+                @break
+                @case(1)
+                <video src="{{asset($blog->medias->first()->media_url) ?? asset('assets/images/icons/loading.gif')}}" class="border bg-secondary w-100 h-100" controls loop autoplay></video>
+                @break
+                @default
+                <div class="ratio ratio-16x9 w-100 h-100">
+                    <iframe src="{{asset($blog->medias->first()->media_url) ?? asset('assets/images/icons/loading.gif')}}" class="w-100 h-100" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                @endswitch
             </div>
             <!-- post -->
             <div class="py-5">
-                <h3>How to plant a rose?</h3>
-                <p class="text-justify">Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
-                    The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.
-                </p>
-                <div class="border-start border-5 border-success p-3 m-5">
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+
+                <h3>{{$blog->title}}</h3>
+
+                <p class="text-justify my-3">{{$blog->description}}</p>
+
+                <p class="text-justify">{{$blog->detail ?? ''}}</p>
+                
+                <div class="m-5">
+
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 justify-content-between g-3">
+                        @foreach($blog->getImages() as $image)
+                        <div class="col" style="height: 300px;">
+                            <img src="{{asset($image->media_url) ?? asset('assets/images/icons/loading.gif')}}" class="img-fluid w-100 h-100" alt="">
+                        </div>
+                        @endforeach
+                    </div>
+
                 </div>
-                <p class="text-justify">Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
-                    The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.
-                </p>
+
+                <p class="text-justify">{{$blog->detail ?? ''}}</p>
+
+
+                <div class="border-start border-5 border-success p-3 m-5">
+                    {{$blog->description}}
+                </div>
+
                 <div class="shadow-sm pt-5 pb-3">
                     <a href="{{url()->previous()}}" class="btn-previous text-decoration-none text-dark">
                         <span class="pe-2"><i class="fas fa-long-arrow-alt-left"></i></span>
