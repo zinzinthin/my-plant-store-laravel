@@ -26,6 +26,7 @@ Route::group(['prefix' => '/blogs'],function(){
     Route::get('/',[BlogController::class,'index'])->name('blogs.index');
     Route::get('/detail/{id}',[BlogController::class,'detail'])->name('blogs.detail');
     Route::get('/collections/{collection}',[BlogController::class,'show'])->name('blogs.show');
+    Route::get('/video',[BlogController::class,'showVideoBlog'])->name('blogs.mediatype.show');
 });
 
 //CONTACTS

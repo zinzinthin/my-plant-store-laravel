@@ -5,10 +5,16 @@
             @foreach($collections as $collection)
             <li class="nav-item">
                 <a href="{{route('blogs.show',['collection' => $collection])}}" class="nav-link">
-                    <strong>Blog for {{$collection->name}} plants</strong>
+                    <strong>{{$collection->name}}</strong>
                 </a>
             </li>
             @endforeach
+
+            <li class="nav-item">
+                <a href="{{route('blogs.mediatype.show')}}" class="nav-link">
+                    <strong>Video</strong>
+                </a>
+            </li>
 
         </ul>
     </div>
@@ -16,8 +22,7 @@
         <h5 class="shadow-sm p-3">POPULAR POSTS</h5>
         <div class="recent-post p-3">
 
-            @foreach($recentposts as $post)
-            @php $blog = $post[0]; @endphp
+            @foreach($recentposts as $blog)
             <a href="{{route('blogs.detail',['id' => $blog->id])}}" class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
                 <div class="d-flex align-items-center w-100">
                     <img src="{{asset($blog->getMedia()) ?? asset('assets/images/icons/loading.gif')}}" class="img-fluid rounded-start w-25" alt="" style="height:80px">

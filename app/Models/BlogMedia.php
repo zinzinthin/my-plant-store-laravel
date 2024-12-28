@@ -17,16 +17,25 @@ class BlogMedia extends Model
         $this->belongsTo(Blog::class);
     }
 
-    static function getRecentBlogs()
+    static function getVideoBlogs()
     {
-        $blog_ids =  self::select('blog_id')
-            ->groupBy('blog_id')
-            ->inRandomOrder()
-            ->take(5)
-            ->get();
+        // $blog_ids =  self::select('blog_id')
+        //     ->groupBy('blog_id')
+        //     ->where('media_type',0)
+        //     ->inRandomOrder()
+        //     ->get();
 
-        return array_map(function ($id) {
-            return Blog::find($id);
-        }, $blog_ids->toArray());
+        // $blogs =  array_map(function ($id) {
+        //     return Blog::find($id);
+        // }, $blog_ids->toArray());
+
+        // return $blogs->flatten();
+
+        $blog_ids = self::select('blog_id')
+        ->groupBy('blog_id')
+        ->where('media_type','>',0)
+        ->inRandomOrder()
+        ->pluck('blog_id');
+        return Blog::whereIn('id',$blog_ids);
     }
 }

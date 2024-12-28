@@ -22,6 +22,13 @@ class BlogController extends Controller
         return $this->bindView($blogs,$breadcurm);
     }
 
+    public function showVideoBlog(){
+        $blogs = BlogMedia::getVideoBlogs()->paginate(5);
+        $breadcurm = 'video';
+
+        return $this->bindView($blogs,$breadcurm);
+    }
+
     public function detail($id)
     {
         $blog = Blog::find($id);
@@ -31,7 +38,7 @@ class BlogController extends Controller
     private function bindView($blogs,$breadcurm = 'all')
     {
         $collections = Collection::where('status', 1)->get();
-        $recentposts = BlogMedia::getRecentBlogs();
+        $recentposts = Blog::where('status',1)->inRandomOrder()->take(5)->get();
         return view("blogs.index", compact('breadcurm','blogs', 'collections', 'recentposts'));
     }
 }
