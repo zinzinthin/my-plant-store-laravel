@@ -1,16 +1,14 @@
 @extends('layouts.app')
 
-@section('title','Loyal Growth')
-
 @section('content')
 
-@include('includes._banner')
+@include('partials._banner')
 
-<!-- container -->
+<!-- start container - our services, plant collections, new arrivals -->
 <div class="container-lg">
 
     <!-- our services -->
-    <section class="row row-cols-1 row-cols-lg-3 our-service g-3 mt-5">
+    <section class="row row-cols-1 row-cols-lg-3 our-service g-3 my-5">
 
         <div class="col d-flex align-items-center">
             <div class="px-3">
@@ -50,270 +48,52 @@
     </section>
     <!-- /our services -->
 
-    <!--plant types  -->
-    <secton class="row plant-type g-3 gx-lg-5 gy-lg-0 mt-5">
-        <div class="col-lg-6">
-            <div class="card shadow">
-                <div class="d-flex align-items-center w-100 h-100">
-                    <div class="ps-3 w-50">
-                        <p class="fs-5">Big Sale Products</p>
-                        <h2 class="mb-5">Plants <br /> For Healths</h2>
-                        <a href="shop.php" class="card-link dark-green">SHOP NOW</a>
-                    </div>
-                    <img src="assets/images/plant-indoor.webp" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="card shadow">
-                <div class="d-flex align-items-center w-100 h-100">
-                    <div class="ps-3 w-50">
-                        <p class="fs-5">Top Products</p>
-                        <h2 class="mb-5">Plants <br /> For Indoor</h2>
-                        <a href="shop.php" class="card-link dark-green">SHOP NOW</a>
-                    </div>
-                    <img src="assets/images/flower.jpg" class="img-fluid rounded-end float-end w-50 h-100" alt="" srcset="">
+    <!--plant collections  -->
+    <secton class="plant-collection horizontal-scroll my-5">
 
+        @foreach($collections as $collection)
+        <div class="card shadow me-3 @if(!$loop->last) me-lg-5 @endif">
+            <div class="d-flex align-items-center w-100 h-100">
+                <div class="ps-3 w-50">
+                    <p class="fs-5">{{$collection->label->name}} Products</p>
+                    <h2 class="mb-5">Plants <br /> For {{$collection->name}}</h2>
+                    <a href="{{route('collections.show',['collection' => $collection]) }}" class="card-link dark-green">SHOP NOW</a>
                 </div>
+                <img src="{{asset($collection->cover)}}" class="img-fluid rounded-end float-end w-50 h-100" alt="{{$collection->name}}" srcset="">
             </div>
         </div>
+        @endforeach
 
     </secton>
-    <!-- /plant types -->
+    <!-- /plant collections -->
 
-    <!-- new arrivals -->
-    <section class="new-arrival mt-5">
-        <div class="section-header">
-            <h1>New Arrivals</h1>
-            <span class="underline"></span>
-        </div>
-        <ul class="nav justify-content-center" id="newArivalTab" role="tablist">
-            <li class="nav-item mx-lg-3" role="presentation">
-                <a class="nav-link active" id="flower-tab" data-bs-toggle="tab" href="#flower" role="tab" aria-controls="flower"
-                    aria-selected="true">FLOWER</a>
-            </li>
-            <li class="nav-item mx-lg-3" role="presentation">
-                <a class="nav-link" id="annual-tab" data-bs-toggle="tab" href="#annual" role="tab" aria-controls="annual"
-                    aria-selected="false">ANNUAL</a>
-            </li>
-            <li class="nav-item mx-lg-3" role="presentation">
-                <a class="nav-link" id="perennial-tab" data-bs-toggle="tab" href="#perennial" role="tab"
-                    aria-controls="perennial" aria-selected="false">PERENNIAL</a>
-            </li>
-        </ul>
-
-        <!-- Tab content -->
-        <div id="newArivalTabContent" class="tab-content">
-
-            <div class="tab-pane fade show active" id="flower" role="tabpanel" aria-labelledby="flower-tab">
-                <div id="carouselFlower" class="carousel carousel-plant carousel-dark">
-                    <div class="carousel-inner">
-
-                        @for($i=1;$i<=10;$i++)
-                            @include("includes._card_flower")
-                        @endfor
-
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselFlower" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselFlower" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="tab-pane fade" id="annual" role="tabpanel" aria-labelledby="annual-tab">
-                <div id="carouselAnnual" class="carousel carousel-plant carousel-dark">
-                    <div class="carousel-inner">
-
-                        <div class="carousel-item active">
-                            <a href="shop-detail.php" class="link-shop-detail">
-                                <div class="card card-plant shadow-sm">
-                                    <div class="position-relative">
-                                        <div class="card-image">
-                                            <img src="assets/images/eggplant.webp" class="card-img-top h-100" alt="">
-                                        </div>
-
-                                        <span class="position-absolute top-0 start-0 bg-dark text-white m-3 px-2 py-1">-20%</span>
-                                        <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
-                                            <a href="javascript:void(0)" class="btn" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top"
-                                                title="in stock">
-                                                <span class="border border-success px-2 py-1">780</span>
-                                            </a>
-                                            <a href="home.php" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist"><i
-                                                    class="far fa-heart fa-lg"></i></a>
-                                            <a href="home.php" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view"><i
-                                                    class="far fa-eye fa-lg"></i></i></a>
-
-                                        </div>
-                                    </div>
-                                    <div class="card-body text-center">
-                                        <p class="card-title">Eggplant</p>
-                                        <span class="dark-green fw-bold"> 800 MMK </span>
-                                        <small class="text-decoration-line-through text-muted fw-small fw-light px-2"> 1000 MMK </small>
-                                    </div>
-                                </div>
-                            </a>
-
-                        </div>
-
-
-
-                    </div>
-                    <button class="carousel-control-prev custom-control-pre" type="button" data-bs-target="#carouselAnnual"
-                        data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next custom-control-next" type="button" data-bs-target="#carouselAnnual"
-                        data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="tab-pane fade" id="perennial" role="tabpanel" aria-labelledby="perennial-tab">
-                <div id="carouselPerennial" class="carousel carousel-plant carousel-dark">
-                    <div class="carousel-inner">
-
-                        <div class="carousel-item active">
-                            <a href="shop-detail.php" class="link-shop-detail">
-                                <div class="card card-plant shadow-sm">
-                                    <div class="position-relative">
-                                        <div class="card-image">
-                                            <img src="assets/images/mango.webp" class="card-img-top h-100" alt="">
-                                        </div>
-
-                                        <span class="position-absolute top-0 start-0 bg-light-green text-white m-3 px-2 py-1 d-none">sold
-                                            out</span>
-                                        <div class="card-icon-bar bg-light text-dark text-center position-absolute bottom-0 start-0 py-2">
-                                            <a href="javascript:void(0)" class="btn" data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top"
-                                                title="in stock">
-                                                <span class="border border-success px-2 py-1">10</span>
-                                            </a>
-
-                                            <a href="home.php" class="btn" data-bs-toggle="tooltip" data-bs-placement="top" title="add to wishlist"><i
-                                                    class="far fa-heart fa-lg"></i></a>
-                                            <a href="home.php" class="btn show-modal" data-bs-toggle="tooltip" data-bs-placement="top" title="quick view"><i
-                                                    class="far fa-eye fa-lg"></i></i></a>
-
-                                        </div>
-                                    </div>
-                                    <div class="card-body text-center">
-                                        <p class="card-title">Mango</p>
-                                        <span class="dark-green fw-bold">$ 99.9 </span>
-                                        <small class="text-decoration-line-through text-muted fw-small fw-light px-2 d-none">$50.0</small>
-                                    </div>
-                                </div>
-                            </a>
-
-                        </div>
-
-
-
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPerennial" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselPerennial" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+    <section class="new-arrival my-5">
+        @include('partials._newarrival')
     </section>
-    <!-- /new arrivals -->
-</div>
 
-<!-- container fluid -->
+</div>
+<!-- end container - our services, plant collections, new arrivals -->
+
+<!-- start - today deals, preorder, latest blog -->
 <div class="container-fluid">
 
-    <!-- today deals -->
-    <section class="today-deal">
-        <div class="section-header">
-            <h1>Today Deals</h1>
-            <span class="underline"></span>
-        </div>
-        <div id="carouselToday" class="carousel carousel-plant carousel-dark">
-            <div class="carousel-inner">
-                @for($i=1;$i<=10;$i++)
-                    @include('includes._card_today_deal')
-                    @endfor
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselToday" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselToday" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-            </div>
-    </section>
-    <!-- /today deals -->
-
-    <!-- pre order -->
-    <section class="pre-order">
-        <div class="section-header">
-            <h1>Pre-Order Now</h1>
-            <span class="underline"></span>
-        </div>
-
-        <div id="carouselPreOrder" class="carousel carousel-plant carousel-dark">
-            <div class="carousel-inner">
-
-                @for($i=1;$i<=5;$i++)
-                    @include('includes._card_preorder')
-                    @endfor
-
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPreOrder" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselPreOrder" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-            </div>
+    <section id="todayDeal" class="today-deal my-5">
+        @include('partials._todaydeal')
     </section>
 
-    <!-- latest blog  -->
+    <section class="pre-order my-5">
+        @include('partials._preorder')
+    </section>
+
     <section class="mt-5" style="background-color: #eaf0e1;">
-        <div class="container-lg py-5">
-
-            <div class="section-header ">
-                <h1>Our Latest Posts</h1>
-                <span class="underline"></span>
-            </div>
-
-            <div id="carouselLatestBlog" class="carousel carousel-blog carousel-dark">
-                <div class="carousel-inner">
-
-                    @for($i=1;$i<=5;$i++)
-                        @include('includes._card_latest_blog')
-                        @endfor
-
-                        </div>
-                        <button class="carousel-control-prev custom-control-pre" type="button" data-bs-target="#carouselLatestBlog"
-                            data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next custom-control-next" type="button" data-bs-target="#carouselLatestBlog"
-                            data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                </div>
+        @include('partials._latestblog')
     </section>
 
 </div>
+<!-- end - today deals, preorder, latest blog -->
+
+<!-- start modal section -->
+@include('includes.modals._quickview')
+<!-- end modal section -->
 
 @endsection
