@@ -13,4 +13,15 @@ return [
     'category' => "အမျိုးအစား",
 
     'buynow' => "၀ယ်မယ်",
+
+    'continuereading' => "ဆက်ဖတ်ရန်",
+
+    'account' => "အကောင့်",
+    'checkout' => 'checkout',
+    'wishlist' => 'wishlist',
+    'cart' => "စျေးဝယ်ခြင်းတောင်း",
+    'contactus' => "ဆက်သွယ်ရန်",
+    'feedback' => "တုံ့ပြန်ချက်",
+    'sitemap' => "မြေပုံလမ်းညွန်",
+    'help' => "အကူအညီ",
 ];

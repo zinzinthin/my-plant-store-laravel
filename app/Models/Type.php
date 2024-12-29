@@ -22,7 +22,7 @@ class Type extends Model
     }
 
     function getProducts(){  
-      return $this->products->where('status',1)->where('pre_order',false)->chunk(2);
+      return $this->products->where('status',1)->where('in_stock','>',0)->where('pre_order',false)->chunk(2);
     }
 
     function countProducts(){

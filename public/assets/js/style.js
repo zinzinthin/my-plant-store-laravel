@@ -1,29 +1,28 @@
 $(document).ready(function () {
 
+  //START CHANGE LANGUAGE STYLES
   let stylesheet = $('#languageStyle');
   const localeLanguage = localStorage.getItem('locale');
 
-  if(localeLanguage == 'my'){
-    stylesheet.attr('href','assets/css/myanstyle.css');
-  }else{
-    stylesheet.attr('href','assets/css/engstyle.css');
-  }
-  
+  let hrefvalue = (localeLanguage !== null) ? (localeLanguage == "my") ? 'assets/css/myanstyle.css' : 'assets/css/engstyle.css' : 'assets/css/myanstyle.css';
+  stylesheet.attr('href', hrefvalue);
+
   $('#btnMyan').click(function () {
     stylesheet.attr('href', 'assets/css/myanstyle.css');
-    localStorage.setItem('locale','my');
-    $.get('/locale/my',function(){
+    localStorage.setItem('locale', 'my');
+    $.get('/locale/my', function () {
       location.reload();
     });
   });
 
   $('#btnEng').click(function () {
     stylesheet.attr('href', 'assets/css/engstyle.css');
-    localStorage.setItem('locale','en');
-    $.get('/locale/en',function(){
+    localStorage.setItem('locale', 'en');
+    $.get('/locale/en', function () {
       location.reload();
     });
   });
+  // END CHANGE LANGUAGE STYLES
 
   if (window.matchMedia("(min-width:992px)").matches) {
     $('.sub-categories').addClass('dropdown-menu');

@@ -24,7 +24,7 @@
         </div>
 
         <div class="card-footer">
-            <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-dark"><small>Continue Reading</small></a>
+            <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-dark"><small>@lang('buttons.continuereading')</small></a>
             <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-decoration-none dark-green float-end">
                 <i class="far fa-comment"></i>
                 <span class="px-1 text-dark">5</span>

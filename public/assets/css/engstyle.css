@@ -42,3 +42,8 @@ a {
 .input-group.search::after {
   transform: translateY(-50%);
 }
+
+/* SECTION HEADER */
+.section-header h1 {
+  font-size: 3rem;
+}

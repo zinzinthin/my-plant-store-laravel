@@ -13,4 +13,15 @@ return [
     'category' => 'CATEGORY',
 
     'buynow' => 'BUY NOW',
+
+    'continuereading' => 'continue reading',
+
+    'account' => 'My Account',
+    'checkout' => 'Checkout',
+    'wishlist' => 'Wishlist',
+    'cart' => 'Cart',
+    'contactus' => 'Contact Us',
+    'feedback' => 'Feedback',
+    'sitemap' => 'Site Map',
+    'help' => 'Help',
 ];

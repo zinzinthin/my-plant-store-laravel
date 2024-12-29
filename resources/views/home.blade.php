@@ -16,7 +16,7 @@
             </div>
             <div class="float-end">
                 <h5 class="fw-bold">@lang('titles.service1')</h5>
-                <p>Free shipping near Yangon for all orders over 1,000,000 Kyats.</p>
+                <p>@lang('contents.service1')</p>
             </div>
         </div>
 
@@ -28,7 +28,7 @@
             </div>
             <div class="float-end">
                 <h5 class="fw-bold">@lang('titles.service2')</h5>
-                <p>With our payment gateway, don’t worry about your information.</p>
+                <p>@lang('contents.service2')</p>
             </div>
         </div>
 
@@ -40,7 +40,7 @@
             </div>
             <div class="float-end ">
                 <h5 class="fw-bold">@lang('titles.service3')</h5>
-                <p>Our customer support is available 24/7, so you can reach us anytime, day or night.</p>
+                <p>@lang('contents.service3')</p>
             </div>
         </div>
 

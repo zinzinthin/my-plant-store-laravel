@@ -1,5 +1,5 @@
 <div class="section-header">
-    <h1>Pre-Order Now</h1>
+    <h1>@lang('titles.preorder')</h1>
     <span class="underline"></span>
 </div>
 
@@ -7,7 +7,7 @@
     <div class="carousel-inner">
 
         @foreach($preorderproducts as $product)
-        <div class="carousel-item">
+        <div class="carousel-item @if($loop->first) active @endif">
             @include('includes.cards._plant')
         </div>
         @endforeach

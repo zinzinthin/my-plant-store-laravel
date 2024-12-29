@@ -357,10 +357,6 @@ ul#newArivalTab,
   align-items: center;
 }
 
-.section-header h1 {
-  font-size: 3rem;
-}
-
 .section-header .underline {
   width: 90px;
   margin: 15px;

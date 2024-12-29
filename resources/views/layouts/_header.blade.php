@@ -9,8 +9,8 @@
                     &nbsp;
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="dropdownLanguage">
-                    <li class=""><a href="#" id="btnMyan" class="dropdown-item"><img src="assets/images/icons/flag-my.png" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
-                    <li class=""><a href="#" id="btnEng" class="dropdown-item"><img src="assets/images/icons/flag-en.png" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
+                    <li class=""><a href="#" id="btnMyan" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-my.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
+                    <li class=""><a href="#" id="btnEng" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-en.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
                 </ul>
             </li>
         </ul>
@@ -20,7 +20,7 @@
         <div class="container-lg d-flex justify-content-between align-items-center w-100">
             <a href="{{route('home')}}" class="navbar-brand d-flex aligin-items-center">
                 <div class="logo px-5">
-                    <h4>LG</h4>
+                    <h4>LGN</h4>
                 </div>
                 <div class="ms-1 mt-auto">
                     <strong class="ps-1 m-0">Loyal</strong>

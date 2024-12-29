@@ -1,5 +1,5 @@
 <div class="section-header">
-    <h1>Today Deals</h1>
+    <h1>@lang('titles.todaydeal')</h1>
     <span class="underline"></span>
 </div>
 <div id="carouselToday" class="carousel carousel-plant carousel-dark">

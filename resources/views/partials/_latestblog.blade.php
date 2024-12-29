@@ -1,7 +1,7 @@
 <div class="container-lg py-5">
 
     <div class="section-header ">
-        <h1>Our Latest Posts</h1>
+        <h1>@lang('titles.latestpost')</h1>
         <span class="underline"></span>
     </div>
 

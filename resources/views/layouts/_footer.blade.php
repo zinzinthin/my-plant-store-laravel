@@ -3,13 +3,13 @@
         <div class="row d-flex align-items-center gy-3 gy-md-5">
             <div class="col-lg-3 ">
                 <div class="wrapper-column">
-                    <h5>Information</h5>
+                    <h5>@lang('titles.information')</h5>
                     <div class="underline"></div>
                     <ul class="nav flex-column text-center py-4">
-                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link" data-bs-toggle="modal" data-bs-target="#authModal">My Account</a></li>
-                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Checkout</a></li>
-                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Wishlist</a></li>
-                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Cart</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link" data-bs-toggle="modal" data-bs-target="#authModal">@lang('buttons.account')</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">@lang('buttons.checkout')</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">@lang('buttons.wishlist')</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">@lang('buttons.cart')</a></li>
                     </ul>
                 </div>
             </div>
@@ -28,13 +28,13 @@
             </div>
             <div class="col-lg-3">
                 <div class="wrapper-column">
-                    <h5>Customer Service</h5>
+                    <h5>@lang('titles.customerservice')</h5>
                     <div class="underline"></div>
                     <ul class="nav flex-column text-center py-4">
-                        <li class="nav-item"><a href="{{route('contact')}}" class="nav-link">Contact Us</a></li>
-                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Feedback</a></li>
-                        <li class="nav-item"><a href="https://maps.app.goo.gl/ZKM5AePKwBZJwu5Y6" target="_blank" class="nav-link">Site Map</a></li>
-                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">Help</a></li>
+                        <li class="nav-item"><a href="{{route('contact')}}" class="nav-link">@lang('buttons.contactus')</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">@lang('buttons.feedback')</a></li>
+                        <li class="nav-item"><a href="https://maps.app.goo.gl/ZKM5AePKwBZJwu5Y6" target="_blank" class="nav-link">@lang('buttons.sitemap')</a></li>
+                        <li class="nav-item"><a href="javascript:void(0)" class="nav-link">@lang('buttons.help')</a></li>
                     </ul>
                 </div>
 
