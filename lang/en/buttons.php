@@ -11,6 +11,8 @@ return [
     'contact' => 'CONTACT',
     'aboutus' => 'ABOUT US',
     'category' => 'CATEGORY',
+    'profile' => 'Profile',
+    'logout' => 'Log Out',
 
     'buynow' => 'BUY NOW',
 

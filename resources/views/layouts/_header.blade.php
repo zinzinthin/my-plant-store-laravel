@@ -1,10 +1,10 @@
 <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-light d-block py-lg-0 shadow-sm">
 
-    <div id="language-bar" class="container-lg d-none d-lg-flex">
-        <div class="small">@lang('labels.support')</div>
+    <div id="language-bar" class="container-lg d-none d-lg-flex py-0">
+        <small>@lang('labels.support')</small>
         <ul class="navbar-nav ml-auto">
             <li class="nav-item dropdown">
-                <a href="javascript:void(0)" id="dropdownLanguage" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">
+                <a href="javascript:void(0)" id="dropdownLanguage" class="nav-link dropdown-toggle small" role="button" data-bs-toggle="dropdown">
                     @lang('buttons.language')
                     &nbsp;
                 </a>
@@ -49,14 +49,29 @@
                     </a>
 
                     <div class="dropdown">
-                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="Account" data-bs-toggle="modal" data-bs-target="#authModal">
+                        @if(Auth::user())
+                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button">
+                            {{ Auth::user()->name }}
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                            <li><a href="{{route('profile.edit')}}" class="dropdown-item">@lang('buttons.profile')</a></li>
+                            <li><a href="javascript:void(0)" class="dropdown-item">@lang('buttons.checkout')</a></li>
+                            <li><a href="javascript:void(0)" class="dropdown-item">@lang('buttons.wishlist')</a></li>
+                            <li>
+                                <form action="{{route('logout')}}" method="post">
+                                @csrf
+                                <a href="{{route('logout')}}" class="dropdown-item" 
+                                onclick="event.preventDefault();
+                                this.closest('form').submit();
+                                location.reload();">@lang('buttons.logout')</a>
+                                </form>
+                            </li>
+                        </ul>
+                        @else
+                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="login" data-bs-toggle="modal" data-bs-target="#authModal">
                             <i class="fas fa-user-cog fa-lg"></i>
                         </a>
-                        <!-- <ul class="dropdown-menu d-none" aria-labelledby="userDropdown">
-                            <li><a href="layouts/auth/login.php" class="dropdown-item text-uppercase">Sign In</a></li>
-                            <li><a href="javascript:void(0)" class="dropdown-item">Checkout</a></li>
-                            <li><a href="javascript:void(0)" class="dropdown-item">Wishlist</a></li>
-                        </ul> -->
+                        @endif
                     </div>
                 </div>
             </div>
@@ -74,7 +89,7 @@
     </div>
 
     <div class="container-lg">
-        <div class="wrapper-category dropdown text-nowrap py-lg-2">
+        <div class="wrapper-category dropdown text-nowrap py-lg-0">
 
             <a href="javascript:void(0)"
                 class="text-decoration-none text-dark d-block p-3 p-lg-0"
@@ -90,7 +105,7 @@
             <ul class="dropdown-menu w-100">
 
                 @foreach($categories as $category)
-                    @include('includes.lists._category',['category' => $category])
+                @include('includes.lists._category',['category' => $category])
                 @endforeach
 
             </ul>

@@ -109,7 +109,7 @@ input[type=number] {
 
   color: transparent;
   text-transform: capitalize;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
 
   position: absolute;
   left: 50%;
@@ -161,7 +161,6 @@ input[type=number] {
 .navbar-brand strong {
   display: block;
   color: transparent;
-  font-size: 18px;
   font-style: italic;
 
   -webkit-text-stroke: 1.3px rgb(51, 211, 51);
@@ -205,7 +204,7 @@ input[type=number] {
 }
 
 #navbarContent .nav-link {
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .new-arrival .nav-link {

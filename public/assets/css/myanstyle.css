@@ -9,8 +9,8 @@
 
 /* HEADER */
 .input-group.search .form-control {
-    padding-top: 2.5px;
-    padding-bottom: 2.5px;
+    padding-top: 3px;
+    padding-bottom: 3px;
 }
 
 .input-group.search::after {
