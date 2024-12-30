@@ -18,21 +18,21 @@ class DiscountSeeder extends Seeder
             [
                 'percentage' => 50,
                 'start_date' => Carbon::createFromFormat('Y-m-d H:i:s','2024-12-24 00:00:00'),
-                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2024-12-31 00:00:00'),
+                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2024-12-31 17:59:59'),
                 'status' => 1
             ],
             [
                 'description' => 'new year sale',
                 'percentage' => 30,
                 'start_date' => Carbon::createFromFormat('Y-m-d H:i:s','2024-12-28 00:00:00'),
-                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2025-1-2 00:00:00'),
+                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2025-1-2 17:59:59'),
                 'status' => 1
             ],
             [
                 'description' => 'special sale',
                 'percentage' => 30,
                 'start_date' => Carbon::createFromFormat('Y-m-d H:i:s','2025-1-1 00:00:00'),
-                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2025-1-5 00:00:00'),
+                'end_date' => Carbon::createFromFormat('Y-m-d H:i:s','2025-1-5 17:59:59'),
                 'status' => 1
             ],
 

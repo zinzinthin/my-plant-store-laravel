@@ -16,8 +16,8 @@
                 <i class="fa-solid fa-language fa-xl"></i>
             </a>
             <ul class="dropdown-menu" aria-labelledby="languageDropdown">
-                <li class=""><a href="#" id="btnMyanSidebar" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-my.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
-                <li class=""><a href="#" id="btnEngSidebar" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-en.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
+                <li class=""><a href="javascript:void(0);" id="btnMyanSidebar" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-my.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
+                <li class=""><a href="javascript:void(0);" id="btnEngSidebar" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-en.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
             </ul>
         </div>
 

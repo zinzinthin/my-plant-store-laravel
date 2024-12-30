@@ -24,7 +24,7 @@ class CollectionSeeder extends Seeder
                 'label_id' => '2'
             ],
             [
-                'cover' => 'assets/images/plant-office.jpg',
+                'cover' => 'assets/images/plant-indoor.webp',
                 'name' => 'Indoor',
                 'label_id' => '3'
             ],

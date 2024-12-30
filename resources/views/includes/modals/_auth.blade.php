@@ -6,15 +6,16 @@
             </div>
 
             <div class="card shadow-sm p-3 p-lg-5 w-100">
-                <h3 class="card-title text-center">Login</h3>  
+                <h3 class="card-title text-center">Register</h3>  
                 @include('auth.login')
                 @include('auth.register')
             </div>
 
             <div class="modal-footer justify-content-center">
-                <span>Create account?</span>
-                <a href="javascript:void(0)" id="registerLink" class="dark-green text-uppercase ms-2">REGISTER</a>
-                <a href="javascript:void(0)" id="loginLink" class="dark-green text-uppercase ms-2" style="display: none;">SIGN IN</a>
+                <span>Already have an account ?</span>
+                <a href="javascript:void(0)" id="loginLink" class="dark-green text-uppercase ms-2">SIGN IN</a>
+                <a href="javascript:void(0)" id="registerLink" class="dark-green text-uppercase ms-2" style="display: none;">REGISTER</a>
+               
             </div>
 
 

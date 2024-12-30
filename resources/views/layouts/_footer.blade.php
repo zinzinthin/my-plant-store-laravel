@@ -31,7 +31,7 @@
                     <h5>@lang('titles.customerservice')</h5>
                     <div class="underline"></div>
                     <ul class="nav flex-column text-center py-4">
-                        <li class="nav-item"><a href="{{route('contact')}}" class="nav-link">@lang('buttons.contactus')</a></li>
+                        <li class="nav-item"><a href='{{route("$lang.contact")}}' class="nav-link">@lang('buttons.contactus')</a></li>
                         <li class="nav-item"><a href="javascript:void(0)" class="nav-link">@lang('buttons.feedback')</a></li>
                         <li class="nav-item"><a href="https://maps.app.goo.gl/ZKM5AePKwBZJwu5Y6" target="_blank" class="nav-link">@lang('buttons.sitemap')</a></li>
                         <li class="nav-item"><a href="javascript:void(0)" class="nav-link">@lang('buttons.help')</a></li>

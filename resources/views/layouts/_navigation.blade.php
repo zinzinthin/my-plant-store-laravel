@@ -9,8 +9,8 @@
                     &nbsp;
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="dropdownLanguage">
-                    <li class=""><a href="#" id="btnMyan" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-my.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
-                    <li class=""><a href="#" id="btnEng" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-en.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
+                    <li class=""><a href="javascript:void(0);" id="btnMyan" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-my.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
+                    <li class=""><a href="javascript:void(0);" id="btnEng" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-en.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
                 </ul>
             </li>
         </ul>
@@ -59,9 +59,9 @@
                             <li><a href="javascript:void(0)" class="dropdown-item">@lang('buttons.wishlist')</a></li>
                             <li>
                                 <form action="{{route('logout')}}" method="post">
-                                @csrf
-                                <a href="{{route('logout')}}" class="dropdown-item" 
-                                onclick="event.preventDefault();
+                                    @csrf
+                                    <a href="{{route('logout')}}" class="dropdown-item"
+                                        onclick="event.preventDefault();
                                 this.closest('form').submit();
                                 location.reload();">@lang('buttons.logout')</a>
                                 </form>
@@ -113,13 +113,13 @@
         <div id="navbarContent" class="collapse navbar-collapse">
 
             @include('layouts._sidebar')
-
+         
             <ul class="navbar-nav text-nowrap  border-start ps-3">
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('home')}}" class="nav-link text-uppercase py-lg-0 {{request()->routeIs('home')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>@lang('buttons.home')</a></li>
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('products.index')}}" class="nav-link text-uppercase py-lg-0 {{ request()->is('products*') || request()->is('collections*') || request()->is('categories*') ? 'active' : '' }} "><span class="d-inline d-lg-none mx-2"><i class="fas fa-store"></i></span>@lang('buttons.shop')</a></li>
                 <li class="nav-item px-lg-3 my-2"><a href="{{route('blogs.index')}}" class="nav-link text-uppercase py-lg-0 {{request()->routeIs('blogs.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fab fa-blogger"></i></span>@lang('buttons.blog')</a></li>
-                <li class="nav-item px-lg-3 my-2"><a href="{{route('contact')}}" class="nav-link text-uppercase py-lg-0 {{request()->routeIs('contact')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-location-arrow"></i></span>@lang('buttons.contact')</a></li>
-                <li class="nav-item px-lg-3 my-2"><a href="{{route('aboutus')}}" class="nav-link text-uppercase py-0 {{request()->routeIs('aboutus')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-info-circle"></i></span>@lang('buttons.aboutus')</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href='{{route("$locale.contact")}}' class="nav-link text-uppercase py-lg-0 {{request()->routeIs('contact')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-location-arrow"></i></span>@lang('buttons.contact')</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href='{{route("$locale.aboutus")}}' class="nav-link text-uppercase py-0 {{request()->routeIs('aboutus')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-info-circle"></i></span>@lang('buttons.aboutus')</a></li>
             </ul>
             <div class="d-lg-none d-block call-support">
                 <p class="text-center "> <img src="{{asset('assets/images/icons/call-support.png')}}" width="30px" height="30px" alt="" srcset=""> : +95 9256557395</p>

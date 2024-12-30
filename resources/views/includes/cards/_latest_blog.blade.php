@@ -16,7 +16,7 @@
         </div>
 
         <div class="card-body h-50">
-            <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="text-nowrap overflow-hidden text-decoration-none text-dark fw-bolder">
+            <a href="{{route('blogs.detail',['id' => $blog->id]) }}" class="text-nowrap overflow-hidden text-decoration-none text-dark fw-bolder">
                 {{$blog->title}}
             </a>
             <small class="card-subtitle d-block"><i>by {{ $blog->author->name }}/ {{$blog->created_at->format('d-m-Y')}}</i></small>
@@ -24,8 +24,8 @@
         </div>
 
         <div class="card-footer">
-            <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-dark"><small>@lang('buttons.continuereading')</small></a>
-            <a href="{{ route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-decoration-none dark-green float-end">
+            <a href="{{route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-dark"><small>@lang('buttons.continuereading')</small></a>
+            <a href="{{route('blogs.detail',['id' => $blog->id]) }}" class="card-link text-decoration-none dark-green float-end">
                 <i class="far fa-comment"></i>
                 <span class="px-1 text-dark">5</span>
             </a>

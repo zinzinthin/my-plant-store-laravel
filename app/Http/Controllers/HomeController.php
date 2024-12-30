@@ -8,9 +8,12 @@ use App\Models\Type;
 use App\Models\Product;
 use App\Models\Collection;
 use App\Models\Blog;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Session;
 
 class HomeController extends Controller
 {
+
     public function index()
     {
         $collections = Collection::all();
@@ -27,8 +30,8 @@ class HomeController extends Controller
             ->where('pre_order', true)
             ->get();
 
-        $latestblogs = Blog::where('status',1)->inRandomOrder()->take(rand(6,15))->get();
+        $latestblogs = Blog::where('status', 1)->inRandomOrder()->take(rand(6, 15))->get();
 
-        return view("home", compact('banners', 'collections', 'types', 'discountproducts', 'preorderproducts','latestblogs'));
+        return view("home", compact('banners', 'collections', 'types', 'discountproducts', 'preorderproducts', 'latestblogs'));
     }
 }

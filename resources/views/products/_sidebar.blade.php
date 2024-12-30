@@ -49,7 +49,7 @@
         <ul class="nav flex-column">
             @foreach($planttypes as $type)
             <li class="nav-item mx-2">
-                <a href="{{ route('products.type.show',['type' => $type] ) }}" class="nav-link">
+                <a href="{{route('products.type.show',['type' => $type] ) }}" class="nav-link">
                     <strong class="text-capitalize"> {{str_replace('_',' ',$type->name)}}</strong>
                     <span class="badge rounded-pill bg-info text-white float-end p-2">{{$type->countProducts()}}</span>
                 </a>

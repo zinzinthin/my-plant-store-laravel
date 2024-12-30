@@ -1,6 +1,6 @@
 $(document).ready(function () {
 
-  //START CHANGE LANGUAGE STYLES
+  //START CHANGE LANGUAGE STYLESHEET
   const localeLanguage = localStorage.getItem('locale');
   let stylesheet = $('#languageStyle');
   const myanstyle = 'assets/css/myanstyle.css';
@@ -13,7 +13,9 @@ $(document).ready(function () {
     stylesheet.attr('href', 'assets/css/myanstyle.css');
     localStorage.setItem('locale', 'my');
     $.get('/locale/my', function () {
-      location.reload();
+      let currenturl = location.href;
+      let newurl = currenturl.replace('/en','/my');
+      window.location.href = newurl;
     });
   });
 
@@ -21,10 +23,13 @@ $(document).ready(function () {
     stylesheet.attr('href', 'assets/css/engstyle.css');
     localStorage.setItem('locale', 'en');
     $.get('/locale/en', function () {
-      location.reload();
+      let currenturl = location.href;
+      let newurl = currenturl.replace('/my','/en');
+      window.location.href = newurl;
     });
   });
-  // END CHANGE LANGUAGE STYLES
+  // END CHANGE LANGUAGE STYLESHEET
+
 
   if (window.matchMedia("(min-width:992px)").matches) {
     $('.sub-categories').addClass('dropdown-menu');

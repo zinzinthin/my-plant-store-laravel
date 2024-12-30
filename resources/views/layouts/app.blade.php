@@ -11,22 +11,29 @@
     <link rel="stylesheet" href="{{asset('assets/css/bootstrap5.2.min.css')}}">
     <!-- fontawesome css1 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
-    
+
     <!-- custom css2 js1 -->
     <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
     <link rel="stylesheet" href="" id="languageStyle">
 </head>
 
+<?php
+
+use Illuminate\Support\Facades\App;
+
+$locale = App::getLocale();
+?>
+
 <body>
 
     @include("layouts._navigation")
-    
+
     @yield('content')
 
     @include('layouts._footer')
 
     <!-- start modal section -->
-     @include('includes.modals._auth')
+    @include('includes.modals._auth')
     <!-- end modal section -->
 
 
