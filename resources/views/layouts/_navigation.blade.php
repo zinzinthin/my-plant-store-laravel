@@ -50,10 +50,10 @@
 
                     <div class="dropdown">
                         @if(Auth::user())
-                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button">
+                        <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none fw-bold py-3" role="button">
                             {{ Auth::user()->name }}
                         </a>
-                        <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                        <ul class="dropdown-menu mt-3" aria-labelledby="userDropdown">
                             <li><a href="{{route('profile.edit')}}" class="dropdown-item">@lang('buttons.profile')</a></li>
                             <li><a href="javascript:void(0)" class="dropdown-item">@lang('buttons.checkout')</a></li>
                             <li><a href="javascript:void(0)" class="dropdown-item">@lang('buttons.wishlist')</a></li>
@@ -89,7 +89,7 @@
     </div>
 
     <div class="container-lg">
-        <div class="wrapper-category dropdown text-nowrap py-lg-0">
+        <div class="wrapper-category dropdown text-nowrap">
 
             <a href="javascript:void(0)"
                 class="text-decoration-none text-dark d-block p-3 p-lg-0"
@@ -102,7 +102,7 @@
                 <span class="float-end d-lg-none"><i class="fa-solid fa-angle-down"></i></span>
             </a>
 
-            <ul class="dropdown-menu w-100">
+            <ul class="dropdown-menu w-100 mt-md-2">
 
                 @foreach($categories as $category)
                 @include('includes.lists._category',['category' => $category])

@@ -1,13 +1,15 @@
 $(document).ready(function () {
 
   //START CHANGE LANGUAGE STYLES
-  let stylesheet = $('#languageStyle');
   const localeLanguage = localStorage.getItem('locale');
+  let stylesheet = $('#languageStyle');
+  const myanstyle = 'assets/css/myanstyle.css';
+  const engstyle = 'assets/css/engstyle.css';
 
-  let hrefvalue = (localeLanguage !== null) ? (localeLanguage == "my") ? 'assets/css/myanstyle.css' : 'assets/css/engstyle.css' : 'assets/css/myanstyle.css';
+  let hrefvalue = (localeLanguage == null) ? myanstyle : (localeLanguage == 'my') ? myanstyle  : engstyle;
   stylesheet.attr('href', hrefvalue);
 
-  $('#btnMyan').click(function () {
+  $('#btnMyan,#btnMyanSidebar').click(function () {
     stylesheet.attr('href', 'assets/css/myanstyle.css');
     localStorage.setItem('locale', 'my');
     $.get('/locale/my', function () {
@@ -15,7 +17,7 @@ $(document).ready(function () {
     });
   });
 
-  $('#btnEng').click(function () {
+  $('#btnEng,#btnEngSidebar').click(function () {
     stylesheet.attr('href', 'assets/css/engstyle.css');
     localStorage.setItem('locale', 'en');
     $.get('/locale/en', function () {

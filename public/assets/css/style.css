@@ -239,7 +239,6 @@ ul .sub-categories {
 .dropdown-item:hover,
 .wrapper-category .dropdown-menu .dropdown-item:hover {
   color: var(--theme-dark-green);
-  font-weight: bold;
 }
 
 .dropdown-item:active {

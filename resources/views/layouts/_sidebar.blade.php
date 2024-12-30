@@ -4,9 +4,9 @@
     </div>
 
     <form name="searchbar" class="mx-auto w-100 mt-5">
-        <div class="input-group">
-            <input class="form-control rounded-pill" type="search" placeholder="Search..." aria-label="Search">
-        </div>
+       
+            <input class="form-control rounded-pill" type="search" placeholder="@lang('labels.search')" aria-label="Search">
+     
     </form>
 
     <div class="notibar d-flex justify-content-center mx-auto mt-4">
@@ -16,8 +16,8 @@
                 <i class="fa-solid fa-language fa-xl"></i>
             </a>
             <ul class="dropdown-menu" aria-labelledby="languageDropdown">
-                <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-my.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">Myanmar</a></li>
-                <li class=""><a href="javascript:void(0)" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-en.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
+                <li class=""><a href="#" id="btnMyanSidebar" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-my.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">မြန်မာ</a></li>
+                <li class=""><a href="#" id="btnEngSidebar" class="dropdown-item"><img src="{{asset('assets/images/icons/flag-en.png')}}" class="pe-2" width="25" height="20" alt="" srcset="">English</a></li>
             </ul>
         </div>
 
@@ -28,14 +28,30 @@
         </a>
 
         <div class="dropdown">
-            <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="Account" data-bs-toggle="modal" data-bs-target="#authModal">
+            @if(Auth::user())
+            <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button">
+                {{Auth::user()->name}}
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                <li><a href="{{route('profile.edit')}}" class="dropdown-item">@lang('buttons.profile')</a></li>
+                <li><a href="javascript:void(0)" class="dropdown-item">@lang('buttons.checkout')</a></li>
+                <li><a href="javascript:void(0)" class="dropdown-item">@lang('buttons.wishlist')</a></li>
+                <li>
+                    <form action="{{route('logout')}}" method="post">
+                        @csrf
+                        <a href="{{route('logout')}}" class="dropdown-item"
+                            onclick="event.preventDefault();
+                                this.closest('form').submit();
+                                location.reload();">@lang('buttons.logout')</a>
+                    </form>
+                </li>
+            </ul>
+            @else
+            <a href="javascript:void(0)" id="userDropdown" class="text-decoration-none" role="button" title="login" data-bs-toggle="modal" data-bs-target="#authModal">
                 <i class="fas fa-user-cog fa-lg"></i>
             </a>
-            <ul class="dropdown-menu d-none" aria-labelledby="userDropdown">
-                <li><a href="layouts/auth/login.php" class="dropdown-item">Profile</a></li>
-                <li><a href="javascript:void(0)" class="dropdown-item">Checkout</a></li>
-                <li><a href="javascript:void(0)" class="dropdown-item">Wishlist</a></li>
-            </ul>
+            @endif
+
         </div>
     </div>
 
