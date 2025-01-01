@@ -1,4 +1,4 @@
-<a href='{{route("products.detail",["id" => $product->id])}}' class="text-decoration-none">
+<a href='{{route("$lang.products.detail",['id' => $product->id])}}' class="text-decoration-none">
     <div class="card card-plant shadow-sm my-3">
         <div class="position-relative">
             <div class="card-image">

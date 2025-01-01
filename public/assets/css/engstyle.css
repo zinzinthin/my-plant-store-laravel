@@ -33,16 +33,6 @@ a {
   font-family: Poppins;
 }
 
-/* HEADER */
-.collapse form .input-group.search .form-control {
-  padding-top: 7px;
-  padding-bottom: 7px;
-}
-
-.input-group.search::after {
-  transform: translateY(-50%);
-}
-
 /* SECTION HEADER */
 .section-header h1 {
   font-size: 3rem;

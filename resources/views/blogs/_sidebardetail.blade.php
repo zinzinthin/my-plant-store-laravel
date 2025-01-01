@@ -15,7 +15,7 @@
 
             @foreach($blog->getAuthorPosts($blog->author_id) as $blog)
 
-            <a href="{{route('blogs.detail',['id' => $blog->id])}}" class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
+            <a href='{{route("$lang.blogs.detail",['id' => $blog->id])}}' class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
                 <div class="d-flex align-items-center w-100">
                     <img src="{{asset($blog->getMedia()) ?? asset('assets/images/icons/loading.gif')}}" class="img-fluid rounded-start w-25" alt="" style="height:80px">
                     <div class="px-3 w-75">

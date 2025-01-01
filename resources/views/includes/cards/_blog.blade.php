@@ -20,6 +20,6 @@
         <strong class="fs-5">{{$blog->title}}</strong>
         <small class="d-block"><i>by {{$blog->author->name}} / {{$blog->created_at->format('d-m-Y')}}</i></small>
         <p>{{$blog->description}}</p>
-        <a href="{{route('blogs.detail',['id' => $blog->id])}}" class="btn btn-dark rouded">Read More</a>
+        <a href='{{route("$lang.blogs.detail",['id' => $blog->id])}}' class="btn btn-dark rouded">Read More</a>
     </div>
 </div>

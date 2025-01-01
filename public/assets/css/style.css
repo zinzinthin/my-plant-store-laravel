@@ -180,13 +180,19 @@ input[type=number] {
 }
 
 .collapse form .input-group::after {
-  content: "\f002";
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
+  content: "";
+  width: 25px;
+  height: 25px;
+
+  background-image: url('../images/icons/search.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 
   position: absolute;
-  right: 25px;
+  right: 10px;
   top: 50%;
+  transform: translateX(-50%) translateY(-50%);
 
   pointer-events: none;
 
@@ -364,7 +370,7 @@ ul#newArivalTab,
 .carousel-plant .carousel-inner,
 .carousel-blog .carousel-inner {
   display: flex;
-  padding: 1em;
+  padding: 2em;
 }
 
 .carousel-plant .carousel-control-prev,
@@ -376,14 +382,6 @@ ul#newArivalTab,
   top: 50%;
   transform: translateY(-50%);
   border-radius: 50%;
-  display: none;
-}
-
-.carousel-plant:hover .carousel-control-prev,
-.carousel-plant:hover .carousel-control-next,
-.carousel-blog:hover .carousel-control-prev,
-.carousel-blog:hover .carousel-control-next {
-  display: block;
 }
 
 .card-plant {

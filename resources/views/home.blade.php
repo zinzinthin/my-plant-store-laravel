@@ -57,7 +57,7 @@
                 <div class="ps-3 w-50">
                     <p class="fs-5">{{$collection->label->name}} Products</p>
                     <h2 class="mb-5">Plants <br /> For {{$collection->name}}</h2>
-                    <a href="{{route('collections.show',['collection' => $collection]) }}" class="d-block card-link dark-green text-center">@lang('buttons.buynow')</a>
+                    <a href='{{route("$lang.collections.show",['collection' => $collection]) }}' class="d-block card-link dark-green text-center">@lang('buttons.buynow')</a>
                 </div>
                 <img src="{{asset($collection->cover)}}" class="img-fluid rounded-end float-end w-50 h-100" alt="{{$collection->name}}" srcset="">
             </div>

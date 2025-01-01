@@ -4,14 +4,14 @@
         <ul class="nav flex-column p-3">
             @foreach($collections as $collection)
             <li class="nav-item">
-                <a href="{{route('blogs.show',['collection' => $collection])}}" class="nav-link">
+                <a href='{{route("$lang.blogs.show",['collection' => $collection])}}' class="nav-link">
                     <strong>{{$collection->name}}</strong>
                 </a>
             </li>
             @endforeach
 
             <li class="nav-item">
-                <a href="{{route('blogs.mediatype.show')}}" class="nav-link">
+                <a href='{{route("$lang.blogs.mediatype.show")}}' class="nav-link">
                     <strong>Video</strong>
                 </a>
             </li>
@@ -23,7 +23,7 @@
         <div class="recent-post p-3">
 
             @foreach($recentposts as $blog)
-            <a href="{{route('blogs.detail',['id' => $blog->id])}}" class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
+            <a href='{{route("$lang.blogs.detail",['id' => $blog->id])}}' class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
                 <div class="d-flex align-items-center w-100">
                     <img src="{{asset($blog->getMedia()) ?? asset('assets/images/icons/loading.gif')}}" class="img-fluid rounded-start w-25" alt="" style="height:80px">
                     <div class="px-3 w-75">

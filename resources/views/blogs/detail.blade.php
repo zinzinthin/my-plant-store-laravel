@@ -4,8 +4,8 @@
 <div class="container">
     <nav class="py-3 mt-3 me-3" aria-label="breadcrumb">
         <ol class="breadcrumb justify-content-end">
-            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{route('blogs.index')}}">Blogs</a></li>
+            <li class="breadcrumb-item"><a href='{{route("$lang.home")}}'>Home</a></li>
+            <li class="breadcrumb-item"><a href='{{route("$lang.blogs.index")}}'>Blogs</a></li>
             <li class="breadcrumb-item active" aria-current="page">Details</li>
         </ol>
     </nav>
@@ -58,11 +58,11 @@
                     {{$blog->description}}
                 </div>
 
-                <div class="shadow-sm pt-5 pb-3">
-                    <a href="{{url()->previous()}}" class="btn-previous text-decoration-none text-dark">
+                <div class="shadow-sm p-5">
+                    <!-- <a href="{{url()->previous()}}" class="btn-previous text-decoration-none text-dark">
                         <span class="pe-2"><i class="fas fa-long-arrow-alt-left"></i></span>
                         Previous Page
-                    </a>
+                    </a> -->
                     <div class="float-end">
                         Share this post :
                         <span class="ps-2"><i class="fab fa-facebook fa-lg"></i></span>

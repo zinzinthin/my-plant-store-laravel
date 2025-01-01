@@ -21,24 +21,24 @@ $defineRoutes = function ($lang) {
     Route::prefix($lang)->group(function () use ($lang) {
 
         //HOME
-        Route::get('/', [HomeController::class, 'index'])->name('home');
+        Route::get('/', [HomeController::class, 'index'])->name("$lang.home");
         //PRODUCTS
-        Route::group(['prefix' => '/products'], function () {
-            Route::get('/', [ProductController::class, 'index'])->name('products.index');
-            Route::get('/detail/{id}', [ProductController::class, 'detail'])->name('products.detail');
-            Route::get('/filter/{type}', [ProductController::class, 'showByType'])->name('products.type.show');
+        Route::group(['prefix' => '/products'], function () use ($lang){
+            Route::get('/', [ProductController::class, 'index'])->name("$lang.products.index");
+            Route::get('/detail/{id}', [ProductController::class, 'detail'])->name("$lang.products.detail");
+            Route::get('/filter/{type}', [ProductController::class, 'showByType'])->name("$lang.products.type.show");
         });
-        Route::get('collections/{collection}', [ProductController::class, 'showByCollection'])->name('collections.show');
+        Route::get('collections/{collection}', [ProductController::class, 'showByCollection'])->name("$lang.collections.show");
 
         //CUSTOM CATEGORIES
-        Route::get('categories/{category}', [ProductController::class, 'showByCategory'])->name('products.category.show');
+        Route::get('categories/{category}', [ProductController::class, 'showByCategory'])->name("$lang.products.category.show");
 
         //BLOGS
-        Route::group(['prefix' => '/blogs'], function () {
-            Route::get('/', [BlogController::class, 'index'])->name('blogs.index');
-            Route::get('/detail/{id}', [BlogController::class, 'detail'])->name('blogs.detail');
-            Route::get('/collections/{collection}', [BlogController::class, 'show'])->name('blogs.show');
-            Route::get('/video', [BlogController::class, 'showVideoBlog'])->name('blogs.mediatype.show');
+        Route::group(['prefix' => '/blogs'], function () use ($lang){
+            Route::get('/', [BlogController::class, 'index'])->name("$lang.blogs.index");
+            Route::get('/detail/{id}', [BlogController::class, 'detail'])->name("$lang.blogs.detail");
+            Route::get('/collections/{collection}', [BlogController::class, 'show'])->name("$lang.blogs.show");
+            Route::get('/video', [BlogController::class, 'showVideoBlog'])->name("$lang.blogs.mediatype.show");
         });
 
         //CONTACTS

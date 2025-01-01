@@ -7,16 +7,6 @@
     font-family: "Padauk", sans-serif;
 }
 
-/* HEADER */
-.input-group.search .form-control {
-    padding-top: 3px;
-    padding-bottom: 3px;
-}
-
-.input-group.search::after {
-    transform: translateY(-40%);
-}
-
 /* SECTION HEADER */
 .section-header h1 {
     font-size: 1.5rem;

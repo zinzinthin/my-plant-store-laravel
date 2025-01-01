@@ -18,7 +18,7 @@
 
     <div class="border-top border-bottom autohide">
         <div class="container-lg d-flex justify-content-between align-items-center w-100">
-            <a href="{{route('home')}}" class="navbar-brand d-flex aligin-items-center">
+            <a href='{{route("$lang.home")}}' class="navbar-brand d-flex aligin-items-center">
                 <div class="logo px-5">
                     <h4>LGN</h4>
                 </div>
@@ -31,7 +31,7 @@
             <div id="" class="collapse navbar-collapse d-none d-lg-flex">
                 <form name="searchbar" class="mx-auto w-50">
                     <div class="input-group search">
-                        <input type="search" class="form-control rounded-pill px-3" placeholder="@lang('labels.search')" aria-label="Search">
+                        <input type="search" class="form-control rounded-pill px-4" placeholder="@lang('labels.search')" aria-label="Search">
                     </div>
                 </form>
 
@@ -115,13 +115,13 @@
             @include('layouts._sidebar')
          
             <ul class="navbar-nav text-nowrap  border-start ps-3">
-                <li class="nav-item px-lg-3 my-2"><a href="{{route('home')}}" class="nav-link text-uppercase py-lg-0 {{request()->routeIs('home')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>@lang('buttons.home')</a></li>
-                <li class="nav-item px-lg-3 my-2"><a href="{{route('products.index')}}" class="nav-link text-uppercase py-lg-0 {{ request()->is('products*') || request()->is('collections*') || request()->is('categories*') ? 'active' : '' }} "><span class="d-inline d-lg-none mx-2"><i class="fas fa-store"></i></span>@lang('buttons.shop')</a></li>
-                <li class="nav-item px-lg-3 my-2"><a href="{{route('blogs.index')}}" class="nav-link text-uppercase py-lg-0 {{request()->routeIs('blogs.index')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fab fa-blogger"></i></span>@lang('buttons.blog')</a></li>
-                <li class="nav-item px-lg-3 my-2"><a href='{{route("$locale.contact")}}' class="nav-link text-uppercase py-lg-0 {{request()->routeIs('contact')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-location-arrow"></i></span>@lang('buttons.contact')</a></li>
-                <li class="nav-item px-lg-3 my-2"><a href='{{route("$locale.aboutus")}}' class="nav-link text-uppercase py-0 {{request()->routeIs('aboutus')?'active':''}}"><span class="d-inline d-lg-none mx-2"><i class="fas fa-info-circle"></i></span>@lang('buttons.aboutus')</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href='{{route("$lang.home")}}' class='nav-link text-uppercase py-lg-0 {{request()->routeIs("$lang.home")?'active':''}}'><span class="d-inline d-lg-none mx-2"><i class="fas fa-home"></i></span>@lang('buttons.home')</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href='{{route("$lang.products.index")}}' class='nav-link text-uppercase py-lg-0 {{ request()->is("$lang/products*") || request()->is("$lang/collections*") || request()->is("$lang/categories*") ? 'active' : '' }} '><span class="d-inline d-lg-none mx-2"><i class="fas fa-store"></i></span>@lang('buttons.shop')</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href='{{route("$lang.blogs.index")}}' class='nav-link text-uppercase py-lg-0 {{request()->routeIs("$lang.blogs*") ? 'active' : '' }}'><span class="d-inline d-lg-none mx-2"><i class="fab fa-blogger"></i></span>@lang('buttons.blog')</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href='{{route("$locale.contact")}}' class='nav-link text-uppercase py-lg-0 {{request()->routeIs("$lang.contact")?'active':''}}'><span class="d-inline d-lg-none mx-2"><i class="fas fa-location-arrow"></i></span>@lang('buttons.contact')</a></li>
+                <li class="nav-item px-lg-3 my-2"><a href='{{route("$locale.aboutus")}}' class='nav-link text-uppercase py-0 {{request()->routeIs("$lang.aboutus")?'active':''}}'><span class="d-inline d-lg-none mx-2"><i class="fas fa-info-circle"></i></span>@lang('buttons.aboutus')</a></li>
             </ul>
-            <div class="d-lg-none d-block call-support">
+            <div class="d-lg-none d-block call-support">routeI
                 <p class="text-center "> <img src="{{asset('assets/images/icons/call-support.png')}}" width="30px" height="30px" alt="" srcset=""> : +95 9256557395</p>
             </div>
 

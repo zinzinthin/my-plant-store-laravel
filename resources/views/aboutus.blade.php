@@ -5,8 +5,8 @@
 <div class="container pt-md-5 pb-5">
     <div class="row my-sm-5 g-3 g-lg-0">
         <div class="col-lg-6">
-            <img src="assets/images/aboutus.jpg" class="img-fluid d-block d-lg-none img-aboutus" alt="" sizes="" srcset="">
-            <img src="assets/images/aboutus.jpg" class="img-fluid d-none d-lg-block img-aboutus-lg w-100" alt="" sizes="" srcset="">
+            <img src='{{asset("assets/images/aboutus.jpg")}}' class="img-fluid d-block d-lg-none img-aboutus" alt="" sizes="" srcset="">
+            <img src='{{asset("assets/images/aboutus.jpg")}}' class="img-fluid d-none d-lg-block img-aboutus-lg w-100" alt="" sizes="" srcset="">
         </div>
         <div class="col-lg-6 d-flex flex-column justify-content-center">
             <h3 class="text-center py-3">About Us</h3>

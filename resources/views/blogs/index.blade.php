@@ -6,8 +6,8 @@
 <div class="container-lg mb-5">
     <nav class="py-3 mt-3 me-3" aria-label="breadcrumb">
         <ol class="breadcrumb justify-content-end">
-            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{route('blogs.index')}}">Blogs</a></li>
+            <li class="breadcrumb-item"><a href='{{route("$lang.home")}}'>Home</a></li>
+            <li class="breadcrumb-item"><a href='{{route("$lang.blogs.index")}}'>Blogs</a></li>
             <li class="breadcrumb-item active" aria-current="page">{{$breadcurm}}</li>
         </ol>
     </nav>

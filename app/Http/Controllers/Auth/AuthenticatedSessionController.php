@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\App;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -16,7 +17,8 @@ class AuthenticatedSessionController extends Controller
      */
     public function create()
     {
-        return redirect()->route('home');
+        $lang = App::getLocale();
+        return redirect()->route("$lang.home");
     }
 
     /**
@@ -27,8 +29,8 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
-
-        return redirect()->intended(route('home', absolute: false));
+        $lang = App::getLocale();
+        return redirect()->intended(route("$lang.home", absolute: false));
     }
 
     /**

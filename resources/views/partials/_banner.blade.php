@@ -12,7 +12,7 @@
                 @else
                 <h4>{{$banner->description}}</h4>
                 @endif
-                <a href="{{$banner->hasDiscount() ? '#todayDeal' : route('products.index')}}" class="btn btn-dark text-white btn-discover m-5">SHOP NOW</a>
+                <a href='{{$banner->hasDiscount() ? '#todayDeal' : route("$lang.products.index")}}' class="btn btn-dark text-white btn-discover m-5">SHOP NOW</a>
             </div>
             <div class="wrapper-banner-img wrapper-banner-img  float-end d-none d-sm-block">
                 <img src="{{asset($banner->cover)}}" class="img-fluid w-100 h-100"

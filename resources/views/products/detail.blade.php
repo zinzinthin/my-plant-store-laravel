@@ -8,8 +8,8 @@
 
     <nav class="mt-3 me-3" aria-label="breadcrumb">
         <ol class="breadcrumb justify-content-end">
-            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{route('products.index')}}">Plants</a></li>
+            <li class="breadcrumb-item"><a href='{{route("$lang.home")}}'>Home</a></li>
+            <li class="breadcrumb-item"><a href='{{route("$lang.products.index")}}'>Plants</a></li>
             <li class="breadcrumb-item active" aria-current="page">Details</li>
         </ol>
     </nav>
@@ -82,7 +82,7 @@
                     <span class="px-3">:</span>
                     <span class="me-3">{{$product->size->size}}</span>
                     @foreach($product->getSameProducts() as $sameproduct)
-                    <a href='{{route("products.detail",["id" => $sameproduct->id]) }}' class="px-3 border-start">{{$sameproduct->size->size}}</a>
+                    <a href='{{route("$lang.products.detail",["id" => $sameproduct->id]) }}' class="px-3 border-start">{{$sameproduct->size->size}}</a>
                     @endforeach
                 </li>
                 <li class="my-3">
@@ -116,13 +116,13 @@
                 <input type="submit" name="" id="btn-buy-now" class="btn btn-custom-green w-75" value="BUY NOW">
             </form>
 
-            <div class="mt-5">
+            <!-- <div class="mt-5">
 
                 <a href="{{ url()->previous() }}" class="btn-previous text-decoration-none text-dark">
                     <span class="pe-2"><i class="fas fa-long-arrow-alt-left"></i></span>
                     Perious Page
                 </a>
-            </div>
+            </div> -->
 
         </div>
         <!-- end right side -->

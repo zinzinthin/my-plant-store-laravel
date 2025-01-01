@@ -49,7 +49,7 @@
         <ul class="nav flex-column">
             @foreach($planttypes as $type)
             <li class="nav-item mx-2">
-                <a href="{{route('products.type.show',['type' => $type] ) }}" class="nav-link">
+                <a href='{{route("$lang.products.type.show",['type'=>$type])}}' class="nav-link">
                     <strong class="text-capitalize"> {{str_replace('_',' ',$type->name)}}</strong>
                     <span class="badge rounded-pill bg-info text-white float-end p-2">{{$type->countProducts()}}</span>
                 </a>
@@ -61,7 +61,7 @@
         <h5 class="text-uppercase shadow-sm p-3">Trending Now</h5>
         <div class="p-3">
             @foreach($trending as $product)
-            <a href="{{route('products.detail',['id' => $product->id])}}" class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
+            <a href='{{route("$lang.products.detail",['id' => $product->id])}}' class="d-block border text-decoration-none w-100 my-3" style="background:#f1f1f1;">
                 <div class="d-flex align-items-center w-100">
                     <img src="{{asset($product->images->first()->image_url) ?? asset('assets/images/icons/loading.gif')}}" class="img-fluid rounded-start w-25" alt="" style="height:80px">
                     <div class="px-3">
