@@ -6,7 +6,7 @@ $(document).ready(function () {
   const myanstyle = 'assets/css/myanstyle.css';
   const engstyle = 'assets/css/engstyle.css';
 
-  let hrefvalue = (localeLanguage == null) ? myanstyle : (localeLanguage == 'my') ? myanstyle  : engstyle;
+  let hrefvalue = (localeLanguage == null) ? myanstyle : (localeLanguage == 'my') ? myanstyle : engstyle;
   stylesheet.attr('href', hrefvalue);
 
   $('#btnMyan,#btnMyanSidebar').click(function () {
@@ -14,7 +14,7 @@ $(document).ready(function () {
     localStorage.setItem('locale', 'my');
     $.get('/locale/my', function () {
       let currenturl = location.href;
-      let newurl = currenturl.replace('/en','/my');
+      let newurl = currenturl.replace('/en', '/my');
       window.location.href = newurl;
     });
   });
@@ -24,7 +24,7 @@ $(document).ready(function () {
     localStorage.setItem('locale', 'en');
     $.get('/locale/en', function () {
       let currenturl = location.href;
-      let newurl = currenturl.replace('/my','/en');
+      let newurl = currenturl.replace('/my', '/en');
       window.location.href = newurl;
     });
   });
@@ -226,6 +226,31 @@ function shopItemScale() {
   });
 
 }
+
+//footer
+if (window.matchMedia("(min-width:992px)").matches) {
+  $("footer .nav").show();
+} else {
+  $("footer .nav,footer p").hide();
+  $("#btnAboutus,#btnContact,#btnAccount,#btnVisit").css({
+    'text-align' : 'left',
+    'border' : '1px solid #f1f1f1',
+    'padding': '5px 10px',
+  });
+  $('#btnContact').click(function () {
+    $('#contentContact').fadeToggle();
+  });
+  $('#btnAccount').click(function () {
+    $('#contentAccount').fadeToggle();
+  });
+  $('#btnVisit').click(function () {
+    $('#contentVisit').fadeToggle();
+  });
+  $('#btnAboutus').click(function () {
+    $('#contentAboutus').fadeToggle();
+  });
+}
+
 
 
 

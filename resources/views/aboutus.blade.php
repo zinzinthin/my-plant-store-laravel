@@ -10,7 +10,9 @@
         </div>
         <div class="col-lg-6 d-flex flex-column justify-content-center">
             <h3 class="text-center py-3">About Us</h3>
-            <p class="text-justify lh-lg ps-md-3">Loyal Growth Nursery is a charming plant nursery located in Yangon, specializing in a wide variety of small plants, including flowering plants, annual plants, and perennial plants. Our nursery is known for its rare plant varieties and eco-friendly practices. We offer personalized customer service and expert advice to help you choose the perfect plants for your home or garden. Visit us at Yangon to explore our beautiful collection and take home a piece of nature today.</p>
+            <p class="text-justify lh-lg ps-md-3">
+            Our nursery is known for its variety of plants and eco-friendly practices. We offer personalized customer service and expert advice to help you choose the perfect plants for your home or garden. Visit us in Yangon to explore our beautiful collection and take home a piece of nature today.
+            </p>
         </div>
     </div>
 </div>

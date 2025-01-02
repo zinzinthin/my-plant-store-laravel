@@ -16,6 +16,7 @@
 * {
   box-sizing: border-box;
   font-size: 16px;
+  user-select: none;
 }
 
 body {
@@ -389,6 +390,8 @@ ul#newArivalTab,
   margin: 10% 5%;
   border: none;
   cursor: pointer;
+
+  overflow: hidden;
 }
 
 .card-plant .card-image {
@@ -397,6 +400,13 @@ ul#newArivalTab,
   background-size: 50%;
   background-position: center;
   background-repeat: no-repeat;
+
+  overflow: hidden;
+  transition: all .5s linear;
+}
+
+.card-plant .card-image img:hover{
+  transform: scale(1.2);
 }
 
 .card-plant .card-icon-bar {
@@ -564,9 +574,14 @@ ul#shopDetail li strong {
 }
 
 /* footer */
+footer .nav-item .nav-link {
+  font-size: 18px;
+  color: rgb(92, 84, 84);
+  letter-spacing: 1px;
+}
+
 footer .nav-item:hover .nav-link {
   color: var(--theme-dark-green);
-  text-decoration: underline;
 }
 
 footer .underline {
@@ -574,9 +589,8 @@ footer .underline {
   border-bottom: 2px solid var(--theme-black);
 }
 
-.wrapper-column {
-  display: grid;
-  place-items: center;
+footer #contentVisit .nav-link{
+  cursor: default;
 }
 
 .social-icon a {
@@ -585,9 +599,14 @@ footer .underline {
 
 }
 
-.social-icon a:hover {
+div.social-icon > a:first-child:hover  {
   color: var(--theme-white);
-  background-color: var(--theme-dark-green);
+  background-color: blue !important;
+}
+
+.social-icon > a:last-child:hover {
+  color: var(--theme-white);
+  background-color: red !important;
 }
 
 @keyframes logo {
