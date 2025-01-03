@@ -14,6 +14,10 @@ x-small < 576 (none)
     width: 100% !important;
   }
 
+  #carouselBanner .carousel-caption .caption-date{
+    font-size: 20px;
+  }
+
   /* plant collection */
   .plant-collection .card {
     width: 90%;
@@ -43,6 +47,10 @@ x-small < 576 (none)
     margin-right: 0;
     flex: 0 0 50%;
     display: block;
+  }
+
+  #carouselBanner .carousel-caption .caption-date{
+    font-size: 30px;
   }
 }
 
@@ -162,6 +170,10 @@ x-small < 576 (none)
   /* banner */
   #carouselBanner .carousel-item {
     height: 500px;
+  }
+
+  #carouselBanner .carousel-caption .caption-date{
+    font-size: 40px;
   }
 
   /* plant collection */

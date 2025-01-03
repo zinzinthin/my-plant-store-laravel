@@ -17,7 +17,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function create()
     {
-        $lang = App::getLocale();
+        $lang = App::getLocale() ?? 'my';
         return redirect()->route("$lang.home");
     }
 
@@ -29,7 +29,7 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
-        $lang = App::getLocale();
+        $lang = App::getLocale() ?? 'my';
         return redirect()->intended(route("$lang.home", absolute: false));
     }
 

@@ -21,7 +21,7 @@ class RegisteredUserController extends Controller
      */
     public function create()
     {
-        $lang = App::getLocale();
+        $lang = App::getLocale() ?? 'my';
         return redirect()->route("$lang.home");
     }
 
@@ -47,7 +47,7 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
 
         Auth::login($user);
-
-        return redirect(route('home', absolute: false));
+        $lang = App::getLocale() ?? 'my';
+        return redirect(route("$lang.home", absolute: false));
     }
 }

@@ -35,7 +35,9 @@ $(document).ready(function () {
     $('.sub-categories').addClass('dropdown-menu');
   }
 
-  $('[data-bs-toggle="tooltip"]').tooltip();
+  $('[data-bs-toggle="tooltip"]').tooltip({
+    html:true,
+  });
 
   $('#navbarContent .nav-link').click(function (e) {
     $('.navbar-collapse').collapse('hide');

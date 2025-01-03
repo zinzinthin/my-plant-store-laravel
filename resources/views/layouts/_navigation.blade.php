@@ -63,7 +63,7 @@
                                     <a href="{{route('logout')}}" class="dropdown-item"
                                         onclick="event.preventDefault();
                                 this.closest('form').submit();
-                                location.reload();">@lang('buttons.logout')</a>
+                                setTimeout(function(){window.location.reload();},1500);">@lang('buttons.logout')</a>
                                 </form>
                             </li>
                         </ul>

@@ -93,7 +93,7 @@ input[type=number] {
 }
 
 .logo {
-  
+
   text-wrap: nowrap;
 
   background: green;
@@ -284,18 +284,28 @@ ul .sub-categories {
 /* Home Page => banner*/
 #carouselBanner .carousel-item {
   background-color: rgb(255, 239, 215);
-  background-image: url('../images/icons/banner_bg.png');
-  background-size: 70% 100%;
-  background-position: left;
+  background-image: url('../images/icons/banner.jpeg');
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
 #carouselBanner .carousel-caption {
-  text-align: left;
-  padding: 0 5%;
-  top: 50%;
-  transform: translateY(-50%);
+  height: 80%;
+  text-align: start;
   color: var(--theme-black);
+}
+
+#carouselBanner .carousel-caption .caption-date {
+
+  color: transparent;
+
+  letter-spacing: 3px;
+
+  -webkit-text-stroke: 1.5px rgb(51, 211, 51);
+
+  white-space: nowrap;
+
 }
 
 #carouselBanner .carousel-item .wrapper-banner-img {
@@ -405,7 +415,7 @@ ul#newArivalTab,
   transition: all .5s linear;
 }
 
-.card-plant .card-image img:hover{
+.card-plant .card-image img:hover {
   transform: scale(1.2);
 }
 
@@ -589,7 +599,7 @@ footer .underline {
   border-bottom: 2px solid var(--theme-black);
 }
 
-footer #contentVisit .nav-link{
+footer #contentVisit .nav-link {
   cursor: default;
 }
 
@@ -599,12 +609,12 @@ footer #contentVisit .nav-link{
 
 }
 
-div.social-icon > a:first-child:hover  {
+div.social-icon>a:first-child:hover {
   color: var(--theme-white);
   background-color: blue !important;
 }
 
-.social-icon > a:last-child:hover {
+.social-icon>a:last-child:hover {
   color: var(--theme-white);
   background-color: red !important;
 }
