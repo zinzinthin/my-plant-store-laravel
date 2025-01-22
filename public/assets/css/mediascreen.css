@@ -153,6 +153,11 @@ x-small < 576 (none)
     margin-top: 5%;
   }
 
+  /* footer */
+  #contentVisit .nav-link > strong{
+    width: 35%;
+  }
+
 }
 
 /* lg and more */
@@ -252,6 +257,12 @@ x-small < 576 (none)
 
   .selectbox-bar label {
     width: 30%;
+  }
+
+  /* footer */
+
+  #contentVisit .nav-link > strong{
+    width: 45%;
   }
 
 }

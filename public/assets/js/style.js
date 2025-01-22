@@ -233,24 +233,23 @@ function shopItemScale() {
 if (window.matchMedia("(min-width:992px)").matches) {
   $("footer .nav").show();
 } else {
+
   $("footer .nav,footer p").hide();
-  $("#btnAboutus,#btnContact,#btnAccount,#btnVisit").css({
+
+  $("#btnContact,#btnVisit").css({
     'text-align' : 'left',
-    'border' : '1px solid #f1f1f1',
+    'border-bottom' : '1px solid #f1f1f1',
     'padding': '5px 10px',
   });
+
   $('#btnContact').click(function () {
     $('#contentContact').fadeToggle();
   });
-  $('#btnAccount').click(function () {
-    $('#contentAccount').fadeToggle();
-  });
+  
   $('#btnVisit').click(function () {
     $('#contentVisit').fadeToggle();
   });
-  $('#btnAboutus').click(function () {
-    $('#contentAboutus').fadeToggle();
-  });
+
 }
 
 
