@@ -1,4 +1,4 @@
-<form action="{{route('register')}}" id="registerForm" method="POST">
+<form action="{{route('register')}}" id="registerForm" method="POST" style="display: none;">
     @csrf
     <div class="form-group py-3">
         <label for="username">Name</label>

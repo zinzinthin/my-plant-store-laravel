@@ -1,8 +1,7 @@
 <nav class="navbar navbar-expand-lg sticky-top navbar-light bg-light d-block py-lg-0 shadow-sm">
 
-    <div id="language-bar" class="container-lg d-none d-lg-flex py-0">
-        <small>@lang('labels.support')</small>
-        <ul class="navbar-nav ml-auto">
+    <div id="language-bar" class="container-lg d-none d-lg-block py-0 autohide">
+        <ul class="navbar-nav justify-content-end">
             <li class="nav-item dropdown">
                 <a href="javascript:void(0)" id="dropdownLanguage" class="nav-link dropdown-toggle small" role="button" data-bs-toggle="dropdown">
                     @lang('buttons.language')
@@ -16,7 +15,7 @@
         </ul>
     </div>
 
-    <div class="border-top border-bottom autohide">
+    <div class="border-top border-bottom ">
         <div class="container-lg d-flex justify-content-between align-items-center w-100">
             <a href='{{route("$lang.home")}}' class="navbar-brand d-flex aligin-items-center">
                 <div class="logo px-5">
