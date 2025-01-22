@@ -14,7 +14,7 @@
                 <h4 class="my-4 my-lg-5">{{$banner->description}}</h4>
                 @endif
                 <div class="text-center">
-                    <a href='{{$banner->hasDiscount() ? '#todayDeal' : route("$lang.products.index")}}' class="btn btn-dark text-white btn-discover my-4">SHOP NOW</a>
+                    <a href='{{$banner->hasDiscount() ? "#todayDeal" : route("$lang.products.index")}}' class="btn btn-dark text-white btn-discover my-3">SHOP NOW</a>
                 </div>
 
             </div>

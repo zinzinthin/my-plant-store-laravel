@@ -11,6 +11,7 @@ return [
     'preorder' => "Pre-Order Now",
     'latestpost' => "Our Latest Posts",
 
-    'information' => "Information",
-    'customerservice' => "Customer Service",
+    'visitus' => "Visit Us",
+    'account' => "Account",
+    ''
 ];
