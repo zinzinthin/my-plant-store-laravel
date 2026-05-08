@@ -1,0 +1,139 @@
+erDiagram
+    USERS {
+        int id PK
+        string name
+        string email
+    }
+    SESSIONS {
+        string id PK
+        int user_id FK
+        string ip_address
+        int last_activity
+    }
+    PASSWORD_RESET_TOKENS {
+        string email PK
+        string token
+        timestamp created_at
+    }
+    AUTHORS {
+        int id PK
+        string profile_url
+        string name
+        string email
+    }
+    BLOGS {
+        int id PK
+        string title
+        text description
+        longtext detail
+        boolean status
+        int collection_id FK
+        int author_id FK
+    }
+    BLOG_MEDIAS {
+        int id PK
+        string media_url
+        int media_type
+        int blog_id FK
+    }
+    COLLECTIONS {
+        int id PK
+        string cover
+        string name
+        text description
+        boolean show_at_plant
+        boolean show_at_blog
+        int label_id FK
+    }
+    LABELS {
+        int id PK
+        string name
+        text description
+    }
+    BANNERS {
+        int id PK
+        string cover
+        string title
+        string description
+        boolean status
+        int discount_id FK
+    }
+    DISCOUNTS {
+        int id PK
+        float percentage
+        datetime start_date
+        datetime end_date
+        boolean status
+    }
+    CATEGORIES {
+        int id PK
+        string name
+        string logo
+        int parent_id
+    }
+    TYPES {
+        int id PK
+        string name
+    }
+    LIFESPANS {
+        int id PK
+        string duration
+        text description
+    }
+    SIZES {
+        int id PK
+        string size
+    }
+    PRODUCTS {
+        int id PK
+        string name
+        int price
+        text description
+        longtext detail
+        int in_stock
+        boolean pre_order
+        boolean trending_now
+        boolean status
+        int category_id FK
+        int type_id FK
+        int lifespan_id FK
+        int size_id FK
+        int collection_id FK
+        int discount_id FK
+    }
+    PRODUCT_IMAGES {
+        int id PK
+        string image_url
+        int product_id FK
+    }
+    TAGS {
+        int id PK
+        string name
+        string description
+    }
+    PRODUCT_TAG {
+        int id PK
+        int product_id FK
+        int tag_id FK
+    }
+
+    CATEGORIES ||--o{ PRODUCTS : "has"
+    TYPES ||--o{ PRODUCTS : "categorizes"
+    LIFESPANS ||--o{ PRODUCTS : "applies_to"
+    SIZES ||--o{ PRODUCTS : "size_of"
+    COLLECTIONS ||--o{ PRODUCTS : "contains"
+    DISCOUNTS ||--o{ PRODUCTS : "discount_for"
+
+    PRODUCTS ||--o{ PRODUCT_IMAGES : "has_images"
+    PRODUCTS ||--o{ PRODUCT_TAG : "has_tags"
+    TAGS ||--o{ PRODUCT_TAG : "tagged_in"
+
+    LABELS ||--o{ COLLECTIONS : "labels"
+    COLLECTIONS ||--o{ BLOGS : "contains"
+    AUTHORS ||--o{ BLOGS : "writes"
+    BLOGS ||--o{ BLOG_MEDIAS : "has_media"
+    DISCOUNTS ||--o{ BANNERS : "used_by"
+
+    USERS ||--o{ SESSIONS : "has_sessions"
+
+    CATEGORIES ||--o{ CATEGORIES : "parent_of"
