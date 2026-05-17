@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('banners', function (Blueprint $table) {
             
             $table->id();
-            $table->string('cover');
-            $table->string('title');
-            $table->string('description');
+            $table->string('cover')->nullable(true);
+            $table->json('title');
+            $table->json('description');
             $table->boolean('status')->default(false);
             $table->foreignId('discount_id')->nullable(true)->constrained('discounts')->onDelete('cascade');
             

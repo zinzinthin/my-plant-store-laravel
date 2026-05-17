@@ -15,7 +15,7 @@ return new class extends Migration
             
             $table->id();
 
-            $table->string('duration');
+            $table->json('duration');
             $table->text('description')->nullable(true);
             $table->boolean('status')->default(true);
 

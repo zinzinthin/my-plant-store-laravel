@@ -1,0 +1,266 @@
+erDiagram
+            USERS {
+                int id PK
+                string name
+                string email
+                timestamp email_verified_at
+                string password
+                string remember_token
+                timestamp created_at
+                timestamp updated_at
+            }
+
+            PASSWORD_RESET_TOKENS {
+                string email PK
+                string token
+                timestamp created_at
+            }
+
+            SESSIONS {
+                string id PK
+                int user_id FK
+                string ip_address
+                text user_agent
+                longtext payload
+                int last_activity
+            }
+
+            AUTHORS {
+                int id PK
+                string profile_url
+                json name
+                string email
+                string phone
+                text bio
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            CATEGORIES {
+                int id PK
+                json name
+                string slug
+                string logo
+                int parent_id
+                timestamp deleted_at
+                timestamp created_at
+                timestamp updated_at
+            }
+
+            DISCOUNTS {
+                int id PK
+                float percentage
+                text description
+                datetime start_date
+                datetime end_date
+                boolean status
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            LABELS {
+                int id PK
+                string name
+                text description
+                boolean status
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            LIFESPANS {
+                int id PK
+                json duration
+                text description
+                boolean status
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            SIZES {
+                int id PK
+                json size
+                text description
+                boolean status
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            TAGS {
+                int id PK
+                json name
+                string description
+                boolean status
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            TYPES {
+                int id PK
+                json name
+                text description
+                boolean status
+                timestamp deleted_at
+                timestamp created_at
+                timestamp updated_at
+            }
+
+            BANNERS {
+                int id PK
+                string cover
+                json title
+                json description
+                boolean status
+                int discount_id FK
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            COLLECTIONS {
+                int id PK
+                string cover
+                json name
+                string slug
+                text description
+                boolean status
+                boolean show_at_plant
+                boolean show_at_blog
+                int label_id FK
+                timestamp deleted_at
+                timestamp created_at
+                timestamp updated_at
+            }
+
+            BLOGS {
+                int id PK
+                string slug
+                json title
+                json description
+                json detail
+                boolean status
+                int collection_id FK
+                int author_id FK
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            BLOG_MEDIAS {
+                int id PK
+                string media_url
+                int media_type
+                int blog_id FK
+                timestamp created_at
+                timestamp updated_at
+                timestamp deleted_at
+            }
+
+            PRODUCTS {
+                int id PK
+                string slug
+                json name
+                decimal price
+                json description
+                json detail
+                int in_stock
+                boolean pre_order
+                boolean trending_now
+                boolean status
+                int category_id FK
+                int type_id FK
+                int lifespan_id FK
+                int size_id FK
+                int collection_id FK
+                int discount_id FK
+                timestamp deleted_at
+                timestamp created_at
+                timestamp updated_at
+            }
+
+            PRODUCT_IMAGES {
+                int id PK
+                string image_url
+                int product_id FK
+                timestamp deleted_at
+                timestamp created_at
+                timestamp updated_at
+            }
+
+            PRODUCT_TAG {
+                int id PK
+                int product_id FK
+                int tag_id FK
+                timestamp deleted_at
+                timestamp created_at
+                timestamp updated_at
+            }
+
+            CACHE {
+                string key PK
+                mediumtext value
+                int expiration
+            }
+
+            CACHE_LOCKS {
+                string key PK
+                string owner
+                int expiration
+            }
+
+            JOBS {
+                int id PK
+                string queue
+                longtext payload
+                int attempts
+                int reserved_at
+                int available_at
+                int created_at
+            }
+
+            JOB_BATCHES {
+                string id PK
+                string name
+                int total_jobs
+                int pending_jobs
+                int failed_jobs
+                longtext failed_job_ids
+                mediumtext options
+                int cancelled_at
+                int created_at
+                int finished_at
+            }
+
+            FAILED_JOBS {
+                int id PK
+                string uuid
+                text connection
+                text queue
+                longtext payload
+                longtext exception
+                timestamp failed_at
+            }
+
+            %% Relationships
+            USERS ||--o{ SESSIONS : "has"
+            AUTHORS ||--o{ BLOGS : "writes"
+            COLLECTIONS ||--o{ BLOGS : "contains"
+            COLLECTIONS ||--o{ PRODUCTS : "includes"
+            LABELS ||--o{ COLLECTIONS : "labels"
+            DISCOUNTS ||--o{ BANNERS : "applies_to"
+            DISCOUNTS ||--o{ PRODUCTS : "applies_to"
+            CATEGORIES ||--o{ PRODUCTS : "has"
+            TYPES ||--o{ PRODUCTS : "is_type_of"
+            LIFESPANS ||--o{ PRODUCTS : "has_lifespan"
+            SIZES ||--o{ PRODUCTS : "has_size"
+            BLOGS ||--o{ BLOG_MEDIAS : "has"
+            PRODUCTS ||--o{ PRODUCT_IMAGES : "has"
+            PRODUCTS ||--o{ PRODUCT_TAG : "tagged_via"
+            TAGS ||--o{ PRODUCT_TAG : "tag_relation"
+            PRODUCTS }|..|{ TAGS : "many_to_many_via_product_tag"
+            CATEGORIES ||--o{ CATEGORIES : "parent_of"

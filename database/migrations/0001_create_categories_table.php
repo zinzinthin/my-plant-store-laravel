@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             
             $table->id();
-            $table->string('name');
-            $table->string('logo');
+            $table->json('name');
+            $table->string('slug')->unique();
+            $table->string('logo')->nullable(true);
             $table->integer('parent_id')->nullable(true);
 
             $table->softDeletes();

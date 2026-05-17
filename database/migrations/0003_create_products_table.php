@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
 
             $table->id();
-            $table->string('name');
-            $table->integer('price');
-            $table->text('description')->nullable(true);
-            $table->longText('detail');
+            $table->string('slug')->unique();
+            $table->json('name');
+            $table->decimal('price', 15, 0);
+            $table->json('description')->nullable(true);
+            $table->json('detail')->nullable(true);
             $table->integer('in_stock');
             $table->boolean('pre_order')->default(false);
             $table->boolean('trending_now')->default(false);
