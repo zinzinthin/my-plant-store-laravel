@@ -8,10 +8,21 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Tag extends Model
 {
-    
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
-    function products(){
+    protected $fillable = [
+        'name',
+        'description',
+        'status',
+    ];
+
+    protected $casts = [
+        'name' => 'array',
+        'status' => 'boolean',
+    ];
+
+    public function products()
+    {
         return $this->belongsToMany(Product::class);
     }
 }

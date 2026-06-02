@@ -9,23 +9,33 @@ use Illuminate\Support\Str;
 
 class Type extends Model
 {
-    
-    use SoftDeletes;
-    
-    function getRouteKeyName()
-    {
-      return 'name';
-    }
+  use HasFactory, SoftDeletes;
 
-    function products(){
-        return $this->hasMany(Product::class);
-    }
+  protected $fillable = ['name', 'description', 'status'];
+  protected $casts = [
+    'name' => 'array',
+  ];
 
-    function getProducts(){  
-      return $this->products->where('status',1)->where('in_stock','>',0)->where('pre_order',false)->chunk(2);
-    }
+  function products()
+  {
+    return $this->hasMany(Product::class);
+  }
 
-    function countProducts(){
-      return count($this->products->where('status',true));
-    }
+  function getProducts()
+  {
+    return $this->products
+      ->where('status', 1)
+      ->where('in_stock', '>', 0)
+      ->where('pre_order', false)
+      ->chunk(2);
+  }
+
+  function countProducts()
+  {
+    return count(
+      $this->products
+        ->where('status', true)
+        ->get()
+    );
+  }
 }

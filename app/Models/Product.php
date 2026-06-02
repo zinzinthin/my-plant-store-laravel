@@ -12,7 +12,34 @@ class Product extends Model
     
     use SoftDeletes;
 
-    protected $fillable = ['name', 'price', 'description', 'in_stock', 'flag',];
+    protected $fillable = [
+        'slug',
+        'name',
+        'price',
+        'description',
+        'detail',
+        'in_stock',
+        'pre_order',
+        'trending_now',
+        'status',
+        'category_id',
+        'type_id',
+        'lifespan_id',
+        'size_id',
+        'collection_id',
+        'discount_id',
+        'flag',
+    ];
+
+    protected $casts = [
+        'name' => 'array',
+        'description' => 'array',
+        'detail' => 'array',
+        'pre_order' => 'boolean',
+        'trending_now' => 'boolean',
+        'status' => 'boolean',
+        'price' => 'decimal:0',
+    ];
 
     //START JOINING TABLES
     function images()

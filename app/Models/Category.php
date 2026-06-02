@@ -8,19 +8,31 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Category extends Model
 {
-    
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'slug',
+        'logo',
+        'parent_id',
+    ];
+
+    protected $casts = [
+        'name' => 'array',
+    ];
 
     public function getRouteKeyName()
     {
         return 'name';
     }
 
-    public function subcategories(){
+    public function subcategories()
+    {
         return $this->hasMany(Category::class,'parent_id');
     }
 
-    public function products(){
+    public function products()
+    {
         return $this->hasMany(Product::class);
     }
 }
