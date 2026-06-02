@@ -15,8 +15,8 @@ return new class extends Migration
             
             $table->id();
             
-            $table->string('profile_url');
-            $table->string('name');
+            $table->string('profile_url')->nullable(true);
+            $table->json('name');
             $table->string('email');
             $table->string('phone')->nullable(true);
             $table->text('bio')->nullable(true);

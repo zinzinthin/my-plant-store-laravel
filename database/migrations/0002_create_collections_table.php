@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('collections', function (Blueprint $table) {
             
             $table->id();
-            $table->string('cover');
-            $table->string('name');
+            $table->string('cover')->nullable(true);
+            $table->json('name');
+            $table->string('slug')->unique();
             $table->text('description')->nullable(true);
             $table->boolean('status')->default(true);
             $table->boolean('show_at_plant')->default(true);
