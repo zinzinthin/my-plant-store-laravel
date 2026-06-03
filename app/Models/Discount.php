@@ -8,10 +8,21 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Discount extends Model
 {
-   protected $fillable = ['end_date'];
-   
-    
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
-    
+    protected $fillable = [
+        'percentage',
+        'description',
+        'start_date',
+        'end_date',
+        'status',
+    ];
+
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
+        'status' => 'boolean',
+        'percentage' => 'float',
+    ];
+
 }
