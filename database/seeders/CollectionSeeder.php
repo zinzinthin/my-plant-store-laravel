@@ -5,6 +5,10 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Collection;
+use App\Http\Requests\CollectionRequest;
+use App\Http\Controllers\Api\Admin\CollectionController;
+use Illuminate\Http\UploadedFile;
+
 class CollectionSeeder extends Seeder
 {
     /**
@@ -12,26 +16,51 @@ class CollectionSeeder extends Seeder
      */
     public function run(): void
     {
+        // Localized names to satisfy CollectionRequest
         $collections = [
             [
                 'cover' => 'assets/images/plant-health.jpg',
-                'name' => 'Healths',
+                'name' => ['en' => 'Healths', 'my' => 'ကျန်းမာရေး'],
                 'label_id' => '1'
             ],
             [
                 'cover' => 'assets/images/banner.webp',
-                'name' => 'Outdoor',
+                'name' => ['en' => 'Outdoor', 'my' => 'ပြင်ပ'],
                 'label_id' => '2'
             ],
             [
                 'cover' => 'assets/images/plant-indoor.webp',
-                'name' => 'Indoor',
+                'name' => ['en' => 'Indoor', 'my' => 'အိမ်တွင်း'],
                 'label_id' => '3'
             ],
-
         ];
-        foreach ($collections as $collection) {
-            Collection::create($collection);
+
+        foreach ($collections as $data) {
+            $payload = [
+                'name' => $data['name'],
+                'label_id' => $data['label_id'] ?? null,
+                'description' => $data['description'] ?? null,
+                'status' => $data['status'] ?? null,
+                'show_at_plant' => $data['show_at_plant'] ?? null,
+                'show_at_blog' => $data['show_at_blog'] ?? null,
+            ];
+
+            $req = CollectionRequest::create('/', 'POST', $payload);
+
+            if (!empty($data['cover'])) {
+                $coverPath = public_path($data['cover']);
+                if (file_exists($coverPath)) {
+                    $uploaded = new UploadedFile($coverPath, basename($coverPath), null, null, true);
+                    $req->files->set('cover', $uploaded);
+                }
+            }
+
+            $req->setContainer(app());
+            $req->setRedirector(app());
+            $req->validateResolved();
+
+            $controller = app(CollectionController::class);
+            app()->call([$controller, 'store'], ['request' => $req]);
         }
     }
 }
