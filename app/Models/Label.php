@@ -9,5 +9,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Label extends Model
 {
     
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'description',
+        'status',
+    ];
+
+    protected $casts = [
+        'status' => 'boolean',
+    ];
 }
+

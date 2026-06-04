@@ -14,9 +14,24 @@ show all banners except current time beyonds enddate
 class Banner extends Model
 {
     
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
-    static function getActiveBanners(){
+    protected $fillable = [
+        'cover',
+        'title',
+        'description',
+        'status',
+        'discount_id',
+    ];
+
+    protected $casts = [
+        'title' => 'array',
+        'description' => 'array',
+        'status' => 'boolean',
+        'discount_id' => 'integer',
+    ];
+
+    public static function getActiveBanners(){
         // $now = Carbon::now()->format('Y-m-d H:i:s');
         // return Banner::with('discount')->whereHas('discount',function ($query) use ($now){
         //     $query->where('status',1)->where('end_date','>=',$now);
@@ -36,16 +51,16 @@ class Banner extends Model
         ->get();
     }
 
-    function discount(){
+    public function discount(){
         return $this->belongsTo(Discount::class);
     }
 
     //handle for banner description
-    function hasDiscount(){
+    public function hasDiscount(){
         return is_null($this->discount_id) ? false : true;
     }
 
-    function getDate($datestring)
+    public function getDate($datestring)
     {
         $date = new DateTime($datestring);
         return $date->format('d-m-Y');

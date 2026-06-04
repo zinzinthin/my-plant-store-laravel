@@ -8,10 +8,21 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Lifespan extends Model
 {
-    
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
-    function products(){
+    protected $fillable = [
+        'duration',
+        'description',
+        'status',
+    ];
+
+    protected $casts = [
+        'duration' => 'array',
+        'status' => 'boolean',
+    ];
+
+    public function products()
+    {
         return $this->hasMany(Product::class);
     }
 }

@@ -6,6 +6,8 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Http\Requests\ProductRequest;
+use App\Services\ProductService;
 use Faker\Factory as Faker;
 
 class ProductSeeder extends Seeder
@@ -374,21 +376,90 @@ class ProductSeeder extends Seeder
             ],
 
         ];
+        $service = app(ProductService::class);
+
         foreach ($products as $data) {
+            // Build payload matching ProductRequest expectations (localized arrays)
+            $name = $data['product']['name'] ?? null;
+            $payload = [
+                'slug' => $data['product']['slug'] ?? null,
+                'name' => is_array($name) ? $name : ['en' => $name],
+                'price' => $data['product']['price'] ?? 0,
+                'description' => isset($data['product']['description']) ? ['en' => $data['product']['description']] : null,
+                'detail' => isset($data['product']['detail']) ? ['en' => $data['product']['detail']] : null,
+                'in_stock' => $data['product']['in_stock'] ?? 0,
+                'pre_order' => $data['product']['pre_order'] ?? 0,
+                'trending_now' => $data['product']['trending_now'] ?? 0,
+                'status' => $data['product']['status'] ?? 0,
+                'category_id' => $data['product']['category_id'] ?? null,
+                'type_id' => $data['product']['type_id'] ?? null,
+                'lifespan_id' => $data['product']['lifespan_id'] ?? null,
+                'size_id' => $data['product']['size_id'] ?? null,
+                'collection_id' => $data['product']['collection_id'] ?? null,
+                'discount_id' => $data['product']['discount_id'] ?? null,
+                'tags' => $data['tags'] ?? [],
+            ];
 
-            $product = Product::create($data['product']);
+            // Ensure slug is present (ProductRequest requires it)
+                if (empty($payload['slug'])) {
+                    $base = \Illuminate\Support\Str::slug($payload['name']['en'] ?? uniqid('product-'));
+                    $slug = $base;
+                    $i = 1;
+                    while (\App\Models\Product::where('slug', $slug)->exists()) {
+                        $slug = $base . '-' . $i++;
+                    }
+                    $payload['slug'] = $slug;
+                }
 
-            //product has many images, image has one product, one to many
+            // Only include collection_id and discount_id when records exist
+            if (!empty($payload['collection_id']) && !\App\Models\Collection::where('id', $payload['collection_id'])->exists()) {
+                $payload['collection_id'] = null;
+            }
+            if (!empty($payload['discount_id']) && !\App\Models\Discount::where('id', $payload['discount_id'])->exists()) {
+                $payload['discount_id'] = null;
+            }
+
+            // Skip products if required foreign keys don't exist to avoid validation errors
+            $requiredModels = [
+                'category_id' => \App\Models\Category::class,
+                'type_id' => \App\Models\Type::class,
+                'lifespan_id' => \App\Models\Lifespan::class,
+                'size_id' => \App\Models\Size::class,
+            ];
+            $missing = false;
+            foreach ($requiredModels as $key => $model) {
+                $val = $payload[$key] ?? null;
+                if (empty($val) || !$model::where('id', $val)->exists()) {
+                    $missing = true;
+                    break;
+                }
+            }
+            if ($missing) {
+                continue;
+            }
+
+            $req = ProductRequest::create('/', 'POST', $payload);
+            $req->setContainer(app());
+            $req->setRedirector(app(\Illuminate\Routing\Redirector::class));
+            $req->validateResolved();
+
+            $validated = $req->validated();
+            $tags = $validated['tags'] ?? [];
+            unset($validated['tags']);
+
+            $product = $service->create($validated);
+
+            if (!empty($tags) && is_array($tags)) {
+                $product->tags()->sync($tags);
+            }
+
+            // product images
             foreach ($data['images'] as $image) {
-                
                 ProductImage::create([
                     'image_url' => $image,
                     'product_id' => $product->id,
                 ]);
             }
-
-            //product has many tags, tag has also many products, many to many
-            $product->tags()->attach($data['tags']);
         }
     }
 
