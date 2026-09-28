@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Casts\Localized;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Category extends Model
@@ -18,7 +19,7 @@ class Category extends Model
     ];
 
     protected $casts = [
-        'name' => 'array',
+        'name' => Localized::class,
     ];
 
     public function getRouteKeyName()

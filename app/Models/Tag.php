@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Casts\Localized;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Tag extends Model
@@ -17,7 +18,7 @@ class Tag extends Model
     ];
 
     protected $casts = [
-        'name' => 'array',
+        'name' => Localized::class,
         'status' => 'boolean',
     ];
 

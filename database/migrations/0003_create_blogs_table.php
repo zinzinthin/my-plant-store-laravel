@@ -14,9 +14,9 @@ return new class extends Migration {
 
             $table->id();
             $table->string('slug')->unique();
-            $table->json('title');
-            $table->json('description');
-            $table->json('detail')->nullable(true);
+            $table->string('title');
+            $table->text('description');
+            $table->longText('detail')->nullable(true);
 
             $table->boolean('status')->default(true);
 

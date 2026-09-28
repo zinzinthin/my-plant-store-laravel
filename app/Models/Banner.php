@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Casts\Localized;
 use Carbon\Carbon;
 use DateTime;
 
@@ -25,8 +26,8 @@ class Banner extends Model
     ];
 
     protected $casts = [
-        'title' => 'array',
-        'description' => 'array',
+        'title' => Localized::class,
+        'description' => Localized::class,
         'status' => 'boolean',
         'discount_id' => 'integer',
     ];

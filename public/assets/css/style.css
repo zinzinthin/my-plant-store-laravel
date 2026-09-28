@@ -106,7 +106,7 @@ input[type=number] {
 
 }
 
-.logo h4 {
+.logo h5 {
 
   color: transparent;
   text-transform: capitalize;
@@ -115,16 +115,16 @@ input[type=number] {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translateX(-50%) translateY(-30%);
+  transform: translateX(-50%);
 
-  -webkit-text-stroke: 2px green;
+  -webkit-text-stroke: 1px green;
   z-index: 3;
 }
 
 .logo::before {
   content: "";
   width: 75%;
-  height: 0;
+  height: 125%;
 
   position: absolute;
   left: 50%;
@@ -133,12 +133,12 @@ input[type=number] {
 
   background-image: url('../images/icons/plant.gif');
   background-position: center;
-  background-size: 0%;
+  background-size: 100%;
   background-repeat: no-repeat;
 
   z-index: 2;
 
-  animation: logo 7s infinite 0.5s ease-in-out;
+  /* animation: logo 7s infinite 0.5s ease-in-out; */
 
 }
 

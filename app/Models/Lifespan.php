@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Casts\Localized;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Lifespan extends Model
@@ -17,7 +18,7 @@ class Lifespan extends Model
     ];
 
     protected $casts = [
-        'duration' => 'array',
+        'duration' => Localized::class,
         'status' => 'boolean',
     ];
 

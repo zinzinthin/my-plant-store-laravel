@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Casts\Localized;
 use Illuminate\Support\Str;
 
 class Type extends Model
@@ -13,7 +14,7 @@ class Type extends Model
 
   protected $fillable = ['name', 'description', 'status'];
   protected $casts = [
-    'name' => 'array',
+    'name' => Localized::class,
   ];
 
   function products()
@@ -32,10 +33,8 @@ class Type extends Model
 
   function countProducts()
   {
-    return count(
-      $this->products
-        ->where('status', true)
-        ->get()
-    );
+    return $this->products
+      ->where('status', true)
+      ->count();
   }
 }

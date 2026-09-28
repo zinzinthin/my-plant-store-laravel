@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Casts\Localized;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Collection extends Model
@@ -22,7 +23,7 @@ class Collection extends Model
     ];
 
     protected $casts = [
-        'name' => 'array',
+        'name' => Localized::class,
         'status' => 'boolean',
         'show_at_plant' => 'boolean',
         'show_at_blog' => 'boolean',

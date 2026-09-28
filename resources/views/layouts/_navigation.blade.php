@@ -18,8 +18,8 @@
     <div class="border-top border-bottom ">
         <div class="container-lg d-flex justify-content-between align-items-center w-100">
             <a href='{{route("$lang.home")}}' class="navbar-brand d-flex aligin-items-center">
-                <div class="logo px-5">
-                    <h4>LGN</h4>
+                <div class="logo" style="padding: 0.5rem 2rem;">
+                    <h5>LPS</h5>
                 </div>
                 <div class="ms-1 mt-auto">
                     <strong class="ps-1 m-0">Loyal</strong>

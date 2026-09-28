@@ -47,7 +47,7 @@ class CollectionController extends Controller
                 );
             }
 
-            $data['slug'] = Str::slug($data['name']->en);
+            $data['slug'] = Str::slug($data['name']['en']);
             $data['cover'] = $path;
             $collection = Collection::create($data);
 

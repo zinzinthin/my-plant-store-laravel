@@ -36,14 +36,14 @@ class CollectionSeeder extends Seeder
         ];
 
         foreach ($collections as $data) {
-            $payload = [
+            $payload = array_filter([
                 'name' => $data['name'],
                 'label_id' => $data['label_id'] ?? null,
                 'description' => $data['description'] ?? null,
                 'status' => $data['status'] ?? null,
                 'show_at_plant' => $data['show_at_plant'] ?? null,
                 'show_at_blog' => $data['show_at_blog'] ?? null,
-            ];
+            ], fn ($value) => $value !== null);
 
             $req = CollectionRequest::create('/', 'POST', $payload);
 
@@ -56,7 +56,7 @@ class CollectionSeeder extends Seeder
             }
 
             $req->setContainer(app());
-            $req->setRedirector(app());
+            $req->setRedirector(app(\Illuminate\Routing\Redirector::class));
             $req->validateResolved();
 
             $controller = app(CollectionController::class);
